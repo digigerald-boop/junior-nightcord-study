@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>25時、自習室見。 | G7 複習連線終端</title>
+  <title>25時、沒有人的自習室。 | Nightcord Study</title>
   <style>
     :root {
-      --bg-main: #13111c;
-      --bg-panel: #1c1929;
-      --bg-card: #252136;
-      --bg-hover: #2f2a45;
-      --border-color: #3a3454;
-      --text-main: #e6e4f0;
-      --text-muted: #9893b0;
-      --accent-kanade: #8888cc;   /* 奏：冷藍紫 */
-      --accent-mizuki: #cc88aa;   /* 瑞希：柔和粉紫 */
-      --accent-mafuyu: #7b68ee;   /* 真冬：深邃紫 */
-      --status-ok: #68b893;       /* 完成打勾綠 */
-      --status-err: #e06c75;      /* 錯誤提示紅 */
+      --bg-void: #0d0b15;
+      --bg-panel: rgba(24, 21, 37, 0.88);
+      --bg-card: rgba(34, 30, 52, 0.92);
+      --bg-hover: rgba(48, 42, 74, 0.95);
+      --border-soft: rgba(154, 146, 198, 0.24);
+      --border-glow: rgba(212, 165, 204, 0.55);
+
+      --text-main: #eceaf6;
+      --text-muted: #9b95b5;
+
+      /* 25時成員與無人世界初音代表色 */
+      --n25-unit: #884499;
+      --n25-kanade: #bb6688;   /* 宵崎 奏 */
+      --n25-mafuyu: #8888cc;   /* 朝比奈 真冬 */
+      --n25-ena: #ccaa88;      /* 東雲 繪名 */
+      --n25-mizuki: #ddaacc;   /* 曉山 瑞希 */
+      --miku-hair: #dde2f0;    /* 25初音 銀白 */
+      --miku-cyan: #7ec8d9;    /* 25初音 異色瞳・冷藍 */
+      --miku-pink: #d48ab8;    /* 25初音 異色瞳・淡紫粉 */
+
+      --status-ok: #72c4a0;
+      --status-err: #e27480;
     }
 
     * {
@@ -28,90 +38,235 @@
     }
 
     body {
-      background-color: var(--bg-main);
+      background: radial-gradient(circle at 18% 12%, #231d3b 0%, #131020 42%, #0a0811 100%);
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 20px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* 無人世界 (Empty SEKAI) 浮游幾何碎片背景 */
+    .sekai-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.55;
+    }
+
+    .sekai-bg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .shard-float-1 { animation: floatSlow 9s ease-in-out infinite; transform-origin: center; }
+    .shard-float-2 { animation: floatSlow 12s ease-in-out infinite reverse; transform-origin: center; }
+    .shard-float-3 { animation: floatSlow 15s ease-in-out infinite; transform-origin: center; }
 
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* 頂部狀態列 */
+    /* 頂部 Nightcord 狀態列 */
     header {
       background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--status-ok);
-      box-shadow: 0 0 8px var(--status-ok);
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      font-size: 0.82rem;
-      color: var(--accent-kanade);
+    .nc-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 2px 6px;
       background: rgba(136, 136, 204, 0.12);
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid rgba(136, 136, 204, 0.3);
+      border: 1px solid rgba(136, 136, 204, 0.28);
+      border-radius: 6px;
+    }
+
+    .nc-eq span {
+      display: block;
+      width: 3px;
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--miku-cyan), var(--miku-pink));
+      transform-origin: bottom;
+      animation: eqPulse 1.4s ease-in-out infinite;
+    }
+    .nc-eq span:nth-child(2) { animation-delay: 0.25s; }
+    .nc-eq span:nth-child(3) { animation-delay: 0.55s; }
+    .nc-eq span:nth-child(4) { animation-delay: 0.15s; }
+
+    .brand-title h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffffff, var(--miku-hair), var(--n25-mizuki));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .member-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .member-dots i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
     }
 
     .stats-badge {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
     }
 
     .stats-badge strong {
-      color: var(--accent-mizuki);
-      font-size: 1rem;
+      color: var(--miku-cyan);
+      font-size: 0.98rem;
     }
 
-    /* 區塊通用樣式 */
+    /* 25時初音 (無人世界) 陪伴橫幅卡片 */
+    .miku-banner {
+      background: linear-gradient(135deg, rgba(30, 26, 48, 0.92) 0%, rgba(20, 18, 33, 0.95) 60%, rgba(39, 28, 56, 0.9) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .miku-banner::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(126, 200, 217, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .miku-avatar-wrap {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #1a1829, #2b2642);
+      border: 1px solid rgba(221, 226, 240, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(126, 200, 217, 0.16);
+    }
+
+    .miku-dialogue {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .miku-name-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--miku-hair);
+      background: rgba(221, 226, 240, 0.1);
+      border: 1px solid rgba(221, 226, 240, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .miku-name-tag .eye-dot-l { width: 6px; height: 6px; border-radius: 50%; background: var(--miku-cyan); }
+    .miku-name-tag .eye-dot-r { width: 6px; height: 6px; border-radius: 50%; background: var(--miku-pink); }
+
+    .miku-text {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      letter-spacing: 0.3px;
+    }
+
+    /* 通用面板 */
     .panel {
       background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 20px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
     }
 
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .panel-title {
@@ -123,41 +278,41 @@
       gap: 8px;
     }
 
-    .panel-title::before {
-      content: "#";
-      color: var(--accent-kanade);
-      font-weight: bold;
+    .panel-title svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     /* 月份控制與 1-31 日曆格子 */
     .month-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-icon {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-soft);
       color: var(--text-main);
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.85rem;
-      transition: 0.15s;
+      font-size: 0.84rem;
+      transition: 0.18s;
     }
 
     .btn-icon:hover {
       background: var(--bg-hover);
-      border-color: var(--accent-kanade);
+      border-color: var(--miku-cyan);
     }
 
     .current-month-label {
       font-weight: 600;
-      font-size: 0.95rem;
-      min-width: 95px;
+      font-size: 0.94rem;
+      min-width: 96px;
       text-align: center;
-      color: var(--accent-mizuki);
+      color: var(--n25-mizuki);
     }
 
     .calendar-grid {
@@ -168,67 +323,71 @@
 
     .day-cell {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      min-height: 62px;
-      padding: 6px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      min-height: 68px;
+      padding: 6px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.18s;
       position: relative;
+      overflow: hidden;
     }
 
     .day-cell:hover {
-      border-color: var(--accent-kanade);
+      border-color: var(--miku-cyan);
       background: var(--bg-hover);
+      transform: translateY(-1px);
     }
 
     .day-cell.today {
-      border: 1px solid var(--accent-mizuki);
-      box-shadow: inset 0 0 8px rgba(204, 136, 170, 0.2);
+      border: 1px solid var(--miku-pink);
+      box-shadow: inset 0 0 12px rgba(212, 138, 184, 0.22);
     }
 
     .day-cell.completed {
-      background: rgba(136, 136, 204, 0.16);
-      border-color: var(--accent-kanade);
+      background: linear-gradient(155deg, rgba(136, 136, 204, 0.22), rgba(126, 200, 217, 0.12));
+      border-color: rgba(126, 200, 217, 0.55);
+    }
+
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .day-num {
       font-size: 0.8rem;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .day-cell.today .day-num {
-      color: var(--accent-mizuki);
-      font-weight: 700;
-    }
-
-    .day-check {
-      align-self: flex-end;
-      font-size: 0.95rem;
-      color: var(--status-ok);
-      font-weight: bold;
+      color: var(--miku-pink);
     }
 
     .day-sub-count {
-      font-size: 0.7rem;
-      color: var(--text-main);
-      background: rgba(0, 0, 0, 0.3);
+      font-size: 0.68rem;
+      color: var(--miku-hair);
+      background: rgba(13, 11, 21, 0.55);
       padding: 1px 5px;
       border-radius: 4px;
-      align-self: flex-start;
     }
 
-    /* 日期詳細資訊提示條 */
+    .day-stamp {
+      align-self: flex-end;
+      width: 22px;
+      height: 22px;
+    }
+
     .day-detail-bar {
       margin-top: 14px;
       background: var(--bg-card);
-      border-left: 3px solid var(--accent-kanade);
-      padding: 10px 14px;
-      border-radius: 4px;
+      border-left: 3px solid var(--miku-cyan);
+      padding: 11px 14px;
+      border-radius: 6px;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -246,20 +405,22 @@
 
     .channel-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
       padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       cursor: pointer;
       transition: 0.2s;
     }
 
     .channel-card.active:hover {
       background: var(--bg-hover);
-      border-color: var(--accent-mizuki);
-      transform: translateY(-1px);
+      border-color: var(--miku-pink);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(136, 68, 153, 0.25);
     }
 
     .channel-card.locked {
@@ -267,102 +428,170 @@
       cursor: not-allowed;
     }
 
-    .channel-info h3 {
-      font-size: 1.02rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
+    .channel-left {
       display: flex;
       align-items: center;
+      gap: 14px;
+    }
+
+    .channel-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(136, 136, 204, 0.15);
+      border: 1px solid rgba(136, 136, 204, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .channel-info h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .tag-live {
-      font-size: 0.72rem;
-      background: rgba(204, 136, 170, 0.2);
-      color: var(--accent-mizuki);
-      border: 1px solid var(--accent-mizuki);
-      padding: 1px 6px;
-      border-radius: 4px;
+      font-size: 0.7rem;
+      background: rgba(126, 200, 217, 0.16);
+      color: var(--miku-cyan);
+      border: 1px solid rgba(126, 200, 217, 0.45);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .tag-lock {
-      font-size: 0.72rem;
-      background: rgba(152, 147, 176, 0.15);
+      font-size: 0.7rem;
+      background: rgba(155, 149, 181, 0.14);
       color: var(--text-muted);
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .channel-info p {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .btn-enter {
-      background: var(--accent-kanade);
-      color: #13111c;
+      background: linear-gradient(135deg, var(--n25-mafuyu), var(--miku-cyan));
+      color: #0e0c18;
       font-weight: 700;
       border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* 測驗介面 (預設隱藏) */
-    .hidden {
-      display: none !important;
-    }
+    /* 科目選擇卡片（附專屬圖案與 25時代表色） */
+    .hidden { display: none !important; }
 
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
     .subject-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--sub-color, var(--n25-mafuyu));
       color: var(--text-main);
-      padding: 14px;
-      border-radius: 8px;
+      padding: 16px;
+      border-radius: 12px;
       cursor: pointer;
       text-align: left;
-      transition: 0.15s;
+      transition: 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .subject-btn:hover {
-      border-color: var(--accent-mizuki);
       background: var(--bg-hover);
+      border-color: var(--sub-color, var(--miku-cyan));
+      transform: translateY(-2px);
     }
 
-    .subject-btn .sub-name {
-      font-weight: 600;
-      font-size: 0.98rem;
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sub-color, var(--miku-cyan));
+    }
+
+    .sub-name {
+      font-weight: 700;
+      font-size: 1.02rem;
       display: block;
-      margin-bottom: 4px;
     }
 
-    .subject-btn .sub-count {
-      font-size: 0.78rem;
+    .sub-meta {
+      font-size: 0.77rem;
       color: var(--text-muted);
+      line-height: 1.4;
     }
 
-    /* 單題作答區 */
+    /* 測驗進行區 */
     .quiz-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .unit-pill {
+      font-size: 0.76rem;
+      color: var(--miku-cyan);
+      background: rgba(126, 200, 217, 0.12);
+      border: 1px solid rgba(126, 200, 217, 0.32);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--n25-mafuyu), var(--miku-cyan), var(--miku-pink));
+      transition: width 0.3s ease;
     }
 
     .question-box {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 18px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
       margin-bottom: 16px;
       font-size: 1.02rem;
     }
@@ -375,10 +604,10 @@
 
     .option-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-soft);
       color: var(--text-main);
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
       text-align: left;
       cursor: pointer;
       font-size: 0.95rem;
@@ -386,74 +615,181 @@
     }
 
     .option-btn:hover:not(:disabled) {
-      border-color: var(--accent-kanade);
+      border-color: var(--miku-cyan);
       background: var(--bg-hover);
     }
 
     .option-btn.correct {
-      background: rgba(104, 184, 147, 0.2);
+      background: rgba(114, 196, 160, 0.18);
       border-color: var(--status-ok);
-      color: #a8e6c9;
+      color: #b7f0d6;
     }
 
     .option-btn.wrong {
-      background: rgba(224, 108, 117, 0.2);
+      background: rgba(226, 116, 128, 0.18);
       border-color: var(--status-err);
-      color: #f5b7bc;
+      color: #f8bfc5;
     }
 
     .explanation-box {
       margin-top: 14px;
-      padding: 12px 14px;
-      background: rgba(224, 108, 117, 0.1);
+      padding: 13px 15px;
+      background: rgba(226, 116, 128, 0.1);
       border-left: 3px solid var(--status-err);
-      border-radius: 4px;
+      border-radius: 6px;
       font-size: 0.88rem;
     }
 
     .btn-primary {
       margin-top: 16px;
-      background: var(--accent-mizuki);
-      color: #13111c;
+      background: linear-gradient(135deg, var(--miku-pink), var(--n25-mafuyu));
+      color: #0e0c18;
       font-weight: 700;
       border: none;
-      padding: 10px 20px;
-      border-radius: 6px;
+      padding: 10px 22px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 0.92rem;
     }
 
-    @media (max-width: 520px) {
-      .calendar-grid {
-        gap: 5px;
-      }
-      .day-cell {
-        min-height: 52px;
-        padding: 4px;
-      }
+    .error-banner {
+      background: rgba(226, 116, 128, 0.14);
+      border: 1px solid var(--status-err);
+      color: #ffd5da;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .calendar-grid { gap: 5px; }
+      .day-cell { min-height: 56px; padding: 4px 5px; }
+      .miku-banner { flex-direction: row; padding: 12px; }
+      .miku-avatar-wrap { width: 64px; height: 64px; }
+      .channel-card { flex-direction: column; align-items: flex-start; }
+      .btn-enter { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <!-- 無人世界 (Empty SEKAI) 幾何三角碎片 SVG 背景 -->
+  <div class="sekai-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="shardLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#dde2f0" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#8888cc" stop-opacity="0.03" />
+        </linearGradient>
+        <linearGradient id="shardCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7ec8d9" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#d48ab8" stop-opacity="0.04" />
+        </linearGradient>
+      </defs>
+      <!-- 遠景淡色幾何網格線 -->
+      <g stroke="#8888cc" stroke-opacity="0.09" stroke-width="1">
+        <line x1="0" y1="220" x2="1440" y2="540" />
+        <line x1="180" y1="0" x2="960" y2="900" />
+        <line x1="1260" y1="0" x2="480" y2="900" />
+      </g>
+      <!-- 漂浮的無人世界三角光片 -->
+      <polygon class="shard-float-1" points="120,90 245,140 155,255" fill="url(#shardLight)" stroke="#dde2f0" stroke-opacity="0.25" />
+      <polygon class="shard-float-2" points="1180,80 1350,150 1230,275" fill="url(#shardCyan)" stroke="#7ec8d9" stroke-opacity="0.25" />
+      <polygon class="shard-float-3" points="1040,590 1210,645 1095,785" fill="url(#shardLight)" stroke="#d48ab8" stroke-opacity="0.22" />
+      <polygon class="shard-float-2" points="90,620 215,670 120,790" fill="url(#shardCyan)" stroke="#dde2f0" stroke-opacity="0.18" />
+      <polygon class="shard-float-1" points="690,55 755,95 705,155" fill="url(#shardLight)" stroke="#dde2f0" stroke-opacity="0.2" />
+      <!-- 微弱星塵光點 -->
+      <circle cx="320" cy="180" r="2.2" fill="#dde2f0" opacity="0.55" />
+      <circle cx="1090" cy="230" r="2.5" fill="#7ec8d9" opacity="0.5" />
+      <circle cx="880" cy="720" r="2" fill="#d48ab8" opacity="0.55" />
+      <circle cx="280" cy="710" r="1.8" fill="#dde2f0" opacity="0.45" />
+    </svg>
+  </div>
+
   <div class="container">
     <!-- 頂部狀態列 -->
     <header>
       <div class="brand">
-        <div class="status-dot"></div>
-        <h1>25時、自習室見。</h1>
-        <span>Nightcord Study</span>
+        <div class="nc-eq" title="Nightcord 語音連線中">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-title">
+          <h1>25時、沒有人的自習室。</h1>
+          <small>EMPTY SEKAI // NIGHTCORD STUDY TERMINAL</small>
+        </div>
       </div>
-      <div class="stats-badge">
-        本月已達成打卡：<strong id="monthCompletedDays">0</strong> 天
+      <div class="header-right">
+        <div class="member-dots" title="25時成員色：奏・真冬・繪名・瑞希">
+          <i style="background: var(--n25-kanade);"></i>
+          <i style="background: var(--n25-mafuyu);"></i>
+          <i style="background: var(--n25-ena);"></i>
+          <i style="background: var(--n25-mizuki);"></i>
+        </div>
+        <div class="stats-badge">
+          本月打卡：<strong id="monthCompletedDays">0</strong> 天
+        </div>
       </div>
     </header>
+
+    <!-- 25時初音 (無人世界白蔥) 陪伴對話卡片 -->
+    <section class="miku-banner">
+      <div class="miku-avatar-wrap" aria-label="25時初音意象圖示">
+        <!-- 原創極簡二次元風格：25時初音（銀白不對稱長髮、異色瞳、黑白洋裝、無人世界碎片） -->
+        <svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
+          <!-- 背景微光三角 -->
+          <polygon points="50,6 92,82 8,82" fill="none" stroke="#7ec8d9" stroke-opacity="0.32" stroke-width="1.2" />
+          <polygon points="80,14 90,28 74,26" fill="#dde2f0" fill-opacity="0.3" />
+          <!-- 銀白散亂雙馬尾／後髮輪廓 -->
+          <path d="M22,42 C12,56 11,76 16,92 C23,86 27,72 28,58 Z" fill="#cfd6e8" />
+          <path d="M78,42 C88,56 89,76 84,92 C77,86 73,72 72,58 Z" fill="#c3cae0" />
+          <!-- 頭部與銀白瀏海 -->
+          <path d="M25,45 C25,24 36,16 50,16 C64,16 75,24 75,45 C75,62 64,71 50,71 C36,71 25,62 25,45 Z" fill="#f2f3f8" />
+          <!-- 上方覆蓋的銀白不規則瀏海 -->
+          <path d="M23,46 C23,22 35,13 50,13 C65,13 77,22 77,46 C73,38 69,34 65,43 C61,33 56,31 52,44 C48,32 42,32 37,43 C32,34 27,38 23,46 Z" fill="#dde2f0" />
+          <!-- 25初音標誌：冷靜的異色瞳（左冷青藍、右淡紫粉） -->
+          <ellipse cx="40" cy="51" rx="3.4" ry="4.2" fill="#232233" />
+          <circle cx="40" cy="52" r="2.2" fill="#7ec8d9" />
+          <circle cx="38.8" cy="49.5" r="1" fill="#ffffff" />
+
+          <ellipse cx="60" cy="51" rx="3.4" ry="4.2" fill="#232233" />
+          <circle cx="60" cy="52" r="2.2" fill="#d48ab8" />
+          <circle cx="58.8" cy="49.5" r="1" fill="#ffffff" />
+          <!-- 淡淡的微笑／平靜嘴角 -->
+          <path d="M47,61 Q50,63 53,61" fill="none" stroke="#8b88a2" stroke-width="1.4" stroke-linecap="round" />
+          <!-- 黑白領口與單調緞帶 -->
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#1e1c2b" stroke="#dde2f0" stroke-opacity="0.4" stroke-width="1" />
+          <polygon points="50,73 43,80 50,86 57,80" fill="#dde2f0" fill-opacity="0.85" />
+          <!-- 漂浮微光音符 -->
+          <path d="M16,22 L16,32 M16,22 L22,20" stroke="#d48ab8" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="14" cy="32" r="2" fill="#d48ab8" />
+        </svg>
+      </div>
+      <div class="miku-dialogue">
+        <div class="miku-name-tag">
+          <span class="eye-dot-l"></span>
+          <span class="eye-dot-r"></span>
+          初音未來（沒有人的世界）
+        </div>
+        <div class="miku-text" id="mikuDialogueText">
+          「……歡迎來到沒有人的自習室。今天，也一起把題目慢慢完成吧。」
+        </div>
+      </div>
+    </section>
 
     <!-- 首頁視圖 -->
     <div id="homeView">
       <!-- 1. 每日複習打卡日誌 (1-31號) -->
-      <section class="panel" style="margin-bottom: 20px;">
+      <section class="panel" style="margin-bottom: 18px;">
         <div class="panel-header">
-          <div class="panel-title">每日複習連線紀錄（完成 1 科 10 題自動打卡）</div>
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7ec8d9" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            每日連線打卡日誌（完成 1 科 10 題自動蓋章）
+          </div>
           <div class="month-controls">
             <button class="btn-icon" id="prevMonthBtn">&lt; 上個月</button>
             <span class="current-month-label" id="currentMonthLabel">2026年 12月</span>
@@ -464,37 +800,59 @@
         <div class="calendar-grid" id="calendarGrid"></div>
 
         <div class="day-detail-bar" id="dayDetailBar">
-          點選上方日期格子，可檢視當日具體完成的科目、答對率與作答耗時。
+          點選上方 1～31 日期格子，可檢視當天實際完成的科目、答對率與專注耗時。
         </div>
       </section>
 
       <!-- 2. 段考頻道入口 -->
       <section class="panel">
         <div class="panel-header">
-          <div class="panel-title">段考複習頻道（G7 七年級）</div>
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d48ab8" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+              <line x1="12" y1="22" x2="12" y2="15.5" />
+              <polyline points="22 8.5 12 15.5 2 8.5" />
+            </svg>
+            段考複習頻道（G7 七年級）
+          </div>
         </div>
 
         <div class="channel-list">
-          <!-- 開放中的入口：G7 上學期期末考 -->
           <div class="channel-card active" onclick="openExamMenu('G7_1_3')">
-            <div class="channel-info">
-              <h3>
-                # G7 上學期・第三次段考（期末考）
-                <span class="tag-live">連線開放中</span>
-              </h3>
-              <p>每次練習 10 題，完成後自動於上方日誌蓋上今日完成印記。</p>
+            <div class="channel-left">
+              <div class="channel-icon-box">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#7ec8d9" stroke-width="1.8">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h3>
+                  # G7 上學期・第三次段考（期末考）
+                  <span class="tag-live">SEKAI 連線開放中</span>
+                </h3>
+                <p>收錄地理（康軒五、六課）、歷史、自然、數學獨立題庫，每輪抽 10 題。</p>
+              </div>
             </div>
             <button class="btn-enter">進入頻道</button>
           </div>
 
-          <!-- 預留未來擴充的頻道 -->
           <div class="channel-card locked">
-            <div class="channel-info">
-              <h3>
-                # G7 下學期・第一次段考
-                <span class="tag-lock">尚未開放</span>
-              </h3>
-              <p>題庫建置中，將於開學後解鎖連線。</p>
+            <div class="channel-left">
+              <div class="channel-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9b95b5" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h3>
+                  # G7 下學期・第一次段考
+                  <span class="tag-lock">尚未開放</span>
+                </h3>
+                <p>題庫預留頻道，將於下學期解鎖連線。</p>
+              </div>
             </div>
           </div>
         </div>
@@ -504,13 +862,14 @@
     <!-- 科目選擇視圖 -->
     <div id="subjectView" class="panel hidden">
       <div class="panel-header">
-        <div class="panel-title" id="examTitleDisplay">G7 上學期・期末考複習</div>
+        <div class="panel-title" id="examTitleDisplay">G7 上學期・第三次段考（期末考）</div>
         <button class="btn-icon" onclick="goHome()">返回首頁</button>
       </div>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-        請選擇今日要複習的科目（每輪 10 題，系統將自動計算專注時間與答對率）：
+      <p style="font-size: 0.87rem; color: var(--text-muted);">
+        請選擇要連線複習的科目（題庫由 <code>bank/*.json</code> 獨立載入，完成 10 題自動於日誌蓋章）：
       </p>
       <div class="subject-grid" id="subjectGrid"></div>
+      <div id="loadErrorBox" class="error-banner hidden"></div>
     </div>
 
     <!-- 測驗進行視圖 -->
@@ -521,9 +880,14 @@
       </div>
 
       <div class="quiz-meta">
-        <span id="questionProgress">第 1 / 10 題</span>
-        <span>專注計時：<strong id="timerDisplay" style="color: var(--accent-mizuki);">00:00</strong></span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="questionProgress">第 1 / 10 題</span>
+          <span class="unit-pill" id="questionUnit">單元</span>
+        </div>
+        <span>專注計時：<strong id="timerDisplay" style="color: var(--miku-cyan);">00:00</strong></span>
       </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
       <div class="question-box" id="questionText">題目載入中...</div>
       <div class="options-list" id="optionsList"></div>
@@ -537,9 +901,9 @@
       <div class="panel-header">
         <div class="panel-title">Nightcord 複習任務結算</div>
       </div>
-      <div style="background: var(--bg-card); padding: 18px; border-radius: 8px; border: 1px solid var(--border-color);">
-        <h3 style="color: var(--status-ok); margin-bottom: 10px;" id="resultHeadline">✓ 今日複習紀錄已寫入日誌</h3>
-        <p id="resultSummary" style="font-size: 0.95rem; line-height: 1.8;"></p>
+      <div style="background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border-soft);">
+        <h3 style="color: var(--status-ok); margin-bottom: 10px;">✦ 今日無人世界印記已寫入日誌</h3>
+        <p id="resultSummary" style="font-size: 0.94rem; line-height: 1.85;"></p>
       </div>
       <button class="btn-primary" onclick="goHome()">返回首頁查看打卡日誌</button>
     </div>
@@ -547,79 +911,97 @@
 
   <script>
     // ==========================================
-    // 1. 設定區：Google Apps Script 網址 (選填)
+    // 1. 雲端同步設定 (選填 Google Apps Script URL)
     // ==========================================
-    // 若要同步寫入 Google Sheets，請將部署後的 Web App URL 貼在引號內
     const GAS_WEB_APP_URL = "";
 
     // ==========================================
-    // 2. G7 上學期期末考題庫 (之後可在此擴充)
+    // 2. 外部獨立題庫設定 (對應 bank/*.json)
+    //    之後只要新增/更新 JSON 檔，幾乎不用動 HTML！
     // ==========================================
-    // 注意：正式使用時，每科放入至少 10 題以上，系統會隨機抽出 10 題測驗
-    const QUESTION_BANK = {
+    const EXAM_CONFIG = {
       "G7_1_3": {
         title: "G7 上學期・第三次段考（期末考）",
-        subjects: {
-          "自然（生物）": [
-            { q: "人體消化系統中，主要負責吸收水分與礦物質的器官為何？", options: ["胃", "小腸", "大腸", "食道"], ans: 2, exp: "大腸主要負責吸收剩餘的水分與無機鹽，並形成糞便。" },
-            { q: "植物進行光合作用時，氣體進出葉片的主要通道為何？", options: ["氣孔", "皮孔", "木質部", "韌皮部"], ans: 0, exp: "氣孔由保衛細胞控制開閉，是二氧化碳與氧氣進出的主要門戶。" },
-            { q: "血液中負責攜帶氧氣的血球細胞是哪一種？", options: ["白血球", "紅血球", "血小板", "淋巴球"], ans: 1, exp: "紅血球含有血紅素，專門負責運輸氧氣。" },
-            { q: "人體心臟的四個腔室中，哪一個腔室的肌肉壁最厚，負責將血液壓送至全身？", options: ["左心房", "右心房", "左心室", "右心室"], ans: 2, exp: "左心室連接主動脈，需將含氧血送往全身體循環，因此肌肉壁最厚。" },
-            { q: "下列哪一種消化液不含任何消化酵素，但能乳化脂質？", options: ["唾液", "胃液", "膽汁", "胰液"], ans: 2, exp: "膽汁由肝臟分泌，不含酵素，主要功能是將大油滴乳化成小油滴。" },
-            { q: "植物體內負責將葉片製造的養分運送至根部儲存的構造為何？", options: ["木質部", "韌皮部", "形成層", "根毛"], ans: 1, exp: "韌皮部負責雙向運輸光合作用產生的養分（如蔗糖）。" },
-            { q: "人體呼吸運動中，吸氣時橫膈與肋骨的變化為何？", options: ["橫膈上升、肋骨下降", "橫膈下降、肋骨上升", "兩者皆上升", "兩者皆下降"], ans: 1, exp: "吸氣時橫膈收縮下降、肋骨上舉，使胸腔體積擴大、氣壓降低。" },
-            { q: "神經系統中，控制呼吸、心跳與吞嚥等生命中樞的部位是？", options: ["大腦", "小腦", "腦幹", "脊髓"], ans: 2, exp: "腦幹掌管呼吸、心跳、血壓等基本生命現象，稱為生命中樞。" },
-            { q: "人體排除代謝廢物「尿素」的最主要器官為何？", options: ["肝臟", "腎臟", "肺臟", "皮膚"], ans: 1, exp: "肝臟將氨轉化為毒性較低的尿素，最後由腎臟過濾形成尿液排出。" },
-            { q: "內分泌系統中，能分泌生長激素並調控其他內分泌腺的「總指揮」是？", options: ["甲狀腺", "腦垂腺", "腎上腺", "胰島"], ans: 1, exp: "腦垂腺可分泌多種促激素，影響其他內分泌腺的活動。" }
-          ],
-          "數學": [
-            { q: "化簡一元一次式：3(2x - 4) - 2(x - 5) = ？", options: ["4x - 2", "4x - 22", "4x + 2", "8x - 2"], ans: 0, exp: "原式 = 6x - 12 - 2x + 10 = 4x - 2。" },
-            { q: "解一元一次方程式：5x - 7 = 2x + 8，則 x = ？", options: ["3", "5", "-5", "1/3"], ans: 1, exp: "移項得 5x - 2x = 8 + 7 => 3x = 15 => x = 5。" },
-            { q: "若連續三個奇數的和為 57，則最大的奇數是多少？", options: ["17", "19", "21", "23"], ans: 2, exp: "設中間數為 x，則 (x-2)+x+(x+2)=57 => 3x=57 => x=19，最大奇數為 19+2=21。" },
-            { q: "某商品照成本加三成作為定價，再依定價打八折出售，結果賺了 80 元，請問成本是多少元？", options: ["1500", "2000", "2500", "3000"], ans: 1, exp: "設成本 x 元，定價 1.3x，售價 1.3x * 0.8 = 1.04x。1.04x - x = 80 => 0.04x = 80 => x = 2000。" },
-            { q: "解方程式：(x + 1)/2 - (2x - 1)/3 = 1，則 x = ？", options: ["-1", "1", "2", "-2"], ans: 0, exp: "同乘 6 得 3(x+1) - 2(2x-1) = 6 => 3x + 3 - 4x + 2 = 6 => -x + 5 = 6 => x = -1。" },
-            { q: "已知 x = -2 是方程式 2x + a = 3x - 1 的解，求 a 的值？", options: ["-3", "-1", "1", "3"], ans: 0, exp: "將 x = -2 代入：2(-2) + a = 3(-2) - 1 => -4 + a = -7 => a = -3。" },
-            { q: "父子兩人今年年齡和為 52 歲，4 年後父親年齡是兒子的 3 倍，請問兒子今年幾歲？", options: ["10", "11", "12", "13"], ans: 1, exp: "4年後兩人年齡和為 52+8=60 歲。設4年後兒子 x 歲，3x+x=60 => x=15，今年 15-4=11 歲。" },
-            { q: "若 2x - 3 與 5 - 4x 互為相反數，則 x = ？", options: ["1", "-1", "2", "-2"], ans: 0, exp: "互為相反數相加為 0：(2x - 3) + (5 - 4x) = 0 => -2x + 2 = 0 => x = 1。" },
-            { q: "計算 (-2)^3 + (-3)^2 × 2 = ？", options: ["10", "-10", "26", "-26"], ans: 0, exp: "(-8) + 9 × 2 = -8 + 18 = 10。" },
-            { q: "某班學生分組，若每 6 人一組則多出 2 人；若每 8 人一組則不足 4 人，請問該班有多少人？", options: ["20", "26", "32", "38"], ans: 0, exp: "設分成 x 組（每6人一組）：6x + 2 人。測試選項 20 人：20÷6=3餘2，20÷8=2餘4（不足4人），符合！" }
-          ],
-          "英文（示範）": [
-            { q: "Look! The boys ______ basketball on the playground right now.", options: ["play", "plays", "are playing", "is playing"], ans: 2, exp: "句首有 Look! 且句尾有 right now，表示現在進行式，主詞為複數 boys，故選 are playing。" },
-            { q: "A: ______ is your English class?  B: It's on Monday and Wednesday.", options: ["What time", "What day", "Where", "How"], ans: 1, exp: "回答為星期幾（Monday and Wednesday），疑問詞應使用 What day。" },
-            { q: "There ______ any milk in the refrigerator. Let's buy some.", options: ["isn't", "aren't", "is", "are"], ans: 0, exp: "milk 為不可數名詞，搭配單數動詞，且句中有 any 表示否定，故選 isn't。" },
-            { q: "My sister can ______ the piano very well, and she practices every day.", options: ["plays", "playing", "play", "to play"], ans: 2, exp: "助動詞 can 後面必須接原形動詞 play。" },
-            { q: "Please ______ quiet in the library. Everyone is reading.", options: ["be", "is", "are", "do"], ans: 0, exp: "祈使句以原形動詞開頭，quiet 為形容詞，需搭配原形 be 動詞。" },
-            { q: "A: Who ______ dinner in your family?  B: My father does.", options: ["cook", "cooks", "cooking", "is cook"], ans: 1, exp: "Who 當主詞時視為第三人稱單數，現在簡單式動詞需加 s。" },
-            { q: "The concert is ______ 7:30 ______ Friday evening.", options: ["at; in", "on; at", "at; on", "in; on"], ans: 2, exp: "具體時間點用 at，特定某一天的早中晚用 on。" },
-            { q: "Tom doesn't like apples, ______ his brother does.", options: ["and", "or", "so", "but"], ans: 3, exp: "前後語意轉折（湯姆不喜歡，但他弟弟喜歡），連接詞用 but。" },
-            { q: "Look at those ______. They are eating grass under the tree.", options: ["sheep", "sheeps", "horse", "cow"], ans: 0, exp: "those 後接複數名詞，sheep 單複數同形。" },
-            { q: "A: Thank you for your help.  B: ______", options: ["That's right.", "You're welcome.", "I'm sorry.", "Good idea."], ans: 1, exp: "回應感謝的標準用法為 You're welcome（不客氣）。" }
-          ]
-        }
+        subjects: [
+          {
+            id: "geography",
+            name: "地理",
+            desc: "康軒五、六課：臺灣的氣候與水文",
+            file: "./bank/g7_s1_e3_geography.json",
+            color: "#7ec8d9",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+          },
+          {
+            id: "history",
+            name: "歷史",
+            desc: "康軒七上期末考（獨立檔建置中）",
+            file: "./bank/g7_s1_e3_history.json",
+            color: "#ccaa88",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+          },
+          {
+            id: "science",
+            name: "自然（生物）",
+            desc: "消化、循環、神經與恆定",
+            file: "./bank/g7_s1_e3_science.json",
+            color: "#ddaacc",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>`
+          },
+          {
+            id: "math",
+            name: "數學",
+            desc: "一元一次式與方程式應用",
+            file: "./bank/g7_s1_e3_math.json",
+            color: "#bb6688",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 20 2 20 12 2"/><circle cx="12" cy="14" r="2.2"/></svg>`
+          }
+        ]
       }
     };
 
+    // 25時初音情境台詞
+    const MIKU_LINES = {
+      home: [
+        "「……歡迎來到沒有人的自習室。今天，也一起把題目慢慢完成吧。」",
+        "「……這裡很安靜，沒有人會打擾你。選一個頻道開始連線吧。」"
+      ],
+      subject: "「……想先複習哪一科呢？只要完成一輪，我就幫你在日曆上留下印記。」",
+      correct: [
+        "「……答對了。你的節奏，很穩定呢。」",
+        "「……嗯，很順利。繼續保持這個感覺吧。」",
+        "「……沒錯，就是這個答案。你真的很努力呢。」"
+      ],
+      wrong: [
+        "「……沒關係，看看解析就好。我會在這裡陪你。」",
+        "「……稍微停下來確認一下觀念吧，下一次一定能答對。」"
+      ],
+      finish: "「……辛苦了。今天的複習紀錄，我已經好好收進日誌裡了喔。」"
+    };
+
+    function setMikuLine(textOrArr) {
+      const text = Array.isArray(textOrArr)
+        ? textOrArr[Math.floor(Math.random() * textOrArr.length)]
+        : textOrArr;
+      document.getElementById("mikuDialogueText").textContent = text;
+    }
+
     // ==========================================
-    // 3. 狀態管理與日曆邏輯
+    // 3. 狀態與 1~31 日曆邏輯
     // ==========================================
     const STORAGE_KEY = "nightcord_study_logs_v1";
-    let viewDate = new Date(); // 目前日曆檢視的年月
+    const bankCache = {}; // 快取已載入的 JSON 題庫
+    let viewDate = new Date();
     let currentExamId = "G7_1_3";
-    let currentSubject = "";
+    let currentSubjectName = "";
     let quizQuestions = [];
     let currentIndex = 0;
     let score = 0;
     let startTime = 0;
     let timerInterval = null;
 
-    // 讀取本地打卡紀錄格式：{ "2026-12-11": [ { subject: "數學", score: 9, total: 10, seconds: 245, time: "21:30" } ] }
     function loadLogs() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch (e) { return {}; }
     }
 
     function saveLogs(logs) {
@@ -627,12 +1009,16 @@
     }
 
     function formatDateKey(year, month, day) {
-      const m = String(month + 1).padStart(2, "0");
-      const d = String(day).padStart(2, "0");
-      return `${year}-${m}-${d}`;
+      return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     }
 
-    // 渲染 1~31 日曆
+    // 25時專屬「無人世界水晶印記」SVG
+    const STAMP_SVG = `
+      <svg class="day-stamp" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" title="已完成當日複習">
+        <polygon points="14,2 25,14 14,26 3,14" fill="rgba(126, 200, 217, 0.22)" stroke="#7ec8d9" stroke-width="1.6"/>
+        <path d="M9.5 14.3 L12.8 17.5 L18.8 10.8" fill="none" stroke="#dde2f0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
     function renderCalendar() {
       const year = viewDate.getFullYear();
       const month = viewDate.getMonth();
@@ -645,7 +1031,6 @@
 
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
-
       let completedDaysCount = 0;
 
       for (let day = 1; day <= daysInMonth; day++) {
@@ -660,14 +1045,15 @@
         if (isCompleted) cell.classList.add("completed");
 
         cell.innerHTML = `
-          <span class="day-num">${day}</span>
-          ${isCompleted ? `<span class="day-sub-count">${dayRecords.length}科</span><span class="day-check">✓</span>` : ""}
+          <div class="day-top">
+            <span class="day-num">${day}</span>
+            ${isCompleted ? `<span class="day-sub-count">${dayRecords.length}科</span>` : ""}
+          </div>
+          ${isCompleted ? STAMP_SVG : ""}
         `;
-
         cell.onclick = () => showDayDetail(dateKey, dayRecords);
         grid.appendChild(cell);
       }
-
       document.getElementById("monthCompletedDays").textContent = completedDaysCount;
     }
 
@@ -697,7 +1083,7 @@
     };
 
     // ==========================================
-    // 4. 頁面切換與測驗控制
+    // 4. 頁面切換、JSON 載入與測驗控制
     // ==========================================
     function switchView(viewId) {
       ["homeView", "subjectView", "quizView", "resultView"].forEach(id => {
@@ -709,47 +1095,75 @@
     function goHome() {
       clearInterval(timerInterval);
       renderCalendar();
+      setMikuLine(MIKU_LINES.home);
       switchView("homeView");
     }
 
     function openExamMenu(examId) {
       currentExamId = examId;
-      const exam = QUESTION_BANK[examId];
+      const exam = EXAM_CONFIG[examId];
       document.getElementById("examTitleDisplay").textContent = exam.title;
+      document.getElementById("loadErrorBox").classList.add("hidden");
 
       const grid = document.getElementById("subjectGrid");
       grid.innerHTML = "";
 
-      Object.keys(exam.subjects).forEach(subName => {
-        const count = exam.subjects[subName].length;
+      exam.subjects.forEach(sub => {
         const btn = document.createElement("button");
         btn.className = "subject-btn";
+        btn.style.setProperty("--sub-color", sub.color);
         btn.innerHTML = `
-          <span class="sub-name">${subName}</span>
-          <span class="sub-count">題庫共 ${count} 題 / 每次抽 10 題</span>
+          <div class="sub-head">
+            <div class="sub-icon">${sub.icon}</div>
+            <span style="font-size:0.72rem; color:var(--text-muted);">${sub.file.replace('./bank/', '')}</span>
+          </div>
+          <div>
+            <span class="sub-name">${sub.name}</span>
+            <span class="sub-meta">${sub.desc}</span>
+          </div>
         `;
-        btn.onclick = () => startQuiz(subName);
+        btn.onclick = () => loadAndStartQuiz(sub);
         grid.appendChild(btn);
       });
 
+      setMikuLine(MIKU_LINES.subject);
       switchView("subjectView");
     }
 
-    function startQuiz(subName) {
-      currentSubject = subName;
-      const pool = [...QUESTION_BANK[currentExamId].subjects[subName]];
-      // 隨機洗牌並取前 10 題
-      pool.sort(() => Math.random() - 0.5);
-      quizQuestions = pool.slice(0, 10);
+    async function loadAndStartQuiz(subConfig) {
+      const errBox = document.getElementById("loadErrorBox");
+      errBox.classList.add("hidden");
 
-      currentIndex = 0;
-      score = 0;
-      startTime = Date.now();
+      try {
+        let data = bankCache[subConfig.file];
+        if (!data) {
+          const res = await fetch(`${subConfig.file}?v=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          data = await res.json();
+          bankCache[subConfig.file] = data;
+        }
 
-      document.getElementById("quizSubjectTitle").textContent = `${subName} - 深夜複習測驗`;
-      startTimer();
-      renderQuestion();
-      switchView("quizView");
+        if (!data.questions || data.questions.length === 0) {
+          throw new Error("題庫檔案內目前沒有題目");
+        }
+
+        currentSubjectName = subConfig.name;
+        const pool = [...data.questions];
+        pool.sort(() => Math.random() - 0.5);
+        quizQuestions = pool.slice(0, 10);
+
+        currentIndex = 0;
+        score = 0;
+        startTime = Date.now();
+
+        document.getElementById("quizSubjectTitle").textContent = `${subConfig.name} — 深夜複習測驗`;
+        startTimer();
+        renderQuestion();
+        switchView("quizView");
+      } catch (err) {
+        errBox.innerHTML = `無法載入題庫檔案 <code>${subConfig.file}</code>（${err.message}）。<br>請確認已將 <code>bank/</code> 資料夾完整上傳至 GitHub Pages（注意：直接雙擊本機 HTML 可能因瀏覽器 CORS 限制無法讀取外部 JSON，透過 GitHub Pages 網址開啟即可正常運作）。`;
+        errBox.classList.remove("hidden");
+      }
     }
 
     function startTimer() {
@@ -763,7 +1177,7 @@
     }
 
     function abortQuiz() {
-      if (confirm("確定要中斷這次測驗嗎？中斷將不會留下今日打卡紀錄喔。")) {
+      if (confirm("確定要中斷這次測驗嗎？中斷將不會留下今日打卡印記喔。")) {
         goHome();
       }
     }
@@ -771,6 +1185,8 @@
     function renderQuestion() {
       const qObj = quizQuestions[currentIndex];
       document.getElementById("questionProgress").textContent = `第 ${currentIndex + 1} / ${quizQuestions.length} 題`;
+      document.getElementById("questionUnit").textContent = qObj.unit || currentSubjectName;
+      document.getElementById("progressFill").style.width = `${((currentIndex) / quizQuestions.length) * 100}%`;
       document.getElementById("questionText").textContent = qObj.q;
 
       const optList = document.getElementById("optionsList");
@@ -799,16 +1215,19 @@
       if (selectedIdx === qObj.ans) {
         clickedBtn.classList.add("correct");
         score++;
+        setMikuLine(MIKU_LINES.correct);
       } else {
         clickedBtn.classList.add("wrong");
         allBtns[qObj.ans].classList.add("correct");
         const expBox = document.getElementById("explanationBox");
         expBox.innerHTML = `<strong>解析：</strong>${qObj.exp || "請再仔細確認觀念喔。"}`;
         expBox.classList.remove("hidden");
+        setMikuLine(MIKU_LINES.wrong);
       }
 
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
       const nextBtn = document.getElementById("nextQuestionBtn");
-      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? "完成並上傳紀錄 ✓" : "下一題 →";
+      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? "完成並蓋上今日印記 ✦" : "下一題 →";
       nextBtn.classList.remove("hidden");
     }
 
@@ -829,21 +1248,19 @@
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
       const record = {
-        exam: QUESTION_BANK[currentExamId].title,
-        subject: currentSubject,
+        exam: EXAM_CONFIG[currentExamId].title,
+        subject: currentSubjectName,
         score: score,
         total: quizQuestions.length,
         seconds: totalSeconds,
         time: timeStr
       };
 
-      // 1. 存入本地日誌
       const logs = loadLogs();
       if (!logs[dateKey]) logs[dateKey] = [];
       logs[dateKey].push(record);
       saveLogs(logs);
 
-      // 2. 若有設定 Google Apps Script 網址，同步傳送到雲端
       if (GAS_WEB_APP_URL) {
         fetch(GAS_WEB_APP_URL, {
           method: "POST",
@@ -853,7 +1270,6 @@
         }).catch(err => console.error("雲端同步失敗:", err));
       }
 
-      // 3. 顯示結算畫面
       const mins = Math.floor(totalSeconds / 60);
       const secs = totalSeconds % 60;
       const warningHtml = totalSeconds < 30
@@ -868,12 +1284,11 @@
         ${warningHtml}
       `;
 
-      // 切回當月以確保看到今天打勾
+      setMikuLine(MIKU_LINES.finish);
       viewDate = new Date();
       switchView("resultView");
     }
 
-    // 初始化
     renderCalendar();
   </script>
 </body>
