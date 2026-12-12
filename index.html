@@ -18,13 +18,13 @@
 
       /* 25時成員與無人世界初音代表色 */
       --n25-unit: #884499;
-      --n25-kanade: #bb6688;   /* 宵崎 奏 */
-      --n25-mafuyu: #8888cc;   /* 朝比奈 真冬 */
-      --n25-ena: #ccaa88;      /* 東雲 繪名 */
-      --n25-mizuki: #ddaacc;   /* 曉山 瑞希 */
+      --n25-kanade: #bb6688;   /* 數學 */
+      --n25-mafuyu: #8888cc;   /* 系統主紫 */
+      --n25-ena: #ccaa88;      /* 歷史 */
+      --n25-mizuki: #ddaacc;   /* 自然（生物） */
       --miku-hair: #dde2f0;    /* 25初音 銀白 */
-      --miku-cyan: #7ec8d9;    /* 25初音 異色瞳・冷藍 */
-      --miku-pink: #d48ab8;    /* 25初音 異色瞳・淡紫粉 */
+      --miku-cyan: #7ec8d9;    /* 地理 / 異色瞳・冷藍 */
+      --miku-pink: #d48ab8;    /* 異色瞳・淡紫粉 */
 
       --status-ok: #72c4a0;
       --status-err: #e27480;
@@ -152,7 +152,8 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .member-dots {
@@ -179,7 +180,7 @@
 
     .stats-badge strong {
       color: var(--miku-cyan);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     /* 25時初音 (無人世界) 陪伴橫幅卡片 */
@@ -264,7 +265,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-soft);
     }
@@ -282,6 +283,42 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+    }
+
+    /* 四科印章圖例條 */
+    .stamp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(13, 11, 21, 0.36);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(154, 146, 198, 0.14);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-main);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0e0c18;
+      background: var(--chip-color);
+      box-shadow: 0 0 6px var(--chip-color);
     }
 
     /* 月份控制與 1-31 日曆格子 */
@@ -325,11 +362,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      min-height: 68px;
-      padding: 6px 7px;
+      min-height: 78px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 5px;
       cursor: pointer;
       transition: 0.18s;
       position: relative;
@@ -348,20 +386,28 @@
     }
 
     .day-cell.completed {
-      background: linear-gradient(155deg, rgba(136, 136, 204, 0.22), rgba(126, 200, 217, 0.12));
-      border-color: rgba(126, 200, 217, 0.55);
+      background: linear-gradient(155deg, rgba(136, 136, 204, 0.16), rgba(34, 30, 52, 0.92));
+      border-color: rgba(154, 146, 198, 0.45);
+    }
+
+    .day-cell.all-clear {
+      background: linear-gradient(155deg, rgba(126, 200, 217, 0.18), rgba(212, 138, 184, 0.18));
+      border-color: rgba(126, 200, 217, 0.72);
+      box-shadow: 0 0 12px rgba(126, 200, 217, 0.18);
     }
 
     .day-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 2px;
     }
 
     .day-num {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
+      line-height: 1;
     }
 
     .day-cell.today .day-num {
@@ -369,17 +415,49 @@
     }
 
     .day-sub-count {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       color: var(--miku-hair);
-      background: rgba(13, 11, 21, 0.55);
-      padding: 1px 5px;
+      background: rgba(13, 11, 21, 0.6);
+      padding: 1px 4px;
       border-radius: 4px;
+      line-height: 1.2;
     }
 
-    .day-stamp {
-      align-self: flex-end;
-      width: 22px;
-      height: 22px;
+    .day-cell.all-clear .day-sub-count {
+      color: #0e0c18;
+      background: linear-gradient(90deg, var(--miku-cyan), var(--miku-pink));
+      font-weight: 700;
+    }
+
+    /* 四科獨立水晶印章格 (2x2) */
+    .stamps-4grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      width: 100%;
+    }
+
+    .sub-stamp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      border-radius: 5px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      border: 1px dashed rgba(155, 149, 181, 0.22);
+      color: rgba(155, 149, 181, 0.28);
+      background: rgba(13, 11, 21, 0.28);
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    .sub-stamp.lit {
+      border: 1px solid var(--st-color);
+      background: var(--st-bg);
+      color: var(--st-color);
+      box-shadow: 0 0 7px var(--st-glow);
+      text-shadow: 0 0 4px var(--st-glow);
     }
 
     .day-detail-bar {
@@ -538,6 +616,24 @@
       color: var(--sub-color, var(--miku-cyan));
     }
 
+    .sub-today-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .sub-today-badge.done {
+      background: rgba(114, 196, 160, 0.18);
+      color: var(--status-ok);
+      border: 1px solid rgba(114, 196, 160, 0.45);
+    }
+
+    .sub-today-badge.todo {
+      background: rgba(155, 149, 181, 0.12);
+      color: var(--text-muted);
+    }
+
     .sub-name {
       font-weight: 700;
       font-size: 1.02rem;
@@ -663,8 +759,11 @@
     }
 
     @media (max-width: 560px) {
-      .calendar-grid { gap: 5px; }
-      .day-cell { min-height: 56px; padding: 4px 5px; }
+      .panel { padding: 14px; }
+      .calendar-grid { gap: 4px; }
+      .day-cell { min-height: 66px; padding: 4px; gap: 3px; }
+      .day-sub-count { display: none; }
+      .sub-stamp { height: 16px; font-size: 0.58rem; border-radius: 3px; }
       .miku-banner { flex-direction: row; padding: 12px; }
       .miku-avatar-wrap { width: 64px; height: 64px; }
       .channel-card { flex-direction: column; align-items: flex-start; }
@@ -686,19 +785,16 @@
           <stop offset="100%" stop-color="#d48ab8" stop-opacity="0.04" />
         </linearGradient>
       </defs>
-      <!-- 遠景淡色幾何網格線 -->
       <g stroke="#8888cc" stroke-opacity="0.09" stroke-width="1">
         <line x1="0" y1="220" x2="1440" y2="540" />
         <line x1="180" y1="0" x2="960" y2="900" />
         <line x1="1260" y1="0" x2="480" y2="900" />
       </g>
-      <!-- 漂浮的無人世界三角光片 -->
       <polygon class="shard-float-1" points="120,90 245,140 155,255" fill="url(#shardLight)" stroke="#dde2f0" stroke-opacity="0.25" />
       <polygon class="shard-float-2" points="1180,80 1350,150 1230,275" fill="url(#shardCyan)" stroke="#7ec8d9" stroke-opacity="0.25" />
       <polygon class="shard-float-3" points="1040,590 1210,645 1095,785" fill="url(#shardLight)" stroke="#d48ab8" stroke-opacity="0.22" />
       <polygon class="shard-float-2" points="90,620 215,670 120,790" fill="url(#shardCyan)" stroke="#dde2f0" stroke-opacity="0.18" />
       <polygon class="shard-float-1" points="690,55 755,95 705,155" fill="url(#shardLight)" stroke="#dde2f0" stroke-opacity="0.2" />
-      <!-- 微弱星塵光點 -->
       <circle cx="320" cy="180" r="2.2" fill="#dde2f0" opacity="0.55" />
       <circle cx="1090" cy="230" r="2.5" fill="#7ec8d9" opacity="0.5" />
       <circle cx="880" cy="720" r="2" fill="#d48ab8" opacity="0.55" />
@@ -719,14 +815,14 @@
         </div>
       </div>
       <div class="header-right">
-        <div class="member-dots" title="25時成員色：奏・真冬・繪名・瑞希">
-          <i style="background: var(--n25-kanade);"></i>
-          <i style="background: var(--n25-mafuyu);"></i>
+        <div class="member-dots" title="四科代表色：地・歷・自・數">
+          <i style="background: var(--miku-cyan);"></i>
           <i style="background: var(--n25-ena);"></i>
           <i style="background: var(--n25-mizuki);"></i>
+          <i style="background: var(--n25-kanade);"></i>
         </div>
         <div class="stats-badge">
-          本月打卡：<strong id="monthCompletedDays">0</strong> 天
+          本月打卡：<strong id="monthCompletedDays">0</strong> 天（四科全滿 <strong id="monthAllClearDays" style="color: var(--miku-pink);">0</strong> 天）
         </div>
       </div>
     </header>
@@ -734,32 +830,22 @@
     <!-- 25時初音 (無人世界白蔥) 陪伴對話卡片 -->
     <section class="miku-banner">
       <div class="miku-avatar-wrap" aria-label="25時初音意象圖示">
-        <!-- 原創極簡二次元風格：25時初音（銀白不對稱長髮、異色瞳、黑白洋裝、無人世界碎片） -->
         <svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
-          <!-- 背景微光三角 -->
           <polygon points="50,6 92,82 8,82" fill="none" stroke="#7ec8d9" stroke-opacity="0.32" stroke-width="1.2" />
           <polygon points="80,14 90,28 74,26" fill="#dde2f0" fill-opacity="0.3" />
-          <!-- 銀白散亂雙馬尾／後髮輪廓 -->
           <path d="M22,42 C12,56 11,76 16,92 C23,86 27,72 28,58 Z" fill="#cfd6e8" />
           <path d="M78,42 C88,56 89,76 84,92 C77,86 73,72 72,58 Z" fill="#c3cae0" />
-          <!-- 頭部與銀白瀏海 -->
           <path d="M25,45 C25,24 36,16 50,16 C64,16 75,24 75,45 C75,62 64,71 50,71 C36,71 25,62 25,45 Z" fill="#f2f3f8" />
-          <!-- 上方覆蓋的銀白不規則瀏海 -->
           <path d="M23,46 C23,22 35,13 50,13 C65,13 77,22 77,46 C73,38 69,34 65,43 C61,33 56,31 52,44 C48,32 42,32 37,43 C32,34 27,38 23,46 Z" fill="#dde2f0" />
-          <!-- 25初音標誌：冷靜的異色瞳（左冷青藍、右淡紫粉） -->
           <ellipse cx="40" cy="51" rx="3.4" ry="4.2" fill="#232233" />
           <circle cx="40" cy="52" r="2.2" fill="#7ec8d9" />
           <circle cx="38.8" cy="49.5" r="1" fill="#ffffff" />
-
           <ellipse cx="60" cy="51" rx="3.4" ry="4.2" fill="#232233" />
           <circle cx="60" cy="52" r="2.2" fill="#d48ab8" />
           <circle cx="58.8" cy="49.5" r="1" fill="#ffffff" />
-          <!-- 淡淡的微笑／平靜嘴角 -->
           <path d="M47,61 Q50,63 53,61" fill="none" stroke="#8b88a2" stroke-width="1.4" stroke-linecap="round" />
-          <!-- 黑白領口與單調緞帶 -->
           <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#1e1c2b" stroke="#dde2f0" stroke-opacity="0.4" stroke-width="1" />
           <polygon points="50,73 43,80 50,86 57,80" fill="#dde2f0" fill-opacity="0.85" />
-          <!-- 漂浮微光音符 -->
           <path d="M16,22 L16,32 M16,22 L22,20" stroke="#d48ab8" stroke-width="1.5" stroke-linecap="round" />
           <circle cx="14" cy="32" r="2" fill="#d48ab8" />
         </svg>
@@ -771,14 +857,14 @@
           初音未來（沒有人的世界）
         </div>
         <div class="miku-text" id="mikuDialogueText">
-          「……歡迎來到沒有人的自習室。今天，也一起把題目慢慢完成吧。」
+          「……歡迎來到沒有人的自習室。每完成一科 10 題，就會點亮一顆專屬印記喔。」
         </div>
       </div>
     </section>
 
     <!-- 首頁視圖 -->
     <div id="homeView">
-      <!-- 1. 每日複習打卡日誌 (1-31號) -->
+      <!-- 1. 每日複習打卡日誌 (1-31號，四科獨立印章) -->
       <section class="panel" style="margin-bottom: 18px;">
         <div class="panel-header">
           <div class="panel-title">
@@ -788,7 +874,7 @@
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
-            每日連線打卡日誌（完成 1 科 10 題自動蓋章）
+            每日連線打卡日誌（四科獨立蓋章・同科不重複計算）
           </div>
           <div class="month-controls">
             <button class="btn-icon" id="prevMonthBtn">&lt; 上個月</button>
@@ -797,10 +883,20 @@
           </div>
         </div>
 
+        <!-- 四科印章顏色圖例 -->
+        <div class="stamp-legend">
+          <span>印記圖例：</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#7ec8d9;">地</span>地理</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#ccaa88;">歷</span>歷史</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#ddaacc;">自</span>自然（生物）</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#bb6688;">數</span>數學</span>
+          <span style="margin-left:auto; font-size:0.75rem;">✦ 四科全亮即達成當日全滿</span>
+        </div>
+
         <div class="calendar-grid" id="calendarGrid"></div>
 
         <div class="day-detail-bar" id="dayDetailBar">
-          點選上方 1～31 日期格子，可檢視當天實際完成的科目、答對率與專注耗時。
+          點選上方 1～31 日期格子，可檢視當天實際完成的每一科成績、作答次數與專注耗時。
         </div>
       </section>
 
@@ -830,9 +926,9 @@
               <div class="channel-info">
                 <h3>
                   # G7 上學期・第三次段考（期末考）
-                  <span class="tag-live">SEKAI 連線開放中</span>
+                  <span class="tag-live">四科 800 題已就緒</span>
                 </h3>
-                <p>收錄地理（康軒五、六課）、歷史、自然、數學獨立題庫，每輪抽 10 題。</p>
+                <p>地理、歷史、自然（生物）、數學各 200 題獨立題庫，每輪隨機抽 10 題並點亮該科專屬印記。</p>
               </div>
             </div>
             <button class="btn-enter">進入頻道</button>
@@ -866,7 +962,7 @@
         <button class="btn-icon" onclick="goHome()">返回首頁</button>
       </div>
       <p style="font-size: 0.87rem; color: var(--text-muted);">
-        請選擇要連線複習的科目（題庫由 <code>bank/*.json</code> 獨立載入，完成 10 題自動於日誌蓋章）：
+        請選擇要連線複習的科目（每科完成 10 題即點亮今日對應印章，重複練習同科也會記錄於詳情列）：
       </p>
       <div class="subject-grid" id="subjectGrid"></div>
       <div id="loadErrorBox" class="error-banner hidden"></div>
@@ -902,7 +998,7 @@
         <div class="panel-title">Nightcord 複習任務結算</div>
       </div>
       <div style="background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border-soft);">
-        <h3 style="color: var(--status-ok); margin-bottom: 10px;">✦ 今日無人世界印記已寫入日誌</h3>
+        <h3 style="color: var(--status-ok); margin-bottom: 10px;" id="resultHeadline">✦ 該科專屬印記已點亮並寫入日誌</h3>
         <p id="resultSummary" style="font-size: 0.94rem; line-height: 1.85;"></p>
       </div>
       <button class="btn-primary" onclick="goHome()">返回首頁查看打卡日誌</button>
@@ -916,8 +1012,45 @@
     const GAS_WEB_APP_URL = "";
 
     // ==========================================
-    // 2. 外部獨立題庫設定 (對應 bank/*.json)
-    //    之後只要新增/更新 JSON 檔，幾乎不用動 HTML！
+    // 2. 四科印章定義（順序與代表色）
+    // ==========================================
+    const SUBJECT_STAMPS = [
+      {
+        id: "geography",
+        name: "地理",
+        short: "地",
+        color: "#7ec8d9",
+        bg: "rgba(126, 200, 217, 0.22)",
+        glow: "rgba(126, 200, 217, 0.45)"
+      },
+      {
+        id: "history",
+        name: "歷史",
+        short: "歷",
+        color: "#ccaa88",
+        bg: "rgba(204, 170, 136, 0.22)",
+        glow: "rgba(204, 170, 136, 0.45)"
+      },
+      {
+        id: "science",
+        name: "自然（生物）",
+        short: "自",
+        color: "#ddaacc",
+        bg: "rgba(221, 170, 204, 0.22)",
+        glow: "rgba(221, 170, 204, 0.45)"
+      },
+      {
+        id: "math",
+        name: "數學",
+        short: "數",
+        color: "#bb6688",
+        bg: "rgba(187, 102, 136, 0.24)",
+        glow: "rgba(187, 102, 136, 0.5)"
+      }
+    ];
+
+    // ==========================================
+    // 3. 外部獨立題庫設定 (對應 bank/*.json)
     // ==========================================
     const EXAM_CONFIG = {
       "G7_1_3": {
@@ -926,7 +1059,7 @@
           {
             id: "geography",
             name: "地理",
-            desc: "康軒五、六課：臺灣的氣候與水文",
+            desc: "康軒五、六課：臺灣的氣候與水文（200題）",
             file: "./bank/g7_s1_e3_geography.json",
             color: "#7ec8d9",
             icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
@@ -934,7 +1067,7 @@
           {
             id: "history",
             name: "歷史",
-            desc: "康軒七上期末考（獨立檔建置中）",
+            desc: "康軒五、六課：清帝國農商與社會文化（200題）",
             file: "./bank/g7_s1_e3_history.json",
             color: "#ccaa88",
             icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
@@ -942,7 +1075,7 @@
           {
             id: "science",
             name: "自然（生物）",
-            desc: "消化、循環、神經與恆定",
+            desc: "康軒五、六章：協調作用與恆定性（200題）",
             file: "./bank/g7_s1_e3_science.json",
             color: "#ddaacc",
             icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>`
@@ -950,7 +1083,7 @@
           {
             id: "math",
             name: "數學",
-            desc: "一元一次式與方程式應用",
+            desc: "康軒第三章：一元一次方程式（200題）",
             file: "./bank/g7_s1_e3_math.json",
             color: "#bb6688",
             icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 20 2 20 12 2"/><circle cx="12" cy="14" r="2.2"/></svg>`
@@ -959,13 +1092,12 @@
       }
     };
 
-    // 25時初音情境台詞
     const MIKU_LINES = {
       home: [
-        "「……歡迎來到沒有人的自習室。今天，也一起把題目慢慢完成吧。」",
-        "「……這裡很安靜，沒有人會打擾你。選一個頻道開始連線吧。」"
+        "「……歡迎來到沒有人的自習室。每完成一科 10 題，就會點亮一顆專屬印記喔。」",
+        "「……這裡很安靜，沒有人會打擾你。今天想先點亮哪一科的印記呢？」"
       ],
-      subject: "「……想先複習哪一科呢？只要完成一輪，我就幫你在日曆上留下印記。」",
+      subject: "「……四科都已經準備好了。完成不同科目，日曆上的四顆印記會一顆一顆亮起來喔。」",
       correct: [
         "「……答對了。你的節奏，很穩定呢。」",
         "「……嗯，很順利。繼續保持這個感覺吧。」",
@@ -975,7 +1107,8 @@
         "「……沒關係，看看解析就好。我會在這裡陪你。」",
         "「……稍微停下來確認一下觀念吧，下一次一定能答對。」"
       ],
-      finish: "「……辛苦了。今天的複習紀錄，我已經好好收進日誌裡了喔。」"
+      finish: "「……辛苦了。這一科的專屬印記，我已經幫你點亮在今天的日誌上了。」",
+      allClear: "「……四科印記全部都點亮了呢。今天真的很了不起，好好休息吧。」"
     };
 
     function setMikuLine(textOrArr) {
@@ -986,10 +1119,10 @@
     }
 
     // ==========================================
-    // 3. 狀態與 1~31 日曆邏輯
+    // 4. 狀態與 1~31 四科獨立印章日曆邏輯
     // ==========================================
     const STORAGE_KEY = "nightcord_study_logs_v1";
-    const bankCache = {}; // 快取已載入的 JSON 題庫
+    const bankCache = {};
     let viewDate = new Date();
     let currentExamId = "G7_1_3";
     let currentSubjectName = "";
@@ -1012,12 +1145,14 @@
       return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     }
 
-    // 25時專屬「無人世界水晶印記」SVG
-    const STAMP_SVG = `
-      <svg class="day-stamp" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" title="已完成當日複習">
-        <polygon points="14,2 25,14 14,26 3,14" fill="rgba(126, 200, 217, 0.22)" stroke="#7ec8d9" stroke-width="1.6"/>
-        <path d="M9.5 14.3 L12.8 17.5 L18.8 10.8" fill="none" stroke="#dde2f0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`;
+    // 取得某日「不重複」已完成的科目名稱集合
+    function getUniqueSubjects(records) {
+      const set = new Set();
+      (records || []).forEach(r => {
+        if (r && r.subject) set.add(r.subject);
+      });
+      return set;
+    }
 
     function renderCalendar() {
       const year = viewDate.getFullYear();
@@ -1032,44 +1167,64 @@
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
       let completedDaysCount = 0;
+      let allClearDaysCount = 0;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateKey = formatDateKey(year, month, day);
         const dayRecords = logs[dateKey] || [];
-        const isCompleted = dayRecords.length > 0;
+        const uniqueSubs = getUniqueSubjects(dayRecords);
+        const doneCount = SUBJECT_STAMPS.filter(st => uniqueSubs.has(st.name)).length;
+        const isCompleted = doneCount > 0;
+        const isAllClear = doneCount === SUBJECT_STAMPS.length;
+
         if (isCompleted) completedDaysCount++;
+        if (isAllClear) allClearDaysCount++;
 
         const cell = document.createElement("div");
         cell.className = "day-cell";
         if (dateKey === todayKey) cell.classList.add("today");
         if (isCompleted) cell.classList.add("completed");
+        if (isAllClear) cell.classList.add("all-clear");
+
+        const stampsHtml = SUBJECT_STAMPS.map(st => {
+          const lit = uniqueSubs.has(st.name);
+          return `<span class="sub-stamp ${lit ? 'lit' : ''}" style="--st-color:${st.color}; --st-bg:${st.bg}; --st-glow:${st.glow};" title="${st.name}：${lit ? '已完成' : '尚未完成'}">${st.short}</span>`;
+        }).join("");
 
         cell.innerHTML = `
           <div class="day-top">
             <span class="day-num">${day}</span>
-            ${isCompleted ? `<span class="day-sub-count">${dayRecords.length}科</span>` : ""}
+            ${isCompleted ? `<span class="day-sub-count">${doneCount}/${SUBJECT_STAMPS.length}</span>` : ""}
           </div>
-          ${isCompleted ? STAMP_SVG : ""}
+          <div class="stamps-4grid">${stampsHtml}</div>
         `;
-        cell.onclick = () => showDayDetail(dateKey, dayRecords);
+        cell.onclick = () => showDayDetail(dateKey, dayRecords, uniqueSubs);
         grid.appendChild(cell);
       }
+
       document.getElementById("monthCompletedDays").textContent = completedDaysCount;
+      document.getElementById("monthAllClearDays").textContent = allClearDaysCount;
     }
 
-    function showDayDetail(dateKey, records) {
+    function showDayDetail(dateKey, records, uniqueSubs) {
       const bar = document.getElementById("dayDetailBar");
       if (!records || records.length === 0) {
         bar.innerHTML = `<strong>${dateKey}</strong>：尚無複習連線紀錄。`;
         return;
       }
-      const details = records.map(r => {
+      const doneNames = SUBJECT_STAMPS.filter(st => uniqueSubs.has(st.name)).map(st => st.name);
+      const missingNames = SUBJECT_STAMPS.filter(st => !uniqueSubs.has(st.name)).map(st => st.name);
+      const summaryLine = `已點亮 <strong>${doneNames.length} / ${SUBJECT_STAMPS.length} 科</strong>（共完成 ${records.length} 輪測驗）` +
+        (missingNames.length > 0 ? `｜尚未完成：${missingNames.join("、")}` : `｜<span style="color:var(--status-ok); font-weight:700;">✦ 今日四科全滿！</span>`);
+
+      const details = records.map((r, i) => {
         const mins = Math.floor(r.seconds / 60);
         const secs = r.seconds % 60;
         const flag = r.seconds < 30 ? " <span style='color:var(--status-err)'>[⚠作答過快]</span>" : "";
-        return `【${r.subject}】答對 ${r.score}/${r.total} 題（耗時 ${mins}分${secs}秒，${r.time}完成）${flag}`;
+        return `${i + 1}. 【${r.subject}】答對 ${r.score}/${r.total} 題（耗時 ${mins}分${secs}秒，${r.time}完成）${flag}`;
       }).join("<br>");
-      bar.innerHTML = `<strong>${dateKey} 複習紀錄：</strong><br>${details}`;
+
+      bar.innerHTML = `<strong>${dateKey} 複習紀錄：</strong>${summaryLine}<br><div style="margin-top:6px;">${details}</div>`;
     }
 
     document.getElementById("prevMonthBtn").onclick = () => {
@@ -1083,7 +1238,7 @@
     };
 
     // ==========================================
-    // 4. 頁面切換、JSON 載入與測驗控制
+    // 5. 頁面切換、JSON 載入與測驗控制
     // ==========================================
     function switchView(viewId) {
       ["homeView", "subjectView", "quizView", "resultView"].forEach(id => {
@@ -1105,17 +1260,22 @@
       document.getElementById("examTitleDisplay").textContent = exam.title;
       document.getElementById("loadErrorBox").classList.add("hidden");
 
+      const today = new Date();
+      const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+      const todaySubs = getUniqueSubjects(loadLogs()[todayKey] || []);
+
       const grid = document.getElementById("subjectGrid");
       grid.innerHTML = "";
 
       exam.subjects.forEach(sub => {
+        const doneToday = todaySubs.has(sub.name);
         const btn = document.createElement("button");
         btn.className = "subject-btn";
         btn.style.setProperty("--sub-color", sub.color);
         btn.innerHTML = `
           <div class="sub-head">
             <div class="sub-icon">${sub.icon}</div>
-            <span style="font-size:0.72rem; color:var(--text-muted);">${sub.file.replace('./bank/', '')}</span>
+            <span class="sub-today-badge ${doneToday ? 'done' : 'todo'}">${doneToday ? '今日已蓋章 ✓' : '今日尚未打卡'}</span>
           </div>
           <div>
             <span class="sub-name">${sub.name}</span>
@@ -1161,7 +1321,7 @@
         renderQuestion();
         switchView("quizView");
       } catch (err) {
-        errBox.innerHTML = `無法載入題庫檔案 <code>${subConfig.file}</code>（${err.message}）。<br>請確認已將 <code>bank/</code> 資料夾完整上傳至 GitHub Pages（注意：直接雙擊本機 HTML 可能因瀏覽器 CORS 限制無法讀取外部 JSON，透過 GitHub Pages 網址開啟即可正常運作）。`;
+        errBox.innerHTML = `無法載入題庫檔案 <code>${subConfig.file}</code>（${err.message}）。<br>請確認已將 <code>bank/</code> 資料夾完整上傳至 GitHub Pages。`;
         errBox.classList.remove("hidden");
       }
     }
@@ -1186,7 +1346,7 @@
       const qObj = quizQuestions[currentIndex];
       document.getElementById("questionProgress").textContent = `第 ${currentIndex + 1} / ${quizQuestions.length} 題`;
       document.getElementById("questionUnit").textContent = qObj.unit || currentSubjectName;
-      document.getElementById("progressFill").style.width = `${((currentIndex) / quizQuestions.length) * 100}%`;
+      document.getElementById("progressFill").style.width = `${(currentIndex / quizQuestions.length) * 100}%`;
       document.getElementById("questionText").textContent = qObj.q;
 
       const optList = document.getElementById("optionsList");
@@ -1227,7 +1387,7 @@
 
       document.getElementById("progressFill").style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
       const nextBtn = document.getElementById("nextQuestionBtn");
-      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? "完成並蓋上今日印記 ✦" : "下一題 →";
+      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? "完成並點亮該科印記 ✦" : "下一題 →";
       nextBtn.classList.remove("hidden");
     }
 
@@ -1270,6 +1430,14 @@
         }).catch(err => console.error("雲端同步失敗:", err));
       }
 
+      const uniqueToday = getUniqueSubjects(logs[dateKey]);
+      const doneCountToday = SUBJECT_STAMPS.filter(st => uniqueToday.has(st.name)).length;
+      const isAllClear = doneCountToday === SUBJECT_STAMPS.length;
+
+      document.getElementById("resultHeadline").textContent = isAllClear
+        ? "✦ 今日四科印記全部點亮達成！"
+        : `✦【${record.subject}】印記已點亮（今日進度 ${doneCountToday}/${SUBJECT_STAMPS.length} 科）`;
+
       const mins = Math.floor(totalSeconds / 60);
       const secs = totalSeconds % 60;
       const warningHtml = totalSeconds < 30
@@ -1284,7 +1452,7 @@
         ${warningHtml}
       `;
 
-      setMikuLine(MIKU_LINES.finish);
+      setMikuLine(isAllClear ? MIKU_LINES.allClear : MIKU_LINES.finish);
       viewDate = new Date();
       switchView("resultView");
     }
