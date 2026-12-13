@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東雲繪名的生物紀錄 | 25點開始的複習計畫</title>
+  <style>
+    :root {
+      --bg-deep: #15110e;
+      --bg-panel: rgba(34, 27, 23, 0.9);
+      --bg-card: rgba(47, 38, 32, 0.92);
+      --bg-hover: rgba(64, 52, 44, 0.96);
+      --accent: #ccaa88;
+      --accent-warm: #e6c7a8;
+      --border-soft: rgba(204, 170, 136, 0.3);
+      --text-main: #f5efe9;
+      --text-muted: #b8a798;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        linear-gradient(rgba(204, 170, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 170, 136, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 82% 12%, #36281f 0%, #16120f 55%, #0d0a08 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 56px;
+    }
+    .container { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
+
+    header {
+      background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 14px;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.18rem; font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, var(--accent-warm), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand small { display: block; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 1px; }
+    .btn-back {
+      text-decoration: none; background: var(--bg-card); border: 1px solid var(--border-soft);
+      color: var(--text-main); padding: 7px 14px; border-radius: 8px; font-size: 0.84rem;
+    }
+    .btn-back:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+    .char-banner {
+      background: linear-gradient(135deg, rgba(52, 40, 32, 0.92), rgba(24, 19, 16, 0.96));
+      border: 1px solid rgba(204, 170, 136, 0.45);
+      border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+    }
+    .char-avatar {
+      width: 74px; height: 74px; flex-shrink: 0; border-radius: 14px;
+      background: linear-gradient(160deg, #271e18, #423328);
+      border: 1px solid rgba(230, 199, 168, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .char-tag {
+      display: inline-block; font-size: 0.73rem; color: var(--accent-warm);
+      background: rgba(204, 170, 136, 0.2); border: 1px solid rgba(204, 170, 136, 0.5);
+      padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .char-quote { font-size: 0.93rem; line-height: 1.6; }
+
+    .panel { background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 14px; padding: 20px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    }
+    .section-head h2 { font-size: 1.05rem; color: #ffffff; }
+    .sem-badge {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(204, 170, 136, 0.2); color: var(--accent-warm); border: 1px solid rgba(204, 170, 136, 0.5);
+    }
+    .sem-badge.lock { background: rgba(184, 167, 152, 0.12); color: var(--text-muted); border-color: var(--border-soft); }
+
+    /* 繪名的素描卡片網格 */
+    .sketch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .sketch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+    }
+    .sketch-card::before {
+      content: "SKETCH NOTE";
+      position: absolute; top: 10px; right: 12px;
+      font-size: 0.65rem; letter-spacing: 1px; color: rgba(204, 170, 136, 0.45); font-weight: 700;
+    }
+    .sketch-card h3 { font-size: 0.98rem; color: var(--accent-warm); margin-bottom: 8px; }
+    .sketch-card ul { padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px; }
+    .sketch-card strong { color: #ffffff; }
+
+    .quiz-link-bar {
+      margin-top: 16px; background: rgba(204, 170, 136, 0.14);
+      border: 1px solid rgba(204, 170, 136, 0.42); border-radius: 10px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .btn-go {
+      text-decoration: none; background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      color: #15110e; font-weight: 700; font-size: 0.86rem; padding: 8px 16px; border-radius: 8px;
+    }
+    .locked-box {
+      opacity: 0.5; background: var(--bg-card); border: 1px dashed var(--border-soft);
+      border-radius: 10px; padding: 16px; font-size: 0.86rem; color: var(--text-muted);
+    }
+    @media (max-width: 640px) { .sketch-grid { grid-template-columns: 1fr; } .char-banner { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>東雲繪名的生物紀錄</h1>
+        <small>25點開始的複習計畫 // SHINONOME ENA — BIOLOGY SKETCHBOOK</small>
+      </div>
+      <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+    </header>
+
+    <section class="char-banner">
+      <div class="char-avatar" aria-label="東雲繪名意象頭像">
+        <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+          <!-- 栗棕色短髮 -->
+          <path d="M22,42 C20,62 24,74 30,80 L70,80 C76,74 80,62 78,42 Z" fill="#6b5040" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#faf2eb" />
+          <path d="M23,45 C23,20 35,12 50,12 C65,12 77,20 77,45 C72,36 65,33 58,42 C53,33 46,32 41,42 C34,34 28,37 23,45 Z" fill="#7c5d4b" />
+          <!-- 溫暖棕色雙眼 -->
+          <ellipse cx="40" cy="51" rx="3.3" ry="4" fill="#3a271c" />
+          <circle cx="40" cy="52" r="2.2" fill="#ccaa88" />
+          <ellipse cx="60" cy="51" rx="3.3" ry="4" fill="#3a271c" />
+          <circle cx="60" cy="52" r="2.2" fill="#ccaa88" />
+          <path d="M46,61 Q50,64 54,60" fill="none" stroke="#a6816b" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M32,74 Q50,70 68,74 L74,94 L26,94 Z" fill="#3a2e27" stroke="#ccaa88" stroke-opacity="0.5" />
+        </svg>
+      </div>
+      <div>
+        <span class="char-tag">✎ 東雲 繪名（網名：Enanan）</span>
+        <p class="char-quote">「哼，才不是為了你才熬夜把生物重點畫成觀察筆記的呢！反正都整理好了，G7 S1 這四張素描卡給我好好看熟喔！」</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S1 生物觀察紀錄（第五章協調作用・第六章恆定性）</h2>
+        <span class="sem-badge">G7 S1 開放中</span>
+      </div>
+
+      <div class="sketch-grid">
+        <div class="sketch-card">
+          <h3>01｜神經中樞與反射對照</h3>
+          <ul>
+            <li><strong>大腦</strong>：思考、記憶、語言、所有感覺（痛覺也在大腦！）。</li>
+            <li><strong>小腦</strong>：協調肌肉與身體平衡。</li>
+            <li><strong>腦幹</strong>：生命中樞（呼吸、心跳）＋頭部反射（瞳孔、眨眼、咳嗽）。</li>
+            <li><strong>脊髓</strong>：四肢軀幹反射（縮手、膝跳）＋上下傳遞訊息。</li>
+          </ul>
+        </div>
+
+        <div class="sketch-card">
+          <h3>02｜內分泌腺與植物感應</h3>
+          <ul>
+            <li><strong>腦垂腺</strong>（總指揮、生長激素）、<strong>甲狀腺</strong>（代謝與變態、缺碘腫大）、<strong>副甲狀腺</strong>（血鈣）。</li>
+            <li><strong>腎上腺素</strong>：緊急應變（心跳快、血糖升、<strong>腸胃蠕動慢</strong>）。</li>
+            <li><strong>植物向性</strong>：靠「生長素」（向光、向地、向觸，慢）。</li>
+            <li><strong>膨壓運動</strong>：靠「水分進出」（含羞草、捕蠅草、氣孔，快）。</li>
+          </ul>
+        </div>
+
+        <div class="sketch-card">
+          <h3>03｜體溫與呼吸氣體恆定</h3>
+          <ul>
+            <li><strong>內溫（鳥、哺乳）</strong>天冷耗氧增加產熱；<strong>外溫</strong>天冷體溫與耗氧皆降。</li>
+            <li><strong>呼吸運動口訣</strong>：吸氣「肋上膈下、腔大壓小氣進」；呼氣相反。</li>
+            <li><strong>加快呼吸訊號</strong>：血液中 <strong>CO₂ 濃度升高</strong>刺激腦幹！</li>
+            <li><strong>檢驗試劑</strong>：石灰水測 CO₂（變混濁）、氯化亞鈷試紙測水（藍➔粉紅）。</li>
+          </ul>
+        </div>
+
+        <div class="sketch-card">
+          <h3>04｜血糖、水分與排泄陷阱</h3>
+          <ul>
+            <li><strong>胰島</strong>分泌胰島素（降血糖存肝糖）＆升糖素（升血糖）；<strong>肝臟</strong>是倉庫不是分泌腺！</li>
+            <li><strong>排泄 vs. 排遺</strong>：排尿／排汗／呼 CO₂ 是排泄；<strong>排糞便是排遺</strong>！</li>
+            <li><strong>含氮廢物</strong>：<strong>肝臟</strong>將氨轉尿素 ➔ <strong>腎臟</strong>過濾形成尿液。</li>
+            <li><strong>毒性＆需水量</strong>：氨（魚）＞ 尿素（人、蛙）＞ 尿酸（鳥、蟲、爬蟲）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quiz-link-bar">
+        <div>
+          <strong style="color:#ffffff;">G7 S1 自然（生物）200 題段考題庫打卡</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">筆記看完了就去實戰吧！完成 10 題點亮今日「自」字水晶印記。</div>
+        </div>
+        <a class="btn-go" href="./index.html?exam=G7_1_3">前往 G7 S1 生物測驗 &rarr;</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S2 下學期生物紀錄（七年級下學期）</h2>
+        <span class="sem-badge lock">G7 S2 尚未開放</span>
+      </div>
+      <div class="locked-box">
+        G7 S2（生殖、遺傳、演化與生態系）觀察筆記將於下學期開學後解鎖。
+      </div>
+    </section>
+  </div>
+</body>
+</html>
