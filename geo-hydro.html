@@ -245,9 +245,30 @@
       filter: drop-shadow(0 0 6px currentColor);
     }
 
+    .river-group {
+      transition: opacity 0.22s ease;
+    }
+
+    #exploreSvg.has-selection .river-group {
+      opacity: 0.18;
+    }
+
+    #exploreSvg.has-selection .river-group:hover {
+      opacity: 0.75;
+    }
+
+    #exploreSvg.has-selection .river-group.selected {
+      opacity: 1;
+    }
+
     .river-group.selected .river-line {
       stroke-width: 7.5;
       filter: drop-shadow(0 0 10px currentColor);
+    }
+
+    .river-group.selected .river-label {
+      font-size: 12.5px;
+      fill: #ffffff;
     }
 
     .river-label {
@@ -477,21 +498,23 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;"><a class="btn-back" href="./mafuyu-geo.html">&larr; 朝比奈真冬的地理頻道</a><a class="btn-back" href="./geo-climate.html">切換：G7 S1 季風模擬</a><a class="btn-back" href="./index.html">自習室首頁</a></div>
     </header>
 
-    <section class="miku-bar">
-      <div class="miku-mini-avatar" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22,42 C12,56 11,76 16,92 C23,86 27,72 28,58 Z" fill="#cfd6e8" />
-          <path d="M78,42 C88,56 89,76 84,92 C77,86 73,72 72,58 Z" fill="#c3cae0" />
-          <path d="M25,45 C25,24 36,16 50,16 C64,16 75,24 75,45 C75,62 64,71 50,71 C36,71 25,62 25,45 Z" fill="#f2f3f8" />
-          <path d="M23,46 C23,22 35,13 50,13 C65,13 77,22 77,46 C73,38 69,34 65,43 C61,33 56,31 52,44 C48,32 42,32 37,43 C32,34 27,38 23,46 Z" fill="#dde2f0" />
-          <circle cx="40" cy="51" r="2.8" fill="#7ec8d9" />
-          <circle cx="60" cy="51" r="2.8" fill="#d48ab8" />
-          <path d="M47,61 Q50,63 53,61" fill="none" stroke="#8b88a2" stroke-width="1.6" stroke-linecap="round" />
+    <section class="miku-bar" style="border-color: rgba(136,136,204,0.42);">
+      <div class="miku-mini-avatar" aria-label="朝比奈真冬頭像" style="background: linear-gradient(160deg, #1a1836, #2d295c); border-color: rgba(136,136,204,0.45);">
+        <svg viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68,26 C86,32 90,56 80,82 C74,70 72,54 66,42 Z" fill="#463f78" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#f2f2fa" />
+          <path d="M24,45 C24,20 35,12 50,12 C65,12 76,20 76,45 C71,36 65,33 58,41 C54,32 46,32 42,41 C35,33 29,36 24,45 Z" fill="#524a8a" />
+          <ellipse cx="40" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="40" cy="51" r="2.2" fill="#8888cc" />
+          <ellipse cx="60" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="60" cy="51" r="2.2" fill="#8888cc" />
+          <line x1="47" y1="61" x2="53" y2="61" stroke="#8b88a8" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#242144" stroke="#8888cc" stroke-opacity="0.45" />
         </svg>
       </div>
       <div>
-        <span class="tag">初音未來（沒有人的世界）</span>
-        <p id="mikuSpeech">「……地理不只是背文字喔。先在地圖上摸熟 10 條主要河川的位置，再去挑戰盲圖定位吧。」</p>
+        <span class="tag" style="color: #a7d8eb;">❄ 朝比奈 真冬（網名：雪）</span>
+        <p id="mikuSpeech">「……先在地圖上點選河川，把這 10 條河川的位置記下來吧。點下去的時候，其他河川會先暗下來，比較好專心看。」</p>
       </div>
     </section>
 
@@ -596,7 +619,7 @@
               <text x="255" y="106" fill="#72c4a0" font-size="10">隔著分水嶺不受汙染 ✓</text>
             </svg>
           </div>
-          <p><strong>觀念區分：</strong>主支流交織的河道網絡叫<strong>水系</strong>；整個集水面積叫<strong>流域</strong>；中間隔開兩流域的山脊高地叫<strong>分水嶺</strong>（臺灣最大分水嶺＝中央山脈）。</p>
+          <p><strong>觀念區分：</strong><br>① <strong>水系</strong>：主支流交織的河道網絡<br>② <strong>流域</strong>：整個水系的集水面積<br>③ <strong>分水嶺</strong>：隔開相鄰兩流域的山脊高地（臺灣最大分水嶺＝中央山脈）</p>
         </article>
 
         <!-- 圖解 2: 東西部河川坡度剖面圖 -->
@@ -626,7 +649,7 @@
               <text x="322" y="198" fill="#7ec8d9" font-size="11">太平洋（東）</text>
             </svg>
           </div>
-          <p><strong>為什麼坡陡流急、留不住水？</strong>臺灣東西狹窄（最寬僅約 140 公里），中央山脈高達 3,000 公尺以上且<strong>位置偏東</strong>，雨水迅速奔流入海，不利航運卻具水力發電潛能。</p>
+          <p><strong>為什麼坡陡流急、留不住水？</strong><br>① 臺灣東西狹窄（最寬僅約 140 公里），中央山脈逾 3,000 公尺且<strong>位置偏東</strong><br>② 雨水迅速奔流入海，不利內河航運，但上游落差大具水力發電潛能</p>
         </article>
 
         <!-- 圖解 3: 北部穩定河川 vs. 南部荒溪型河川 -->
@@ -668,7 +691,7 @@
               <text x="299" y="194" text-anchor="middle" fill="#f0c37e" font-size="10.5">枯水期河灘常種西瓜・易起揚塵</text>
             </svg>
           </div>
-          <p><strong>段考必考對比：</strong>北部冬有東北季風雨，故四季皆有水；南部冬半年極乾燥，呈現標準<strong>荒溪型河川</strong>（冬夏水位落差達數十倍）。</p>
+          <p><strong>段考必考對比：</strong><br>① <strong>北部</strong>：冬有東北季風雨補水，四季皆有水、流量穩定<br>② <strong>南部</strong>：冬半年極乾燥，呈現標準<strong>荒溪型河川</strong>（冬夏水位落差達數十倍）</p>
         </article>
 
         <!-- 圖解 4: 上中下游與水庫選址 -->
@@ -700,7 +723,7 @@
               <text x="322" y="194" text-anchor="middle" fill="#eceaf6" font-size="10">下游</text>
             </svg>
           </div>
-          <p><strong>為什麼水庫蓋在中上游？</strong>上游山谷狹窄蓄水深、開發少水質淨；但必須做好<strong>集水區水土保持</strong>，否則暴雨泥沙沖入會導致水庫嚴重淤積、化肥流入會引發<strong>優養化</strong>。</p>
+          <p><strong>為什麼水庫蓋在中上游？</strong><br>① 上游山谷狹窄蓄水深、開發少且水質較潔淨<br>② 必須做好<strong>集水區水土保持</strong>，避免泥沙淤積與化肥流入造成<strong>優養化</strong></p>
         </article>
 
         <!-- 圖解 5: 雨多卻缺水與三大用水結構 -->
@@ -731,10 +754,11 @@
 
               <!-- 底部永續解法標籤 -->
               <text x="16" y="175" fill="#f0c37e" font-size="11" font-weight="700">永續開源節流：</text>
-              <text x="16" y="195" fill="#9b95b5" font-size="10.5">① 再生水廠（汙水淨化供工業）  ② 伏流水  ③ 降低管線漏水率  ④ 海綿城市滯洪池</text>
+              <text x="16" y="192" fill="#9b95b5" font-size="10">① 再生水廠（汙水淨化供工業）　② 伏流水（河床下備援水源）</text>
+              <text x="16" y="208" fill="#9b95b5" font-size="10">③ 降低管線漏水率（節流）　　　④ 海綿城市與滯洪池（韌性防洪）</text>
             </svg>
           </div>
-          <p><strong>缺水三大主因：</strong>① 人口密度極高（每人分得僅世界 1/6）；② 山高坡陡留不住水；③ 降雨時間（夏多冬少）與空間（山多平地少）分布不均。</p>
+          <p><strong>缺水三大主因：</strong><br>① 人口密度極高（每人每年分得僅世界平均 1/6）<br>② 山高坡陡，河川短促留不住水<br>③ 降雨時間（夏多冬少）與空間（山多平地少）分布不均</p>
         </article>
 
         <!-- 圖解 6: 西南沿海超抽地下水與地層下陷 -->
@@ -769,7 +793,7 @@
               <text x="250" y="55" text-anchor="middle" fill="#e27480" font-size="10.5" font-weight="700">大潮／颱風海水倒灌！</text>
             </svg>
           </div>
-          <p><strong>重災區與對策：</strong>雲林、嘉義、屏東西南沿海因養殖漁業與農業超抽地下水，引發<strong>地層下陷、海水倒灌與地下水鹹化</strong>；治本需推廣純海水／循環水養殖並封填違法水井。</p>
+          <p><strong>重災區與對策：</strong><br>① 雲林、嘉義、屏東西南沿海超抽地下水 ➔ <strong>地層下陷、海水倒灌、地下水鹹化</strong><br>② 治本對策：推廣純海水／循環水養殖，並封填違法深水井</p>
         </article>
 
       </div>
@@ -952,12 +976,23 @@
         </svg>`;
     }
 
+    function clearExploreSelection() {
+      selectedExploreId = null;
+      const svg = document.getElementById("exploreSvg");
+      svg.classList.remove("has-selection");
+      svg.querySelectorAll(".river-group").forEach(g => g.classList.remove("selected"));
+      document.querySelectorAll(".quick-pill").forEach(p => p.classList.remove("active"));
+      setMiku("「……現在 10 條河川都同時亮著了。點選其中一條，就能單獨聚焦觀察。」");
+    }
+
     function selectExploreRiver(id) {
       selectedExploreId = id;
       const r = RIVERS.find(x => x.id === id);
       if (!r) return;
 
-      document.querySelectorAll("#exploreSvg .river-group").forEach(g => {
+      const svg = document.getElementById("exploreSvg");
+      svg.classList.add("has-selection");
+      svg.querySelectorAll(".river-group").forEach(g => {
         g.classList.toggle("selected", g.getAttribute("data-id") === id);
       });
 
@@ -983,11 +1018,14 @@
           ${r.details.map(d => `<li>${d}</li>`).join("")}
         </ul>
         <div style="border-top:1px solid var(--border-soft); padding-top:10px;">
-          <span style="font-size:0.76rem; color:var(--text-muted); display:block; margin-bottom:6px;">快速切換 10 大必考河川：</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.76rem; color:var(--text-muted);">快速切換 10 大必考河川（點選會自動聚光）：</span>
+            <button class="quick-pill" onclick="clearExploreSelection()" style="border-color:rgba(136,136,204,0.5); color:#a7d8eb;">顯示全部</button>
+          </div>
           <div class="river-quick-pills">${pillsHtml}</div>
         </div>
       `;
-      setMiku(`「……現在看的是【${r.name}】，位在${r.region}。記得把它在臺灣地圖上的相對位置記在腦海裡喔。」`);
+      setMiku(`「……現在聚焦的是【${r.name}】，位在${r.region}。其他河川先暗下來了，這樣位置應該清楚很多。」`);
     }
 
     // ==================== 盲圖測驗邏輯 ====================

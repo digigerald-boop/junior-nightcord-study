@@ -247,8 +247,11 @@
       pointer-events: none;
     }
 
-    .hotspot-g { cursor: pointer; }
+    .hotspot-g { cursor: pointer; transition: opacity 0.2s ease; }
     .hotspot-g:hover .hs-core { r: 10; }
+    #climateSvg.has-selection .hotspot-g { opacity: 0.3; }
+    #climateSvg.has-selection .hotspot-g:hover { opacity: 0.8; }
+    #climateSvg.has-selection .hotspot-g.selected { opacity: 1; }
 
     .info-card {
       background: var(--bg-card);
@@ -445,21 +448,23 @@
       </div>
     </header>
 
-    <section class="miku-bar">
-      <div class="miku-mini-avatar" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22,42 C12,56 11,76 16,92 C23,86 27,72 28,58 Z" fill="#cfd6e8" />
-          <path d="M78,42 C88,56 89,76 84,92 C77,86 73,72 72,58 Z" fill="#c3cae0" />
-          <path d="M25,45 C25,24 36,16 50,16 C64,16 75,24 75,45 C75,62 64,71 50,71 C36,71 25,62 25,45 Z" fill="#f2f3f8" />
-          <path d="M23,46 C23,22 35,13 50,13 C65,13 77,22 77,46 C73,38 69,34 65,43 C61,33 56,31 52,44 C48,32 42,32 37,43 C32,34 27,38 23,46 Z" fill="#dde2f0" />
-          <circle cx="40" cy="51" r="2.8" fill="#7ec8d9" />
-          <circle cx="60" cy="51" r="2.8" fill="#d48ab8" />
-          <path d="M47,61 Q50,63 53,61" fill="none" stroke="#8b88a2" stroke-width="1.6" stroke-linecap="round" />
+    <section class="miku-bar" style="border-color: rgba(136,136,204,0.42);">
+      <div class="miku-mini-avatar" aria-label="朝比奈真冬頭像" style="background: linear-gradient(160deg, #1a1836, #2d295c); border-color: rgba(136,136,204,0.45);">
+        <svg viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68,26 C86,32 90,56 80,82 C74,70 72,54 66,42 Z" fill="#463f78" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#f2f2fa" />
+          <path d="M24,45 C24,20 35,12 50,12 C65,12 76,20 76,45 C71,36 65,33 58,41 C54,32 46,32 42,41 C35,33 29,36 24,45 Z" fill="#524a8a" />
+          <ellipse cx="40" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="40" cy="51" r="2.2" fill="#8888cc" />
+          <ellipse cx="60" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="60" cy="51" r="2.2" fill="#8888cc" />
+          <line x1="47" y1="61" x2="53" y2="61" stroke="#8b88a8" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#242144" stroke="#8888cc" stroke-opacity="0.45" />
         </svg>
       </div>
       <div>
-        <span class="tag">初音未來（沒有人的世界）</span>
-        <p id="mikuSpeech">「……只要搞懂『季風從哪裡吹來』跟『中央山脈擋在哪裡』，第五課的氣候考題就全部迎刃而解了喔。」</p>
+        <span class="tag" style="color: #a7d8eb;">❄ 朝比奈 真冬（網名：雪）</span>
+        <p id="mikuSpeech">「……只要看懂『風從哪裡吹來』跟『中央山脈擋在哪裡』，第五課的氣候考題其實很有規律。慢慢切換季節看看吧。」</p>
       </div>
     </section>
 
@@ -588,7 +593,7 @@
               <text x="299" y="193" text-anchor="middle" fill="#f0c37e" font-size="10.5">中心氣流上升 ➔ 多雲陰雨</text>
             </svg>
           </div>
-          <p><strong>必背口訣：</strong>「<strong>高順出下沉晴，低逆入上升雨</strong>」。等壓線越密集代表氣壓差越大、風速越強勁！</p>
+          <p><strong>必背口訣：</strong><br>① 北半球「<strong>高順出下沉晴，低逆入上升雨</strong>」<br>② 等壓線越密集，代表氣壓差越大、風速越強勁</p>
         </article>
 
         <!-- 圖解 2: 三大鋒面符號速查 -->
@@ -625,7 +630,7 @@
               <text x="225" y="205" fill="#72c4a0" font-size="10">勢力相當、連日陰雨綿綿</text>
             </svg>
           </div>
-          <p><strong>判讀重點：</strong>符號尖端／圓弧指向「鋒面前進方向」；5、6 月看見紅藍相間的<strong>滯留鋒</strong>，代表臺灣正處於梅雨季！</p>
+          <p><strong>判讀重點：</strong><br>① 符號尖端／圓弧指向「鋒面前進方向」<br>② 5、6 月看見紅藍相間的<strong>滯留鋒</strong>，代表臺灣正處於梅雨季</p>
         </article>
 
         <!-- 圖解 3: 北半球 vs 南半球氣候圖陷阱 -->
@@ -662,7 +667,7 @@
               <text x="299" y="196" text-anchor="middle" fill="#7ec8d9" font-size="9.5">6～8月有雨＝「冬季降雨」</text>
             </svg>
           </div>
-          <p><strong>段考最愛挖的坑：</strong>看氣候圖第一步一定要先看<strong>7月氣溫折線</strong>！向下凹代表在<strong>南半球</strong>，所以 6～8 月下大雨其实是「冬雨」不是夏雨！</p>
+          <p><strong>段考最愛挖的坑：</strong><br>① 看氣候圖第一步一定要先看<strong>7 月氣溫折線</strong><br>② 折線向下凹代表在<strong>南半球</strong>，因此 6～8 月降雨其實是「冬雨」不是夏雨</p>
         </article>
 
         <!-- 圖解 4: 基隆 vs 高雄 臺灣南北氣候圖對比 -->
@@ -705,7 +710,7 @@
               <text x="299" y="197" text-anchor="middle" fill="#f0c37e" font-size="10">冬在背風側 ➔ 11～3月極乾燥</text>
             </svg>
           </div>
-          <p><strong>判讀秘訣：</strong>看長條柱狀圖就能秒分南北——<strong>全年柱子都很高＝北部（基隆／宜蘭）</strong>；<strong>只在中間 6～8 月衝高、兩側幾乎貼地＝中南部（臺南／高雄）</strong>。</p>
+          <p><strong>判讀秘訣（看柱狀圖秒分南北）：</strong><br>① <strong>全年柱子都很高</strong>＝北部（基隆／宜蘭）<br>② <strong>只在 6～8 月衝高、兩側幾乎貼地</strong>＝中南部（臺南／高雄）</p>
         </article>
 
         <!-- 圖解 5: 四大降雨類型一覽 -->
@@ -739,7 +744,7 @@
               <text x="298" y="192" text-anchor="middle" fill="#72c4a0" font-size="9.5">正面貢獻：補充水庫防隔年大旱</text>
             </svg>
           </div>
-          <p><strong>核心共通點：</strong>無論哪一種降雨，核心物理原理都是<strong>「潮濕空氣被迫上升 ➔ 膨脹冷卻 ➔ 水氣凝結成雲致雨」</strong>！</p>
+          <p><strong>核心共通點：</strong><br>① 無論哪一種降雨，都是<strong>「潮濕空氣上升 ➔ 膨脹冷卻 ➔ 凝結成雲致雨」</strong><br>② 差別只在「空氣是被熱對流、山脈、鋒面還是颱風推上去」</p>
         </article>
 
         <!-- 圖解 6: 海拔高度與氣溫、氣壓關係 -->
@@ -768,7 +773,7 @@
               <text x="275" y="172" fill="#9b95b5" font-size="9.5">（空氣稀薄 ➔ 氣壓同步降低）</text>
             </svg>
           </div>
-          <p><strong>上次段考必記觀念：</strong>從臺北盆地開上林口台地（或爬合歡山、玉山），<strong>氣溫與氣壓會「同時下降」</strong>，這也是高山上洋芋片袋子會鼓起來的原因！</p>
+          <p><strong>上次段考必記觀念：</strong><br>① 從臺北盆地開上林口台地（或爬玉山），<strong>氣溫與氣壓會「同時下降」</strong><br>② 外部氣壓變低，這也是高山上密封洋芋片袋子會鼓起來的原因</p>
         </article>
 
       </div>
@@ -948,6 +953,12 @@
       currentSpotId = spotId;
       const data = SEASONS[currentSeason];
       const spot = data.hotspots.find(h => h.id === spotId) || data.hotspots[0];
+
+      const svg = document.getElementById("climateSvg");
+      svg.classList.add("has-selection");
+      svg.querySelectorAll(".hotspot-g").forEach(g => {
+        g.classList.toggle("selected", g.getAttribute("data-spot") === spot.id);
+      });
 
       // 渲染快速切換按鈕
       const pillsEl = document.getElementById("spotPills");
