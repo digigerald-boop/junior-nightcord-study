@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G7 S1 生物協調與恆定互動特訓室 | 東雲繪名的生物紀錄</title>
+  <style>
+    :root {
+      --bg-deep: #15110e;
+      --bg-panel: rgba(34, 27, 23, 0.92);
+      --bg-card: rgba(47, 38, 32, 0.94);
+      --bg-hover: rgba(64, 52, 44, 0.96);
+      --border-soft: rgba(204, 170, 136, 0.3);
+
+      --text-main: #f5efe9;
+      --text-muted: #b8a798;
+
+      --accent: #ccaa88;
+      --accent-warm: #e6c7a8;
+      --accent-gold: #f0c37e;
+      --accent-cyan: #7ec8d9;
+      --accent-pink: #ddaacc;
+
+      --status-ok: #72c4a0;
+      --status-err: #e27480;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        linear-gradient(rgba(204, 170, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 170, 136, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 82% 12%, #36281f 0%, #16120f 55%, #0d0a08 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 56px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand h1 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, var(--accent-warm), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      transition: 0.18s;
+      cursor: pointer;
+    }
+    .btn-back:hover { border-color: var(--accent-warm); background: var(--bg-hover); }
+
+    /* 繪名對話條 */
+    .ena-bar {
+      background: linear-gradient(135deg, rgba(52, 40, 32, 0.92), rgba(24, 19, 16, 0.96));
+      border: 1px solid rgba(204, 170, 136, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ena-mini-avatar {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #271e18, #423328);
+      border: 1px solid rgba(230, 199, 168, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ena-bar .tag {
+      font-size: 0.73rem;
+      color: var(--accent-warm);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .ena-bar p { font-size: 0.9rem; color: var(--text-main); }
+
+    /* 三大分頁 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .tab-btn small { font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
+    .tab-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .tab-btn.active {
+      background: linear-gradient(145deg, rgba(204, 170, 136, 0.24), rgba(230, 199, 168, 0.1));
+      border-color: var(--accent-warm);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(204, 170, 136, 0.22);
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== TAB 1: 人體解剖聚光探索 ==================== */
+    .body-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .body-frame {
+      background: radial-gradient(circle at 50% 42%, #29201a 0%, #17120e 72%, #100c09 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .body-frame svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    .organ-node { cursor: pointer; transition: opacity 0.22s ease; }
+    #bodySvg.has-selection .organ-node { opacity: 0.22; }
+    #bodySvg.has-selection .organ-node:hover { opacity: 0.8; }
+    #bodySvg.has-selection .organ-node.selected { opacity: 1; }
+    .organ-node.selected .organ-dot { filter: drop-shadow(0 0 10px currentColor); stroke: #ffffff; stroke-width: 2.5; }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(204, 170, 136, 0.16);
+      border: 1px solid rgba(204, 170, 136, 0.45);
+      color: var(--accent-warm);
+    }
+
+    .lines-box {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lines-box strong { color: var(--accent-gold); }
+
+    .mini-svg-box {
+      background: rgba(16, 12, 9, 0.65);
+      border: 1px solid rgba(204, 170, 136, 0.22);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .mini-svg-box .cap {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .q-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .q-pill:hover, .q-pill.active {
+      border-color: var(--accent-warm);
+      background: rgba(204, 170, 136, 0.25);
+      color: #ffffff;
+    }
+
+    /* ==================== TAB 2: 四大配對特訓 ==================== */
+    .match-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .match-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .match-tab.active {
+      border-color: var(--accent-warm);
+      background: rgba(204, 170, 136, 0.24);
+      color: #ffffff;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-col-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+
+    .m-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 13px 14px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.89rem;
+      transition: 0.16s;
+    }
+    .m-card:hover:not(:disabled) { border-color: var(--accent-warm); background: var(--bg-hover); }
+    .m-card.picked {
+      border-color: var(--accent-gold);
+      background: rgba(240, 195, 126, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(240, 195, 126, 0.24);
+    }
+    .m-card.matched {
+      border-color: var(--status-ok);
+      background: rgba(114, 196, 160, 0.16);
+      color: #c2f5de;
+      cursor: default;
+      opacity: 0.82;
+    }
+    .m-card.wrong {
+      border-color: var(--status-err);
+      background: rgba(226, 116, 128, 0.24);
+    }
+
+    .match-feedback {
+      margin-top: 14px;
+      background: rgba(16, 12, 9, 0.6);
+      border-left: 3px solid var(--accent-warm);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* ==================== TAB 3: 實驗偵探室 ==================== */
+    .case-selector { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .case-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .case-pill.active {
+      border-color: var(--accent-warm);
+      background: rgba(204, 170, 136, 0.25);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .case-pill.solved { border-color: var(--status-ok); color: #c2f5de; }
+
+    .dossier-card {
+      background: linear-gradient(155deg, rgba(52, 42, 34, 0.95), rgba(28, 22, 18, 0.96));
+      border: 1px solid rgba(230, 199, 168, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dossier-text {
+      background: rgba(16, 12, 9, 0.68);
+      border-left: 3px solid var(--accent-gold);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #faf2ea;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+
+    .clue-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .clue-btn {
+      background: rgba(240, 195, 126, 0.14);
+      border: 1px solid rgba(240, 195, 126, 0.5);
+      color: var(--accent-gold);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .clue-btn:hover, .clue-btn.active { background: var(--accent-gold); color: #15110e; font-weight: 700; }
+
+    .clue-hint-box {
+      margin-top: 10px;
+      background: rgba(240, 195, 126, 0.1);
+      border: 1px dashed rgba(240, 195, 126, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: #fae0b4;
+    }
+
+    .det-q-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: rgba(16, 12, 9, 0.55);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 12px 15px;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent-warm); background: var(--bg-hover); }
+    .opt-btn.correct { background: rgba(114, 196, 160, 0.2); border-color: var(--status-ok); color: #c2f5de; }
+    .opt-btn.wrong { background: rgba(226, 116, 128, 0.2); border-color: var(--status-err); color: #ffd0d5; }
+
+    .exp-box {
+      margin-top: 6px;
+      background: rgba(204, 170, 136, 0.14);
+      border-left: 3px solid var(--accent-warm);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-warm), var(--accent));
+      color: #15110e;
+      font-weight: 700;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 780px) {
+      .body-workspace { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+      .match-tabs { grid-template-columns: repeat(2, 1fr); }
+      .match-board { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>G7 S1 生物協調與恆定互動特訓室</h1>
+        <small>東雲繪名的生物紀錄 // G7 S1 第五章協調作用・第六章恆定性</small>
+      </div>
+      <div class="nav-links">
+        <a class="btn-back" href="./ena-bio.html">&larr; 東雲繪名的生物紀錄</a>
+        <a class="btn-back" href="./index.html?exam=G7_1_3">G7 S1 題庫打卡</a>
+        <a class="btn-back" href="./index.html">自習室首頁</a>
+      </div>
+    </header>
+
+    <section class="ena-bar">
+      <div class="ena-mini-avatar" aria-label="東雲繪名頭像">
+        <svg viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22,42 C20,62 24,74 30,80 L70,80 C76,74 80,62 78,42 Z" fill="#6b5040" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#faf2eb" />
+          <path d="M23,45 C23,20 35,12 50,12 C65,12 77,20 77,45 C72,36 65,33 58,42 C53,33 46,32 41,42 C34,34 28,37 23,45 Z" fill="#7c5d4b" />
+          <ellipse cx="40" cy="51" rx="3.3" ry="4" fill="#3a271c" />
+          <circle cx="40" cy="52" r="2.2" fill="#ccaa88" />
+          <ellipse cx="60" cy="51" rx="3.3" ry="4" fill="#3a271c" />
+          <circle cx="60" cy="52" r="2.2" fill="#ccaa88" />
+          <path d="M46,61 Q50,64 54,60" fill="none" stroke="#a6816b" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M32,74 Q50,70 68,74 L74,94 L26,94 Z" fill="#3a2e27" stroke="#ccaa88" stroke-opacity="0.5" />
+        </svg>
+      </div>
+      <div>
+        <span class="tag">✎ 東雲 繪名（網名：Enanan）</span>
+        <p id="enaSpeech">「哼，為了讓你考前別再把肝臟跟腎臟搞混，我可是連夜畫了這張互動解剖圖跟 10 份實驗檔案，給我好好練熟喔！」</p>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabBody" onclick="switchTab('body')">
+        <span>① 人體協調＆恆定解剖圖</span>
+        <small>點擊器官聚光・看功能與小圖解</small>
+      </button>
+      <button class="tab-btn" id="tabMatch" onclick="switchTab('match')">
+        <span>② 四大必考機制配對</span>
+        <small>神經・內分泌・感應・排泄連線</small>
+      </button>
+      <button class="tab-btn" id="tabLab" onclick="switchTab('lab')">
+        <span>③ 生物實驗偵探室</span>
+        <small>10 份段考實驗與情境檔案</small>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: 人體協調與恆定互動解剖圖 ==================== -->
+    <section id="viewBody" class="panel">
+      <div class="body-workspace">
+        <div>
+          <div class="body-frame">
+            <svg id="bodySvg" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-top:8px;">
+            ✦ 點選圖上任何一個器官節點，其他部位會暗下來方便聚焦觀察！
+          </div>
+        </div>
+
+        <div class="info-card" id="organInfoCard"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 四大必考機制配對 ==================== -->
+    <section id="viewMatch" class="panel hidden">
+      <div class="match-tabs">
+        <button class="match-tab active" id="mt_nerve" onclick="loadMatchSet('nerve')">① 神經與反射</button>
+        <button class="match-tab" id="mt_hormone" onclick="loadMatchSet('hormone')">② 內分泌與症狀</button>
+        <button class="match-tab" id="mt_response" onclick="loadMatchSet('response')">③ 感應與行為</button>
+        <button class="match-tab" id="mt_homeo" onclick="loadMatchSet('homeo')">④ 恆定與排泄</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 id="matchTitle" style="font-size:1.05rem; color:#ffffff;"></h2>
+          <p id="matchDesc" style="font-size:0.83rem; color:var(--text-muted);"></p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span style="font-size:0.85rem; color:var(--accent-warm);">完成進度：<strong id="matchProgress" style="color:var(--status-ok);">0 / 5</strong></span>
+          <button class="btn-back" onclick="loadMatchSet(currentMatchKey)">重新洗牌</button>
+        </div>
+      </div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <span class="match-col-title">STEP 1：點選左欄構造／現象</span>
+          <div id="matchLeftCol" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <span class="match-col-title">STEP 2：點選右欄對應機制／功能</span>
+          <div id="matchRightCol" class="match-col"></div>
+        </div>
+      </div>
+
+      <div id="matchFeedback" class="match-feedback">請先點選左邊一張卡片，再點選右邊對應的卡片進行配對！</div>
+    </section>
+
+    <!-- ==================== TAB 3: 生物實驗偵探室 ==================== -->
+    <section id="viewLab" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.06rem; color:#ffffff;"># 生物實驗偵探室（專攻段考實驗變因與因果推論）</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);">先點擊下方金色「🔍 實驗線索」看繪名給你的觀察提示，再回答推論題！</p>
+        </div>
+        <span style="font-size:0.85rem; color:var(--accent-warm);">已破案：<strong id="solvedCount" style="color:var(--status-ok);">0 / 10</strong> 份實驗</span>
+      </div>
+
+      <div class="case-selector" id="caseSelector"></div>
+
+      <div class="dossier-card">
+        <div class="dossier-meta">
+          <span id="caseCode" class="tag-pill" style="border-color:var(--accent-gold); color:var(--accent-gold);"></span>
+          <strong id="caseTitle" style="color:#ffffff; font-size:1.02rem;"></strong>
+        </div>
+        <div class="dossier-text" id="caseSourceText"></div>
+        <div class="clue-chips">
+          <span style="font-size:0.78rem; color:var(--text-muted);">🔍 點擊線索剖析：</span>
+          <div id="caseClues" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+        <div id="clueHintBox" class="clue-hint-box hidden"></div>
+      </div>
+
+      <div class="det-q-box">
+        <strong id="caseQuestion" style="font-size:0.98rem; color:#ffffff;"></strong>
+        <div id="caseOptions" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="caseExp" class="exp-box hidden"></div>
+        <button id="nextCaseBtn" class="btn-primary hidden" onclick="goNextCase()">前往下一份實驗 &rarr;</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ORGANS = [{"id": "cerebrum", "name": "大腦", "system": "神經系統（中樞）", "color": "#e6c7a8", "pos": [200, 62], "r": 24, "tag": "意識與感覺最高中樞", "lines": ["① 負責思考、學習、記憶、語言、情緒與<strong>所有感覺</strong>（視覺、聽覺、痛覺都在大腦產生！）", "② 左右半球交叉控制：<strong>左大腦控制右半身</strong>，右大腦控制左半身", "③ 若大腦受損但腦幹正常 ➔ 成為「植物人」（仍有自主呼吸與心跳）"], "miniType": "nerve"}, {"id": "cerebellum", "name": "小腦", "system": "神經系統（中樞）", "color": "#d4a373", "pos": [224, 90], "r": 12, "tag": "平衡與肌肉協調", "lines": ["① 負責協調全身骨骼肌活動與<strong>維持身體平衡</strong>", "② 體操選手、鳥類的小腦通常特別發達", "③ 酒精會麻痺大腦（判斷變慢）與<strong>小腦（走路東倒西歪）</strong>，故嚴禁酒駕"], "miniType": "nerve"}, {"id": "brainstem", "name": "腦幹", "system": "神經系統（生命中樞）", "color": "#e27480", "pos": [200, 102], "r": 11, "tag": "生命中樞＆頭部反射", "lines": ["① 控制呼吸、心跳、血壓、體溫調節等生命現象，受損即判定為「<strong>腦死</strong>」", "② 掌管<strong>頭部以上反射</strong>：瞳孔縮放、眨眼、咳嗽、打噴嚏、吞嚥、分泌唾液", "③ 劇烈運動時，是血液中「<strong>二氧化碳濃度升高</strong>」刺激腦幹加快呼吸頻率！"], "miniType": "breath"}, {"id": "pituitary", "name": "腦垂腺", "system": "內分泌系統（總指揮）", "color": "#f0c37e", "pos": [186, 86], "r": 9, "tag": "內分泌系統總指揮", "lines": ["① 分泌<strong>生長激素</strong>：幼年過多 ➔ 巨人症；幼年過少 ➔ 侏儒症（智力正常）；成年過多 ➔ 肢端肥大症", "② 分泌多種「促激素」調控甲狀腺、腎上腺與性腺等其他內分泌腺", "③ 內分泌腺皆為「無管腺」，激素直接進入<strong>血液循環</strong>運送"], "miniType": "hormone"}, {"id": "thyroid", "name": "甲狀腺／副甲狀腺", "system": "內分泌系統", "color": "#7ec8d9", "pos": [200, 142], "r": 13, "tag": "代謝發育＆血鈣調節", "lines": ["① <strong>甲狀腺素</strong>：促進細胞代謝與生長發育（促進蝌蚪變態）；成年過多 ➔ 消瘦、心悸、凸眼；幼年不足 ➔ 呆小症（矮小且智能遲緩）", "② 飲食缺乏「<strong>碘</strong>」會導致甲狀腺腫大（大脖子病）", "③ 背面四顆<strong>副甲狀腺</strong>調節「血鈣濃度」，分泌不足會導致低血鈣肌肉抽搐"], "miniType": "hormone"}, {"id": "spinal", "name": "脊髓", "system": "神經系統（中樞）", "color": "#b4a7f5", "pos": [200, 200], "r": 11, "tag": "四肢反射＆訊息通道", "lines": ["① 負責「上下傳遞訊息」（將受器訊息傳上腦，把腦命令傳下四肢）", "② 掌管<strong>頸部以下軀幹與四肢反射</strong>：手碰燙物縮回、腳踩尖物抬腳、膝跳反射", "③ 必考陷阱：縮腳反射由脊髓完成，<strong>感覺到痛</strong>則是訊息上傳至「大腦」才產生！"], "miniType": "reflex"}, {"id": "lungs", "name": "肺臟與橫膈", "system": "呼吸＆排泄器官", "color": "#72c4a0", "pos": [155, 222], "r": 22, "tag": "氣體交換＆呼吸運動", "lines": ["① <strong>肺泡</strong>壁薄、濕潤、表面積大且布滿微血管，藉「擴散作用」交換 O₂ 與 CO₂", "② 吸氣口訣：<strong>肋骨上舉、橫膈下降 ➔ 胸腔擴大、壓小氣進</strong>；呼氣完全相反", "③ 肺臟同時也是「<strong>排泄器官</strong>」，負責排出細胞呼吸產生的 CO₂ 與水蒸氣"], "miniType": "breath"}, {"id": "liver", "name": "肝臟", "system": "恆定核心倉庫", "color": "#cc8866", "pos": [162, 294], "r": 20, "tag": "儲肝糖＆將氨轉尿素", "lines": ["① <strong>血糖倉庫</strong>：受胰島素刺激將葡萄糖轉存為「肝糖」；受升糖素／腎上腺素刺激分解肝糖釋入血液", "② <strong>解毒轉化</strong>：將蛋白質代謝產生的劇毒「<strong>氨</strong>」，轉化為毒性較低的「<strong>尿素</strong>」", "③ 必考區分：肝臟負責「合成尿素」，不是「製造尿液」（製造尿液的是腎臟）！"], "miniType": "sugar"}, {"id": "pancreas", "name": "胰臟（胰島）", "system": "內分泌＋外分泌", "color": "#ddaacc", "pos": [230, 314], "r": 14, "tag": "胰島素＆升糖素拮抗", "lines": ["① 雙重功能：外分泌「胰液」助消化；內分泌部「<strong>胰島</strong>」分泌胰島素與升糖素", "② <strong>胰島素（降血糖）</strong>：飯後分泌增加，促進利用葡萄糖並合成肝糖；不足易患糖尿病", "③ <strong>升糖素（升血糖）</strong>：飢餓低血糖時分泌增加，促使肝臟分解肝糖釋放葡萄糖"], "miniType": "sugar"}, {"id": "kidney", "name": "腎臟與腎上腺", "system": "泌尿排泄＋緊急激素", "color": "#ff9eb5", "pos": [238, 360], "r": 16, "tag": "濾尿素成尿＆腎上腺素", "lines": ["① <strong>腎臟</strong>：過濾血液中「尿素」與多餘水分形成尿液（腎靜脈尿素濃度明顯低於腎動脈）", "② 泌尿順序：<strong>腎臟 ➔ 輸尿管 ➔ 膀胱（暫存）➔ 尿道</strong>；水分多尿多、缺水尿少色深", "③ 頂端<strong>腎上腺</strong>分泌「腎上腺素」：緊急危難時心跳加快、血壓與血糖上升、<strong>腸胃蠕動減慢</strong>"], "miniType": "excrete"}];
+    const MATCH_SETS = {"nerve": {"title": "配對 1｜神經中樞 × 負責功能與反射", "desc": "先點左邊的「神經構造」，再點右邊對應的「功能或反射類型」！", "pairs": [{"id": "n1", "left": "大腦", "right": "思考、記憶、語言與產生「痛覺」", "exp": "所有感覺（視覺、聽覺、痛覺等）與意識判斷都發生在大腦！"}, {"id": "n2", "left": "小腦", "right": "協調全身骨骼肌與維持身體平衡", "exp": "鳥類與體操選手小腦特別發達；酒駕會麻痺小腦導致步態不穩。"}, {"id": "n3", "left": "腦幹", "right": "呼吸心跳（生命中樞）＋瞳孔／咳嗽／眨眼反射", "exp": "腦幹受損即判定為「腦死」；頭部以上反射多由腦幹控制。"}, {"id": "n4", "left": "脊髓", "right": "四肢縮手／膝跳反射＋上下傳遞訊息", "exp": "腳踩尖物先由脊髓立刻縮腳，訊息再上傳大腦才感覺到痛。"}, {"id": "n5", "left": "左大腦半球受損", "right": "導致「右半身」肢體癱瘓無力", "exp": "大腦神經纖維交叉控制身體：左腦控右半身、右腦控左半身。"}]}, "hormone": {"title": "配對 2｜內分泌腺 × 激素功能與異常症狀", "desc": "分清楚各種激素過多／過少的病症，尤其「侏儒症 vs. 呆小症」必考！", "pairs": [{"id": "h1", "left": "腦垂腺（生長激素）", "right": "幼年過多 ➔ 巨人症；幼年過少 ➔ 侏儒症（智力正常）", "exp": "腦垂腺也是內分泌總指揮，分泌促激素調控其他腺體。"}, {"id": "h2", "left": "甲狀腺（甲狀腺素）", "right": "促進代謝與蝌蚪變態；幼年不足 ➔ 呆小症（智力遲緩）", "exp": "成年甲狀腺亢進則消瘦、易緊張、心悸、凸眼；缺「碘」會腫大。"}, {"id": "h3", "left": "副甲狀腺", "right": "調節血鈣濃度；分泌不足 ➔ 肌肉抽搐痙攣", "exp": "副甲狀腺包埋在甲狀腺背面，專門調控血液中鈣離子濃度。"}, {"id": "h4", "left": "腎上腺（腎上腺素）", "right": "緊急應變：心跳加快、血糖上升、腸胃蠕動減慢", "exp": "面對威脅或百米衝刺時大量分泌，將血液優先調度給肌肉與腦部。"}, {"id": "h5", "left": "胰島（胰島素／升糖素）", "right": "飯後降血糖存肝糖；不足易患糖尿病", "exp": "胰島素為蛋白質類激素，糖尿病患者須採注射而非口服以免被消化分解。"}]}, "response": {"title": "配對 3｜植物感應＆動物行為 × 核心機制", "desc": "必考區分：植物「向性（生長素）」vs.「膨壓運動（水分）」，以及動物「趨性」！", "pairs": [{"id": "r1", "left": "綠豆莖的「向光性」", "right": "背光側「生長素」濃度較高、生長較快而彎向光源", "exp": "向性由生長素分布不均造成，反應較慢且具方向性。"}, {"id": "r2", "left": "橫放盆栽根「向地性」", "right": "受地球引力刺激，胚根一律向下彎曲扎根", "exp": "根部為正向地性、莖部為背地性（負向地性），與光線無關。"}, {"id": "r3", "left": "含羞草觸發＆捕蠅草捕蟲", "right": "局部細胞「水分進出（膨壓改變）」，反應極快且可逆", "exp": "酢漿草睡眠運動、保衛細胞氣孔開閉也全部都是水分膨壓變化！"}, {"id": "r4", "left": "飛蛾撲火 vs. 蟑螂避光", "right": "動物本能「正趨光性」vs.「負趨光性」", "exp": "動物整體朝向或背離刺激源移動叫「趨性」，植物局部彎曲才叫「向性」。"}, {"id": "r5", "left": "黑猩猩用樹枝釣白蟻", "right": "大腦發達展現的後天「學習行為」", "exp": "蜘蛛結網、蜜蜂跳8字舞、鮭魚洄游是本能；用工具、走迷宮進步是學習。"}]}, "homeo": {"title": "配對 4｜生物恆定性＆排泄 × 器官與物質", "desc": "這組全都是段考送分題與陷阱題，把「排泄 vs. 排遺」徹底釘死！", "pairs": [{"id": "x1", "left": "肝臟（解毒代謝）", "right": "將蛋白質代謝產生的劇毒「氨」轉為「尿素」", "exp": "肝臟產尿素、腎臟濾尿素形成尿液，兩個器官分工絕不能搞反！"}, {"id": "x2", "left": "腎臟（泌尿系統）", "right": "過濾血液中尿素與多餘水分形成尿液（腎靜脈尿素減少）", "exp": "洗腎機（血液透析）就是用來替代受損腎臟的過濾功能。"}, {"id": "x3", "left": "大腸與肛門排出糞便", "right": "屬於「排遺作用」（未消化食物殘渣，非排泄！）", "exp": "排尿、排汗、肺呼出 CO₂ 與水蒸氣才是「排泄」（排除細胞代謝廢物）。"}, {"id": "x4", "left": "鳥類、昆蟲與爬蟲類", "right": "以白色不溶於水的「尿酸」排含氮廢物（最省水）", "exp": "毒性與需水量排序：氨（魚類）＞ 尿素（人類、青蛙）＞ 尿酸（鳥、爬蟲、昆蟲）。"}, {"id": "x5", "left": "皮膚（汗腺與微血管）", "right": "炎熱擴張排汗散熱＋排泄少量水分鹽分尿素", "exp": "寒冷時則微血管收縮（臉色蒼白減少散熱）＋骨骼肌顫抖產熱。"}]}};
+    const DETECTIVE_CASES = [{"id": "bio1", "code": "實驗 01｜神經反應", "title": "課本必考〈接尺實驗與反應時間〉", "sourceText": "小美與同學進行接尺實驗：同學無預警放開直尺，小美用眼睛看到後立刻伸手接住。第一次接在 24 公分處；經過反覆練習 10 次後，第 10 次接在 12 公分處（接尺距離明顯縮短）。", "clues": [{"word": "眼睛看到 ➔ 手接住", "hint": "路徑為：眼（受器）➔ 視神經 ➔ 大腦 ➔ 脊髓 ➔ 運動神經 ➔ 手部肌肉（動器）。"}, {"word": "反覆練習後距離縮短", "hint": "接尺距離越短＝反應時間越短！只有經過「大腦」的意識行為才能靠練習進步。"}, {"word": "不是反射作用", "hint": "反射作用（如縮手、膝跳）不經大腦，反應時間固定，不會因練習變快！"}], "question": "根據這項接尺實驗的現象，下列哪一項推論「最正確」？", "options": ["接尺屬於「脊髓反射」，完全不需要經過大腦思考", "接尺屬於「意識行為」，反覆練習能讓大腦與神經傳導更熟練，進而縮短反應時間", "接尺距離從 24 公分變 12 公分，代表小美的反應變慢了一倍", "這項實驗的受器是手部皮膚，動器是眼睛視網膜"], "ans": 1, "exp": "① 接尺必須經由「大腦」整合視覺與運動指令，因此屬於意識行為（不是反射），可以透過反覆練習縮短反應時間。<br>② 刻度越接近 0（距離越短），代表尺掉落的時間越短、反應越快！"}, {"id": "bio2", "code": "實驗 02｜皮膚感覺", "title": "經典陷阱〈左手熱水・右手冰水 ➔ 同入溫水〉", "sourceText": "實驗桌上有三杯水：甲杯 40°C 熱水、乙杯 25°C 溫水、丙杯 10°C 冰水。小安先將「左手」放入甲杯（40°C）、「右手」放入丙杯（10°C）浸泡 1 分鐘後，再同時將雙手移入乙杯（25°C）溫水中。", "clues": [{"word": "左手：40°C ➔ 25°C", "hint": "溫度下降了 15°C！皮膚溫度受器感應到降溫 ➔ 覺得「冷」。"}, {"word": "右手：10°C ➔ 25°C", "hint": "溫度上升了 15°C！皮膚溫度受器感應到升溫 ➔ 覺得「熱」。"}, {"word": "相對溫度變化", "hint": "人類皮膚感受的是「溫度的相對變化」，不是像溫度計一樣測量絕對度數！"}], "question": "當雙手同時放入 25°C 的乙杯溫水中時，小安左、右手的感覺分別為何？這證明了什麼？", "options": ["左手覺得冷、右手覺得熱；證明皮膚感受的是溫度的「相對變化」而非絕對溫度", "左手覺得熱、右手覺得冷；證明左手溫度受器比較靈敏", "雙手都精準感覺到 25°C 溫溫的；證明皮膚能當作精密溫度計", "雙手都完全失去感覺；證明溫水會麻痺神經"], "ans": 0, "exp": "① 左手從 40°C 降到 25°C（降溫 ➔ 覺得冷）；右手從 10°C 升到 25°C（升溫 ➔ 覺得熱）。<br>② 結論：皮膚受器只對「溫度變化方向」敏感，因此測水溫還是要靠溫度計，不能只靠手摸。"}, {"id": "bio3", "code": "實驗 03｜視覺疲勞", "title": "色彩錯覺〈綠底紅花 ➔ 凝視 30 秒看白紙〉", "sourceText": "小傑在明亮燈光下，專心盯著一張「綠底、紅花、黑字」的圖卡 30 秒不眨眼，接著立刻將視線移到一張空白的白紙上，結果在白紙上浮現出一朵清晰的彩色花朵影像。", "clues": [{"word": "凝視 30 秒", "hint": "長時間看同一顏色會使視網膜上對應的色光受器產生「視覺疲勞」。"}, {"word": "看空白白紙", "hint": "白光包含所有色光；未疲勞的「互補色」受器反應較強，形成負片後像！"}, {"word": "互補色配對", "hint": "紅 ⇄ 綠、藍 ⇄ 黃、黑 ⇄ 白！"}], "question": "小傑在白紙上看到的「負片後像」顏色組合最可能是下列哪一項？", "options": ["綠底、紅花、黑字（與原圖完全相同）", "紅底、綠花、白字（與原圖呈互補色）", "藍底、黃花、黑字", "完全一片漆黑，什麼都看不到"], "ans": 1, "exp": "① 負片後像是「視覺暫留＋視覺疲勞」共同造成的現象，顏色會變成原圖的互補色。<br>② 綠底 ➔ 紅底、紅花 ➔ 綠花、黑字 ➔ 白字，故選「紅底、綠花、白字」。"}, {"id": "bio4", "code": "實驗 04｜臨床診斷", "title": "神經路徑〈脊髓腰部完全斷裂病患檢測〉", "sourceText": "一名車禍傷患送醫檢查：他的大腦、小腦與腦幹皆完好無損，意識清醒且能正常交談，但「脊髓腰部」因重創完全斷裂（訊息無法通過斷裂處上下傳遞）。醫師用針輕刺該傷患的腳底進行神經檢測。", "clues": [{"word": "腰部以下脊髓反射弧完整", "hint": "腳底受器 ➔ 感覺神經 ➔ 腰部以下脊髓 ➔ 運動神經 ➔ 腿肌，這條迴路沒斷！"}, {"word": "訊息無法上傳至大腦", "hint": "痛覺必須傳到「大腦」才會產生，脊髓斷了所以訊息上不去！"}, {"word": "意識清醒", "hint": "大腦與腦幹完好，故說話、思考、呼吸心跳與眼睛瞳孔反射都完全正常。"}], "question": "當醫師用針輕刺該傷患的腳底時，最可能觀察到下列哪一種現象？", "options": ["腳會產生縮回反射，但傷患的大腦完全感覺不到痛", "傷患大喊好痛，但腳完全無法動彈", "腳不會縮回，大腦也感覺不到痛", "腳會縮回，且傷患大喊好痛"], "ans": 0, "exp": "① 縮腳反射只需要「腰部以下脊髓」就能獨立完成，不經大腦 ➔ 所以腳依然會縮回。<br>② 但神經衝動無法越過斷裂處上傳至「大腦」 ➔ 所以大腦完全感覺不到痛！"}, {"id": "bio5", "code": "實驗 05｜內分泌實驗", "title": "兩生類變態〈蝌蚪水中添加微量激素實驗〉", "sourceText": "研究員將剛孵化的 20 隻同種蝌蚪均分為甲、乙兩組：甲組養在乾淨池水中（對照組），乙組在相同池水中加入微量的「某種脊椎動物激素 X」（實驗組）。一週後，乙組蝌蚪竟然提早長出四肢、尾巴縮短，變態成只有指甲大小的迷你青蛙；甲組則仍是蝌蚪。", "clues": [{"word": "提早長出四肢、變態成青蛙", "hint": "促進細胞代謝、生長發育與兩生類變態的關鍵激素是「甲狀腺素」！"}, {"word": "控制變因", "hint": "同種蝌蚪、相同池水環境，唯一操作變因是「有無添加激素 X」。"}, {"word": "微量即有效", "hint": "內分泌激素的特性：含量極微，卻能產生極顯著的生理調節作用。"}], "question": "根據這項實驗結果，實驗組水中加入的「激素 X」最可能是由哪一個腺體分泌的？", "options": ["甲狀腺（分泌甲狀腺素，促進代謝與變態發育）", "胰島（分泌胰島素，降低血糖）", "副甲狀腺（調節血鈣濃度）", "唾腺（分泌唾液澱粉酶）"], "ans": 0, "exp": "① 甲狀腺素負責促進細胞代謝與生長發育，在兩生類中更能直接驅動蝌蚪變態為成蛙。<br>② 若將蝌蚪的甲狀腺切除，牠就會一直長成超大蝌蚪而無法變態成青蛙！"}, {"id": "bio6", "code": "實驗 06｜植物感應", "title": "達爾文經典〈燕麥芽鞘頂端套鋁箔帽實驗〉", "sourceText": "將三株剛萌芽的幼苗置於「僅右側有單側光照」的暗箱中：甲株不做處理；乙株用不透光的「鋁箔小帽」罩住莖的最頂端（芽尖）；丙株用透明玻璃小帽罩住芽尖。兩天後觀察：甲、丙兩株皆明顯向右彎曲，唯獨乙株竟然筆直向上生長！", "clues": [{"word": "乙株罩住芽尖 ➔ 不彎曲", "hint": "擋住芽尖的光線就不再向光彎曲，證明「感光部位」就在莖的最頂端（芽尖）！"}, {"word": "丙株透明玻璃帽 ➔ 照常彎曲", "hint": "排除「帽子重量壓著」的干擾變因，確認是「光線有無」造成差異。"}, {"word": "生長素往背光側移動", "hint": "芽尖感光後使生長素集中至背光側，讓背光側細胞長較快而向光彎曲。"}], "question": "綜合甲、乙、丙三組對照實驗結果，下列哪一項結論「最合理」？", "options": ["植物感受單側光刺激的部位主要位於「莖的頂端（芽尖）」", "鋁箔帽的重量把乙株壓住，所以乙株長不高", "植物的向光性是由細胞水分膨壓瞬間改變引起的", "植物的根部才是感受單側光線的唯一部位"], "ans": 0, "exp": "① 比較乙（不透光帽不彎）與丙（透明帽照彎），可嚴謹證明「芽尖感光」是觸發向光性的關鍵。<br>② 記得區分：向光性靠「生長素」（慢）；含羞草與捕蠅草才靠「水分膨壓」（快）。"}, {"id": "bio7", "code": "實驗 07｜呼吸運動模型", "title": "物理模擬〈寶特瓶、氣球與橡皮膜實驗〉", "sourceText": "生物課上用透明寶特瓶製作人體胸腔模型：寶特瓶壁代表「胸腔壁」、瓶內 Y 形管接兩顆小氣球代表「肺臟」、瓶底封住的彈性橡皮膜代表「橫膈」。當小華用手把瓶底橡皮膜「用力向下拉」時，瓶內兩顆氣球瞬間膨脹鼓起！", "clues": [{"word": "橡皮膜向下拉", "hint": "模擬人體「橫膈收縮下降」！"}, {"word": "瓶內體積變大 ➔ 氣壓變小", "hint": "密閉空間體積擴大時，內部壓力小於外界大氣壓，空氣就會自動灌進氣球！"}, {"word": "肺本身沒有肌肉", "hint": "氣球（肺）是被動跟著胸腔壓力差而脹縮，無法自己主動用力吸氣！"}], "question": "小華「將橡皮膜向下拉、氣球膨脹」的動作，對應到人體呼吸運動的哪一個階段與正確敘述？", "options": ["模擬「吸氣」：橫膈收縮下降、肋骨上舉，使胸腔體積擴大、肺內氣壓小於外界大氣壓", "模擬「呼氣」：橫膈舒張上升、肋骨下降，使胸腔體積縮小", "模擬「吸氣」：肺臟肌肉自己主動收縮把空氣吸進去", "模擬「呼氣」：胸腔體積擴大、肺內氣壓大於外界大氣壓"], "ans": 0, "exp": "① 必背口訣：「吸氣肋上膈下、腔大壓小氣進」；放開或往上推橡皮膜則是「呼氣肋下膈上、腔小壓大氣出」。<br>② 提醒：此模型雖能模擬橫膈升降，但寶特瓶壁是硬的，無法模擬「肋骨上舉與下降」。"}, {"id": "bio8", "code": "實驗 08｜植物呼吸作用", "title": "變因控制〈萌芽綠豆呼吸作用檢測實驗〉", "sourceText": "將等量的「萌芽綠豆」放入甲錐形瓶、「乾燥未萌芽綠豆」放入乙錐形瓶，塞緊附漏斗與導管的橡皮塞，並置於暗室靜置 1 小時。接著從漏斗倒入等量清水，將瓶內氣體導入裝有「澄清石灰水」的試管中，結果甲組石灰水明顯變混濁，乙組幾乎無變化。", "clues": [{"word": "澄清石灰水變混濁", "hint": "檢驗「二氧化碳 (CO₂)」的標準反應（產生白色碳酸鈣沉澱）！"}, {"word": "倒入清水的目的", "hint": "利用水位上升，把錐形瓶內累積的氣體「擠出來」通入石灰水中！"}, {"word": "為何放暗室／用無葉綠豆", "hint": "避免綠色植物照光進行「光合作用」把產生的 CO₂ 吸收掉，干擾實驗結果！"}], "question": "關於這項萌芽綠豆實驗的設計與結果，下列哪一項敘述「錯誤」？", "options": ["甲組石灰水變混濁，證明萌芽綠豆呼吸作用旺盛、釋放出大量二氧化碳", "從漏斗倒入清水的目的是為了將瓶內氣體擠入澄清石灰水中", "若改用照著強光的綠色葉片來做此實驗，會因光合作用吸收 CO₂ 而難以觀察到石灰水變混濁", "乙組石灰水沒變混濁，證明植物只在萌芽期呼吸，長大後就完全不進行呼吸作用"], "ans": 3, "exp": "① 所有活細胞「白天黑夜 24 小時」都在進行呼吸作用！乙組乾燥綠豆只是處於休眠狀態、呼吸速率極微弱，並非不呼吸。<br>② 記得另一種試劑：「氯化亞鈷試紙」由藍變粉紅是檢驗「水（水蒸氣）」，別跟石灰水搞混！"}, {"id": "bio9", "code": "實驗 09｜體溫恆定對比", "title": "經典數據〈小白鼠 vs. 青蛙 移入 10°C 低溫箱〉", "sourceText": "科學家將體重相近的甲動物（小白鼠，哺乳類）與乙動物（青蛙，兩生類）原本養在 25°C 室溫下，接著同時移入 10°C 的低溫恆溫箱中靜置兩小時，並測量兩者的「體溫」與「每分鐘耗氧量（代表呼吸作用產熱速率）」。", "clues": [{"word": "小白鼠（內溫／恆溫動物）", "hint": "為了在 10°C 冷環境繼續維持 37°C 體溫，必須加速呼吸作用產熱 ➔ 耗氧量「增加」！"}, {"word": "青蛙（外溫／變溫動物）", "hint": "體溫隨環境降至約 10°C ➔ 體內酵素活性下降、代謝變慢 ➔ 耗氧量「減少」！"}, {"word": "段考最大反直覺點", "hint": "很多同學會以為天冷大家代謝都變慢，但「內溫動物天冷反而耗氧變多、食慾變大」喔！"}], "question": "移入 10°C 低溫箱兩小時後，小白鼠與青蛙的「體溫」及「耗氧量」變化配對何者完全正確？", "options": ["小白鼠：體溫恆定、耗氧量增加；青蛙：體溫下降、耗氧量減少", "小白鼠：體溫下降、耗氧量減少；青蛙：體溫恆定、耗氧量增加", "兩者體溫都維持 37°C，且耗氧量都減少", "兩者體溫都降為 10°C，且耗氧量都增加"], "ans": 0, "exp": "① 內溫動物（鳥類、哺乳類）在寒冷環境中，須靠加速細胞呼吸作用產熱來對抗散熱，因此「耗氧量上升、食慾增加」。<br>② 外溫動物（魚、兩生、爬蟲）體溫跟著變冷，酵素活性降低，因此「耗氧量下降、活動力減弱（甚至冬眠）」。"}, {"id": "bio10", "code": "實驗 10｜血糖與尿液檢測", "title": "醫院檢驗〈飯後血糖曲線＆本氏液尿液檢測〉", "sourceText": "兩位受測者同時吃下等量白飯，兩小時後收集尿液並加入「本氏液」隔水加熱檢測：甲受測者尿液維持原本「淡藍色」；乙受測者尿液竟然變成濃郁的「磚紅色」，且乙平時常覺得多吃、多喝、多尿、體重減輕。", "clues": [{"word": "本氏液＋隔水加熱", "hint": "檢驗「葡萄糖」！顏色由低到高：藍（無糖）➔ 綠 ➔ 黃 ➔ 橘 ➔ 磚紅（高濃度葡萄糖）。"}, {"word": "乙受測者尿液呈磚紅色", "hint": "正常人尿液不含葡萄糖；出現高濃度糖尿代表「胰島素」分泌不足或作用異常！"}, {"word": "胰島素為何用注射", "hint": "胰島素成分是「蛋白質」，若用口服會被胃與小腸的蛋白酶分解破壞而失效！"}], "question": "根據這項尿液檢測結果，下列關於甲、乙兩人的生理狀態推論何者「最合理」？", "options": ["甲受測者血糖調節正常；乙受測者可能因「胰島素」分泌不足罹患糖尿病", "甲受測者罹患嚴重糖尿病；乙受測者完全健康", "乙受測者應該每天直接「口服吞下」胰島素藥丸來治療", "這項實驗使用碘液直接滴入尿液，不須加熱即可測出葡萄糖"], "ans": 0, "exp": "① 本氏液必須「隔水加熱」測葡萄糖（藍無糖 ➔ 磚紅高糖）；不須加熱的是「碘液測澱粉（黃褐 ➔ 藍黑）」。<br>② 乙受測者高血糖導致糖尿，屬胰島素異常；且胰島素為蛋白質，臨床須皮下注射不可口服。"}];
+
+    let selectedOrganId = "brainstem";
+    let currentMatchKey = "nerve";
+    let pickedLeftId = null;
+    let matchedIds = new Set();
+    let currentCaseIdx = 0;
+    let solvedCases = new Set();
+
+    function setEna(text) {
+      document.getElementById("enaSpeech").textContent = text;
+    }
+
+    function switchTab(tab) {
+      ["body", "match", "lab"].forEach(t => {
+        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "body") {
+        setEna("「點圖上的器官就會自動聚光，把 10 個必考器官的位置跟分工全部畫進腦袋裡吧！」");
+      } else if (tab === "match") {
+        setEna("「這 4 組配對全都是段考最愛出的送分題，錯一題我都會唸你的喔！」");
+      } else {
+        setEna("「你們學校生物最愛考實驗變因跟因果推論了，10 份實驗檔案全部破案就穩了！」");
+      }
+    }
+
+    // ==================== TAB 1: 人體互動解剖 SVG ====================
+    function buildBodySvg() {
+      const svg = document.getElementById("bodySvg");
+      const ns = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      // 素描風人體上半身輪廓
+      svg.appendChild(el("path", {
+        d: "M 200,20 C 162,20 144,48 148,84 C 150,104 166,118 176,124 L 176,144 C 138,150 104,168 98,215 L 86,390 L 122,390 L 128,245 L 134,445 L 266,445 L 272,245 L 278,390 L 314,390 L 302,215 C 296,168 262,150 224,144 L 224,124 C 234,118 250,104 252,84 C 256,48 238,20 200,20 Z",
+        fill: "#221b16",
+        stroke: "rgba(204,170,136,0.42)",
+        "stroke-width": 2
+      }));
+
+      // 脊椎線與神經幹淡色意象
+      svg.appendChild(el("line", { x1: 200, y1: 112, x2: 200, y2: 375, stroke: "rgba(180,167,245,0.32)", "stroke-width": 4, "stroke-dasharray": "5,4" }));
+      // 橫膈弧線意象
+      svg.appendChild(el("path", { d: "M 136,256 Q 200,236 264,256", fill: "none", stroke: "rgba(114,196,160,0.45)", "stroke-width": 2.5, "stroke-dasharray": "4,3" }));
+      svg.appendChild(el("text", { x: 268, y: 260, fill: "rgba(114,196,160,0.65)", "font-size": 9.5 }, "橫膈"));
+
+      // 10 個可點擊器官節點
+      ORGANS.forEach(o => {
+        const g = el("g", { class: "organ-node", "data-id": o.id });
+        g.appendChild(el("circle", {
+          cx: o.pos[0], cy: o.pos[1], r: o.r,
+          fill: o.color, "fill-opacity": 0.25,
+          stroke: o.color, "stroke-width": 2,
+          class: "organ-dot", style: `color: ${o.color};`
+        }));
+        g.appendChild(el("circle", { cx: o.pos[0], cy: o.pos[1], r: 4, fill: o.color }));
+
+        // 標籤位置微調避免重疊
+        const isRight = o.pos[0] >= 200;
+        let tx = isRight ? o.pos[0] + o.r + 8 : o.pos[0] - o.r - 8;
+        let ty = o.pos[1] + 4;
+        let anchor = isRight ? "start" : "end";
+        if (o.id === "cerebrum") { tx = 200; ty = 32; anchor = "middle"; }
+        if (o.id === "pituitary") { tx = 136; ty = 86; anchor = "end"; }
+        if (o.id === "brainstem") { tx = 138; ty = 110; anchor = "end"; }
+        if (o.id === "cerebellum") { tx = 258; ty = 94; anchor = "start"; }
+        if (o.id === "thyroid") { tx = 264; ty = 146; anchor = "start"; }
+        if (o.id === "spinal") { tx = 268; ty = 204; anchor = "start"; }
+
+        g.appendChild(el("text", {
+          x: tx, y: ty, "text-anchor": anchor,
+          fill: "#f5efe9", "font-size": 11, "font-weight": 700,
+          style: "text-shadow: 0 1px 4px #000;"
+        }, o.name));
+
+        g.addEventListener("click", () => selectOrgan(o.id));
+        svg.appendChild(g);
+      });
+    }
+
+    function renderMiniDiagram(type) {
+      if (type === "reflex") {
+        return `<svg viewBox="0 0 360 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="16" fill="#b4a7f5" font-size="11" font-weight="700">縮手反射弧（極快・不經大腦！）</text>
+          <rect x="8" y="30" width="56" height="28" rx="6" fill="rgba(204,170,136,0.2)" stroke="#ccaa88"/><text x="36" y="48" text-anchor="middle" fill="#fff" font-size="10">手受器</text>
+          <line x1="64" y1="44" x2="96" y2="44" stroke="#b4a7f5" stroke-width="2"/><polygon points="99,44 92,40 92,48" fill="#b4a7f5"/>
+          <rect x="100" y="30" width="66" height="28" rx="6" fill="rgba(180,167,245,0.22)" stroke="#b4a7f5"/><text x="133" y="48" text-anchor="middle" fill="#fff" font-size="10">感覺神經</text>
+          <line x1="166" y1="44" x2="194" y2="44" stroke="#b4a7f5" stroke-width="2"/><polygon points="197,44 190,40 190,48" fill="#b4a7f5"/>
+          <rect x="198" y="28" width="50" height="32" rx="6" fill="rgba(226,116,128,0.25)" stroke="#e27480"/><text x="223" y="48" text-anchor="middle" fill="#ffd0d5" font-size="10.5" font-weight="700">脊髓</text>
+          <line x1="248" y1="44" x2="278" y2="44" stroke="#72c4a0" stroke-width="2"/><polygon points="281,44 274,40 274,48" fill="#72c4a0"/>
+          <rect x="282" y="30" width="68" height="28" rx="6" fill="rgba(114,196,160,0.2)" stroke="#72c4a0"/><text x="316" y="48" text-anchor="middle" fill="#fff" font-size="10">肌肉動器</text>
+          <text x="180" y="78" text-anchor="middle" fill="#b8a798" font-size="9.5">※ 同時訊息繼續上傳大腦 ➔ 所以是「先縮手、才感覺痛」</text>
+        </svg>`;
+      }
+      if (type === "breath") {
+        return `<svg viewBox="0 0 360 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="16" fill="#72c4a0" font-size="11" font-weight="700">呼吸運動口訣：吸氣肋上膈下 ⇄ 呼氣肋下膈上</text>
+          <rect x="8" y="26" width="166" height="54" rx="8" fill="rgba(114,196,160,0.12)" stroke="#72c4a0"/>
+          <text x="91" y="46" text-anchor="middle" fill="#c2f5de" font-size="11" font-weight="700">吸氣：肋上・膈下</text>
+          <text x="91" y="66" text-anchor="middle" fill="#f5efe9" font-size="10">胸腔變大 ➔ 壓力變小 ➔ 氣進</text>
+          <rect x="186" y="26" width="166" height="54" rx="8" fill="rgba(226,116,128,0.12)" stroke="#e27480"/>
+          <text x="269" y="46" text-anchor="middle" fill="#ffd0d5" font-size="11" font-weight="700">呼氣：肋下・膈上</text>
+          <text x="269" y="66" text-anchor="middle" fill="#f5efe9" font-size="10">胸腔變小 ➔ 壓力變大 ➔ 氣出</text>
+        </svg>`;
+      }
+      if (type === "sugar") {
+        return `<svg viewBox="0 0 360 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="16" fill="#ddaacc" font-size="11" font-weight="700">血糖恆定：胰島素（降）⇄ 升糖素／腎上腺素（升）</text>
+          <rect x="12" y="34" width="84" height="34" rx="7" fill="rgba(240,195,126,0.2)" stroke="#f0c37e"/>
+          <text x="54" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">血液葡萄糖</text>
+          <rect x="262" y="34" width="84" height="34" rx="7" fill="rgba(204,136,102,0.25)" stroke="#cc8866"/>
+          <text x="304" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">肝糖(肝/肌)</text>
+          <path d="M 100,42 L 254,42" stroke="#72c4a0" stroke-width="2.5"/><polygon points="258,42 250,38 250,46" fill="#72c4a0"/>
+          <text x="179" y="36" text-anchor="middle" fill="#72c4a0" font-size="9.5" font-weight="700">飯後：胰島素（儲存）</text>
+          <path d="M 258,60 L 104,60" stroke="#e27480" stroke-width="2.5"/><polygon points="100,60 108,56 108,64" fill="#e27480"/>
+          <text x="179" y="76" text-anchor="middle" fill="#e27480" font-size="9.5" font-weight="700">飢餓/緊急：升糖素・腎上腺素</text>
+        </svg>`;
+      }
+      if (type === "excrete") {
+        return `<svg viewBox="0 0 360 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="16" fill="#ff9eb5" font-size="11" font-weight="700">含氮廢物處理分工（最愛考的肝腎區分！）</text>
+          <rect x="8" y="30" width="76" height="30" rx="6" fill="rgba(226,116,128,0.22)" stroke="#e27480"/><text x="46" y="49" text-anchor="middle" fill="#ffd0d5" font-size="10">劇毒「氨」</text>
+          <line x1="84" y1="45" x2="112" y2="45" stroke="#f0c37e" stroke-width="2"/><polygon points="115,45 108,41 108,49" fill="#f0c37e"/>
+          <rect x="116" y="28" width="96" height="34" rx="6" fill="rgba(204,136,102,0.25)" stroke="#cc8866"/><text x="164" y="49" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">肝臟 ➔ 尿素</text>
+          <line x1="212" y1="45" x2="240" y2="45" stroke="#7ec8d9" stroke-width="2"/><polygon points="243,45 236,41 236,49" fill="#7ec8d9"/>
+          <rect x="244" y="28" width="108" height="34" rx="6" fill="rgba(126,200,217,0.22)" stroke="#7ec8d9"/><text x="298" y="49" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">腎臟濾出 ➔ 尿液</text>
+          <text x="180" y="78" text-anchor="middle" fill="#b8a798" font-size="9.5">順序：腎臟 ➔ 輸尿管 ➔ 膀胱 ➔ 尿道（糞便則是「排遺」！）</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="16" fill="#f0c37e" font-size="11" font-weight="700">神經系統 vs. 內分泌系統 兩大協調指揮官</text>
+        <rect x="8" y="26" width="166" height="54" rx="8" fill="rgba(180,167,245,0.14)" stroke="#b4a7f5"/>
+        <text x="91" y="46" text-anchor="middle" fill="#eceaf6" font-size="11" font-weight="700">神經系統（電訊號）</text>
+        <text x="91" y="66" text-anchor="middle" fill="#b8a798" font-size="10">作用快・範圍局部・時間短</text>
+        <rect x="186" y="26" width="166" height="54" rx="8" fill="rgba(240,195,126,0.14)" stroke="#f0c37e"/>
+        <text x="269" y="46" text-anchor="middle" fill="#f0c37e" font-size="11" font-weight="700">內分泌系統（血液激素）</text>
+        <text x="269" y="66" text-anchor="middle" fill="#b8a798" font-size="10">作用慢・範圍廣泛・時間久</text>
+      </svg>`;
+    }
+
+    function clearOrganSelection() {
+      selectedOrganId = null;
+      const svg = document.getElementById("bodySvg");
+      svg.classList.remove("has-selection");
+      svg.querySelectorAll(".organ-node").forEach(n => n.classList.remove("selected"));
+      document.querySelectorAll(".q-pill").forEach(p => p.classList.remove("active"));
+      setEna("「現在全部 10 個器官都亮起來了，點其中一個就能單獨聚焦複習喔。」");
+    }
+
+    function selectOrgan(id) {
+      selectedOrganId = id;
+      const o = ORGANS.find(x => x.id === id);
+      if (!o) return;
+
+      const svg = document.getElementById("bodySvg");
+      svg.classList.add("has-selection");
+      svg.querySelectorAll(".organ-node").forEach(n => {
+        n.classList.toggle("selected", n.getAttribute("data-id") === id);
+      });
+
+      const pillsHtml = ORGANS.map(item =>
+        `<button class="q-pill ${item.id === id ? 'active' : ''}" onclick="selectOrgan('${item.id}')">${item.name}</button>`
+      ).join("");
+
+      document.getElementById("organInfoCard").innerHTML = `
+        <div class="info-head">
+          <div>
+            <h2 style="font-size:1.22rem; color:${o.color};">${o.name}</h2>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${o.system}</span>
+          </div>
+          <span class="tag-pill" style="border-color:${o.color}; color:${o.color};">${o.tag}</span>
+        </div>
+        <div class="lines-box">
+          ${o.lines.map(l => `<div>${l}</div>`).join("")}
+        </div>
+        <div class="mini-svg-box">
+          <span class="cap">✦ 繪名手繪觀念速記圖</span>
+          ${renderMiniDiagram(o.miniType)}
+        </div>
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.76rem; color:var(--text-muted);">快速切換 10 大必考器官（點選自動聚光）：</span>
+            <button class="q-pill" onclick="clearOrganSelection()" style="border-color:rgba(230,199,168,0.5); color:#e6c7a8;">顯示全部</button>
+          </div>
+          <div class="quick-pills">${pillsHtml}</div>
+        </div>
+      `;
+      setEna(`「現在聚焦的是【${o.name}】（${o.system}）！旁邊三點重點給我好好看清楚喔。」`);
+    }
+
+    // ==================== TAB 2: 四大必考機制配對 ====================
+    function loadMatchSet(key) {
+      currentMatchKey = key;
+      pickedLeftId = null;
+      matchedIds = new Set();
+
+      ["nerve", "hormone", "response", "homeo"].forEach(k => {
+        document.getElementById("mt_" + k).classList.toggle("active", k === key);
+      });
+
+      const setObj = MATCH_SETS[key];
+      document.getElementById("matchTitle").textContent = setObj.title;
+      document.getElementById("matchDesc").textContent = setObj.desc;
+      document.getElementById("matchProgress").textContent = `0 / ${setObj.pairs.length}`;
+      document.getElementById("matchFeedback").innerHTML = "請先點選左邊一張卡片，再點選右邊對應的卡片進行配對！";
+      document.getElementById("matchFeedback").style.borderLeftColor = "var(--accent-warm)";
+
+      const leftList = [...setObj.pairs].sort(() => Math.random() - 0.5);
+      const rightList = [...setObj.pairs].sort(() => Math.random() - 0.5);
+
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      leftList.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "m-card";
+        btn.dataset.id = p.id;
+        btn.textContent = p.left;
+        btn.onclick = () => pickLeft(p.id, btn);
+        leftCol.appendChild(btn);
+      });
+
+      rightList.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "m-card";
+        btn.dataset.id = p.id;
+        btn.textContent = p.right;
+        btn.onclick = () => pickRight(p.id, btn);
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function pickLeft(id, btn) {
+      if (matchedIds.has(id)) return;
+      pickedLeftId = id;
+      document.querySelectorAll("#matchLeftCol .m-card").forEach(b => b.classList.remove("picked"));
+      btn.classList.add("picked");
+    }
+
+    function pickRight(rightId, rightBtn) {
+      if (matchedIds.has(rightId)) return;
+      const fb = document.getElementById("matchFeedback");
+      if (!pickedLeftId) {
+        fb.innerHTML = "⚠ 請先點選「左欄」的題目卡片，再點右欄配對喔！";
+        fb.style.borderLeftColor = "var(--accent-gold)";
+        return;
+      }
+
+      const leftBtn = document.querySelector(`#matchLeftCol .m-card[data-id="${pickedLeftId}"]`);
+      const setObj = MATCH_SETS[currentMatchKey];
+
+      if (pickedLeftId === rightId) {
+        matchedIds.add(rightId);
+        leftBtn.classList.remove("picked");
+        leftBtn.classList.add("matched");
+        leftBtn.disabled = true;
+        rightBtn.classList.add("matched");
+        rightBtn.disabled = true;
+
+        const pair = setObj.pairs.find(p => p.id === rightId);
+        document.getElementById("matchProgress").textContent = `${matchedIds.size} / ${setObj.pairs.length}`;
+        fb.style.borderLeftColor = "var(--status-ok)";
+        fb.innerHTML = `<strong>✓ 配對成功！【${pair.left}】⇄【${pair.right}】</strong><br>${pair.exp}`;
+
+        if (matchedIds.size === setObj.pairs.length) {
+          setEna(`「哼，算你厲害嘛！【${setObj.title}】5 組全對，快去挑戰下一組！」`);
+        } else {
+          setEna("「不錯嘛，這組觀念很清楚喔，繼續保持！」");
+        }
+        pickedLeftId = null;
+      } else {
+        rightBtn.classList.add("wrong");
+        setTimeout(() => rightBtn.classList.remove("wrong"), 420);
+        fb.style.borderLeftColor = "var(--status-err)";
+        fb.innerHTML = "✗ 配對不對喔！冷靜再想一下它們負責的功能，重新選一張右欄卡片。";
+        setEna("「喂喂，這題搞混了啦！再看清楚題目重選一次！」");
+      }
+    }
+
+    // ==================== TAB 3: 生物實驗偵探室 ====================
+    function renderCaseSelector() {
+      const sel = document.getElementById("caseSelector");
+      sel.innerHTML = DETECTIVE_CASES.map((c, idx) => {
+        const cls = ["case-pill"];
+        if (idx === currentCaseIdx) cls.push("active");
+        if (solvedCases.has(c.id)) cls.push("solved");
+        const numStr = String(idx + 1).padStart(2, "0");
+        return `<button class="${cls.join(' ')}" onclick="loadCase(${idx})">${solvedCases.has(c.id) ? '✓ ' : ''}實驗 ${numStr}</button>`;
+      }).join("");
+      document.getElementById("solvedCount").textContent = `${solvedCases.size} / ${DETECTIVE_CASES.length}`;
+    }
+
+    function loadCase(idx) {
+      currentCaseIdx = idx;
+      const c = DETECTIVE_CASES[idx];
+      renderCaseSelector();
+
+      document.getElementById("caseCode").textContent = c.code;
+      document.getElementById("caseTitle").textContent = c.title;
+      document.getElementById("caseSourceText").innerHTML = c.sourceText;
+
+      const clueBox = document.getElementById("caseClues");
+      const hintBox = document.getElementById("clueHintBox");
+      hintBox.classList.add("hidden");
+      hintBox.textContent = "";
+
+      clueBox.innerHTML = "";
+      c.clues.forEach(cl => {
+        const b = document.createElement("button");
+        b.className = "clue-btn";
+        b.textContent = `「${cl.word}」`;
+        b.onclick = () => {
+          clueBox.querySelectorAll(".clue-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          hintBox.innerHTML = `<strong>🔍 實驗線索【${cl.word}】：</strong>${cl.hint}`;
+          hintBox.classList.remove("hidden");
+        };
+        clueBox.appendChild(b);
+      });
+
+      document.getElementById("caseQuestion").textContent = `【推論考題】${c.question}`;
+      const optsEl = document.getElementById("caseOptions");
+      optsEl.innerHTML = "";
+      document.getElementById("caseExp").classList.add("hidden");
+      document.getElementById("nextCaseBtn").classList.add("hidden");
+
+      c.options.forEach((txt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = `${["A", "B", "C", "D"][i]}. ${txt}`;
+        btn.onclick = () => checkCaseAnswer(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function checkCaseAnswer(idx, btn) {
+      const c = DETECTIVE_CASES[currentCaseIdx];
+      const all = document.querySelectorAll("#caseOptions .opt-btn");
+      all.forEach(b => b.disabled = true);
+
+      if (idx === c.ans) {
+        btn.classList.add("correct");
+        solvedCases.add(c.id);
+        renderCaseSelector();
+        setEna(`「答對了！連【${c.title}】的實驗變因都難不倒你嘛！」`);
+      } else {
+        btn.classList.add("wrong");
+        all[c.ans].classList.add("correct");
+        setEna("「啊～掉進實驗陷阱了吧！快把下面的兩點解析看熟，下次段考絕不能錯！」");
+      }
+
+      const exp = document.getElementById("caseExp");
+      exp.innerHTML = `<strong>實驗解析：</strong><br>${c.exp}`;
+      exp.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("nextCaseBtn");
+      nextBtn.textContent = currentCaseIdx === DETECTIVE_CASES.length - 1 ? "回到實驗 01" : "前往下一份實驗 →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function goNextCase() {
+      loadCase((currentCaseIdx + 1) % DETECTIVE_CASES.length);
+    }
+
+    // 初始化
+    buildBodySvg();
+    selectOrgan("brainstem");
+    loadMatchSet("nerve");
+    loadCase(0);
+  </script>
+</body>
+</html>
