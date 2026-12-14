@@ -1104,5 +1104,11 @@
     loadMatchSet("gods");
     loadCase(0);
   </script>
+  <script src="./greetings.js"></script>
+  <script>
+    if (window.NightcordGreetings) {
+      NightcordGreetings.apply("kanade", "#kanadeSpeech", ".kanade-bar");
+    }
+  </script>
 </body>
 </html>

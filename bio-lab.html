@@ -976,5 +976,11 @@
     loadMatchSet("nerve");
     loadCase(0);
   </script>
+  <script src="./greetings.js"></script>
+  <script>
+    if (window.NightcordGreetings) {
+      NightcordGreetings.apply("ena", "#enaSpeech", ".ena-bar");
+    }
+  </script>
 </body>
 </html>

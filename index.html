@@ -961,7 +961,7 @@
     // =========================================================================
     // 1. Google Apps Script 網頁應用程式網址（請貼上部署後的 URL）
     // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw9ElKtdc1skvmIRlsFdU5nhuhmUXF3BvKVjYvLp36YaFuHV1Qth8aLf3BRVVpBtC_w/exec";
+    const GAS_WEB_APP_URL = "";
 
     // =========================================================================
     // 2. 四科印章定義
@@ -1121,7 +1121,7 @@
       document.getElementById("currentUserDisplay").textContent = currentUserId;
       closeLoginModal();
       renderCalendar();
-      setMikuLine(`「……歡迎回來，${currentUserId}。今天也一起慢慢完成複習吧。」`);
+      setMikuLine(window.NightcordGreetings ? NightcordGreetings.getDaily("miku") : `「……歡迎回來，${currentUserId}。今天也一起慢慢完成複習吧。」`);
 
       if (GAS_WEB_APP_URL) {
         syncFromCloud(true);
@@ -1296,7 +1296,7 @@
     function goHome() {
       clearInterval(timerInterval);
       renderCalendar();
-      setMikuLine(MIKU_LINES.home);
+      setMikuLine(window.NightcordGreetings ? NightcordGreetings.getDaily("miku") : MIKU_LINES.home);
       switchView("homeView");
     }
 
@@ -1522,6 +1522,12 @@
         openExamMenu(openExam);
       }
     })();
+  </script>
+  <script src="./greetings.js"></script>
+  <script>
+    if (window.NightcordGreetings) {
+      NightcordGreetings.apply("miku", "#mikuDialogueText", ".miku-banner");
+    }
   </script>
 </body>
 </html>
