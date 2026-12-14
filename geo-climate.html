@@ -133,11 +133,143 @@
     .miku-bar p { font-size: 0.9rem; color: var(--text-main); }
     .miku-bar .tag { font-size: 0.72rem; color: var(--miku-pink); display: block; margin-bottom: 2px; }
 
-    /* 三大分頁 */
+    /* 四大分頁 */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+    }
+
+    /* 鋒面基礎互動教室樣式 */
+    .front-intro-banner {
+      background: linear-gradient(135deg, rgba(126, 200, 217, 0.12), rgba(226, 116, 128, 0.12));
+      border: 1px solid rgba(154, 146, 198, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .front-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .front-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .front-btn small { font-size: 0.7rem; font-weight: 400; opacity: 0.85; }
+    .front-btn:hover { background: var(--bg-hover); color: #ffffff; }
+    .front-btn.active {
+      border-color: var(--miku-cyan);
+      background: rgba(126, 200, 217, 0.18);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(126, 200, 217, 0.22);
+    }
+
+    .front-workspace {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .front-stage {
+      background: #101322;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .front-stage svg { width: 100%; height: auto; display: block; }
+
+    .step-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .step-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .step-btn:hover { color: #ffffff; border-color: var(--miku-cyan); }
+    .step-btn.active {
+      background: rgba(126, 200, 217, 0.22);
+      border-color: var(--miku-cyan);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .symbol-decode-box {
+      background: rgba(13, 11, 21, 0.65);
+      border: 1px solid rgba(154, 146, 198, 0.28);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    @keyframes rainFall {
+      0% { transform: translateY(-6px); opacity: 0.2; }
+      50% { opacity: 0.95; }
+      100% { transform: translateY(14px); opacity: 0.1; }
+    }
+    .rain-drop { animation: rainFall 1.1s linear infinite; }
+
+    @keyframes tugLeftRight {
+      0%, 100% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+    }
+    .tug-anim { animation: tugLeftRight 1.6s ease-in-out infinite; }
+
+    @keyframes pushRight {
+      0%, 100% { transform: translateX(-5px); }
+      50% { transform: translateX(6px); }
+    }
+    .push-right { animation: pushRight 1.8s ease-in-out infinite; }
+
+    .plum-shortcut-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: rgba(221, 170, 204, 0.16);
+      border: 1px solid rgba(221, 170, 204, 0.5);
+      color: #f6d5ec;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .plum-shortcut-btn:hover {
+      background: rgba(221, 170, 204, 0.28);
+      color: #ffffff;
     }
 
     .tab-btn {
@@ -428,9 +560,13 @@
     .diagram-card strong { color: var(--text-main); }
 
     @media (max-width: 780px) {
-      .sim-workspace { grid-template-columns: 1fr; }
+      .sim-workspace, .front-workspace { grid-template-columns: 1fr; }
       .diagrams-grid { grid-template-columns: 1fr; }
-      .tabs, .season-bar { grid-template-columns: 1fr; }
+      .tabs, .front-mode-bar { grid-template-columns: repeat(2, 1fr); }
+      .season-bar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tabs, .front-mode-bar { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -470,15 +606,19 @@
 
     <nav class="tabs">
       <button class="tab-btn active" id="tabSim" onclick="switchTab('sim')">
-        <span>① 季風 × 山脈互動模擬</span>
+        <span>① 季風 × 山脈模擬</span>
         <small>切換季節・點亮各地影響</small>
       </button>
+      <button class="tab-btn" id="tabFronts" onclick="switchTab('fronts')">
+        <span>② 鋒面基礎教室</span>
+        <small>新手必看・看懂紅藍符號</small>
+      </button>
       <button class="tab-btn" id="tabQuiz" onclick="switchTab('quiz')">
-        <span>② 季風影響推理考驗</span>
+        <span>③ 季風影響推理考驗</span>
         <small>12 題情境與段考陷阱特訓</small>
       </button>
       <button class="tab-btn" id="tabDiagrams" onclick="switchTab('diagrams')">
-        <span>③ 天氣與氣候圖解館</span>
+        <span>④ 天氣與氣候圖解館</span>
         <small>6 張破題示意圖（含南北半球）</small>
       </button>
     </nav>
@@ -514,6 +654,9 @@
           </div>
 
           <div class="season-summary" id="seasonSummary"></div>
+          <button id="plumShortcutBtn" class="plum-shortcut-btn hidden" onclick="openFrontsFromPlum()">
+            💡 看不懂紅藍點跟箭頭？點我進「鋒面基礎教室」看超簡單動畫 &rarr;
+          </button>
 
           <div>
             <span style="font-size:0.78rem; color:var(--text-muted); display:block; margin-bottom:6px;">
@@ -526,6 +669,49 @@
 
           <div class="cross-section-wrap" id="crossSectionBox"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 鋒面基礎互動教室（新手必看） ==================== -->
+    <section id="viewFronts" class="panel hidden">
+      <div class="front-intro-banner">
+        <div>
+          <strong style="color:#ffffff;">☁ 鋒面超白話總口訣：</strong>
+          <span style="color:#7ec8d9; font-weight:700;">藍軍（冷空氣）＝重重的冰塊，愛貼著地面走</span>；
+          <span style="color:#e27480; font-weight:700;">紅軍（暖空氣）＝輕飄飄的熱氣球，一被擠就往上飛</span>！
+        </div>
+      </div>
+
+      <div class="front-mode-bar">
+        <button class="front-btn active" id="fBtn_basic" onclick="setFrontMode('basic')">
+          <span>① 鋒面怎麼下雨？</span>
+          <small>3 步驟看懂冷暖相遇</small>
+        </button>
+        <button class="front-btn" id="fBtn_cold" onclick="setFrontMode('cold')">
+          <span>② 冷鋒（藍三角 ▲）</span>
+          <small>冷軍力氣大・鏟起暖軍</small>
+        </button>
+        <button class="front-btn" id="fBtn_warm" onclick="setFrontMode('warm')">
+          <span>③ 暖鋒（紅半圓 ●）</span>
+          <small>暖軍力氣大・慢慢爬坡</small>
+        </button>
+        <button class="front-btn" id="fBtn_stationary" onclick="setFrontMode('stationary')">
+          <span>④ 滯留鋒（梅雨 ▲●）</span>
+          <small>兩軍拔河・卡在臺灣上空</small>
+        </button>
+      </div>
+
+      <div class="front-workspace">
+        <div class="front-stage">
+          <svg id="frontAnimSvg" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="frontStepBar" class="step-bar">
+            <button class="step-btn active" id="fStep1" onclick="setBasicStep(1)">步驟 1：兩軍靠近</button>
+            <button class="step-btn" id="fStep2" onclick="setBasicStep(2)">步驟 2：冷鑽下、暖飛高</button>
+            <button class="step-btn" id="fStep3" onclick="setBasicStep(3)">步驟 3：高空變冷下雨！</button>
+          </div>
+        </div>
+
+        <div class="info-card" id="frontInfoCard"></div>
       </div>
     </section>
 
@@ -799,18 +985,25 @@
     }
 
     function switchTab(tab) {
-      ["sim", "quiz", "diagrams"].forEach(t => {
+      ["sim", "fronts", "quiz", "diagrams"].forEach(t => {
         document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
         document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
       });
       if (tab === "sim") {
         setMiku("「……切換不同季節，觀察風向箭頭跟中央山脈迎背風面的變化，再點光點看看各地會發生什麼事吧。」");
+      } else if (tab === "fronts") {
+        setMiku("「……把冷空氣想成重重的藍冰塊、暖空氣想成輕輕的紅氣球，鋒面符號一下子就看懂了。」");
       } else if (tab === "quiz") {
         setMiku("「……換你上場推理囉！這 12 題都是段考最愛考的季風影響與看圖陷阱。」");
         if (cQuizList.length === 0) startClimateQuiz();
       } else {
         setMiku("「……這 6 張圖解把高壓低壓、鋒面、南北半球氣候圖都整理好了，考前必看喔。」");
       }
+    }
+
+    function openFrontsFromPlum() {
+      switchTab("fronts");
+      setFrontMode("stationary");
     }
 
     function setSeason(seasonKey) {
@@ -826,6 +1019,7 @@
       document.getElementById("seasonBadge").textContent = data.badge;
       document.getElementById("seasonSummary").textContent = data.summary;
       document.getElementById("seasonSummary").style.borderLeftColor = data.windColor;
+      document.getElementById("plumShortcutBtn").classList.toggle("hidden", seasonKey !== "plum");
 
       renderClimateMap(seasonKey);
       renderCrossSection(seasonKey);
@@ -1097,8 +1291,263 @@
       }
     }
 
+    // ==================== TAB 2: 鋒面基礎互動教室邏輯 ====================
+    let currentFrontMode = "basic";
+    let basicStep = 1;
+
+    function setFrontMode(mode) {
+      currentFrontMode = mode;
+      ["basic", "cold", "warm", "stationary"].forEach(m => {
+        document.getElementById("fBtn_" + m).classList.toggle("active", m === mode);
+      });
+      document.getElementById("frontStepBar").classList.toggle("hidden", mode !== "basic");
+      renderFrontStage();
+      renderFrontInfo();
+    }
+
+    function setBasicStep(step) {
+      basicStep = step;
+      [1, 2, 3].forEach(s => {
+        document.getElementById("fStep" + s).classList.toggle("active", s === step);
+      });
+      renderFrontStage();
+      renderFrontInfo();
+    }
+
+    function renderFrontStage() {
+      const svg = document.getElementById("frontAnimSvg");
+      if (currentFrontMode === "basic") {
+        if (basicStep === 1) {
+          svg.innerHTML = `
+            <text x="230" y="24" text-anchor="middle" fill="#eceaf6" font-size="13" font-weight="700">步驟 1：藍軍（冷空氣）與紅軍（暖濕空氣）互相靠近</text>
+            <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+            <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+            <text x="230" y="248" text-anchor="middle" fill="#9b95b5" font-size="11">臺灣地面</text>
+            <!-- 左：重重的藍色冷空氣 -->
+            <g class="push-right">
+              <rect x="28" y="130" width="145" height="86" rx="14" fill="rgba(126,200,217,0.28)" stroke="#7ec8d9" stroke-width="2.5" />
+              <text x="100" y="164" text-anchor="middle" fill="#7ec8d9" font-size="13" font-weight="700">❄ 藍軍：冷空氣</text>
+              <text x="100" y="186" text-anchor="middle" fill="#eceaf6" font-size="11">比較重・貼近地面</text>
+              <text x="100" y="204" text-anchor="middle" fill="#7ec8d9" font-size="12" font-weight="700">向右前進 ➔</text>
+            </g>
+            <!-- 右：輕輕的紅色暖空氣 -->
+            <g>
+              <rect x="285" y="120" width="145" height="96" rx="14" fill="rgba(226,116,128,0.26)" stroke="#e27480" stroke-width="2.5" />
+              <text x="357" y="156" text-anchor="middle" fill="#ff9eb5" font-size="13" font-weight="700">☀ 紅軍：暖空氣</text>
+              <text x="357" y="178" text-anchor="middle" fill="#eceaf6" font-size="11">比較輕・水氣滿滿</text>
+              <text x="357" y="198" text-anchor="middle" fill="#ff9eb5" font-size="12" font-weight="700">⬅ 向左前進</text>
+            </g>
+            <text x="230" y="172" text-anchor="middle" fill="#f0c37e" font-size="13" font-weight="700">VS</text>
+          `;
+        } else if (basicStep === 2) {
+          svg.innerHTML = `
+            <text x="230" y="24" text-anchor="middle" fill="#f0c37e" font-size="13" font-weight="700">步驟 2：相撞了！重的藍軍往底下鑽，輕的紅軍被迫往上飛！</text>
+            <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+            <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+            <!-- 冷空氣楔形鑽到下面 -->
+            <path d="M 18,220 L 18,130 Q 150,132 255,220 Z" fill="rgba(126,200,217,0.34)" stroke="#7ec8d9" stroke-width="2.5" />
+            <text x="108" y="182" text-anchor="middle" fill="#7ec8d9" font-size="12.5" font-weight="700">❄ 藍軍（重）</text>
+            <text x="108" y="200" text-anchor="middle" fill="#eceaf6" font-size="10.5">鑽到最底層</text>
+            <!-- 交界斜線 = 鋒面 -->
+            <line x1="140" y1="128" x2="258" y2="220" stroke="#f0c37e" stroke-width="4" stroke-dasharray="6,4" />
+            <text x="195" y="142" fill="#f0c37e" font-size="11.5" font-weight="700">這條交界線＝鋒面！</text>
+            <!-- 暖空氣被推上去 -->
+            <path d="M 385,205 Q 300,175 210,85" fill="none" stroke="#e27480" stroke-width="6" stroke-linecap="round" />
+            <polygon points="200,74 220,82 208,95" fill="#e27480" />
+            <text x="332" y="146" text-anchor="middle" fill="#ff9eb5" font-size="12.5" font-weight="700">☀ 紅軍（輕）</text>
+            <text x="332" y="166" text-anchor="middle" fill="#eceaf6" font-size="10.5">被硬推到高空去！</text>
+          `;
+        } else {
+          svg.innerHTML = `
+            <text x="230" y="24" text-anchor="middle" fill="#72c4a0" font-size="13" font-weight="700">步驟 3：暖濕空氣飛到高空變冷 ➔ 水氣凝結成雲、開始下雨！</text>
+            <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+            <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+            <!-- 冷空氣在下 -->
+            <path d="M 18,220 L 18,142 Q 145,144 255,220 Z" fill="rgba(126,200,217,0.34)" stroke="#7ec8d9" stroke-width="2.5" />
+            <text x="108" y="192" text-anchor="middle" fill="#7ec8d9" font-size="12" font-weight="700">❄ 藍軍貼地</text>
+            <!-- 暖空氣上升 -->
+            <path d="M 390,205 Q 310,175 235,105" fill="none" stroke="#e27480" stroke-width="4.5" stroke-linecap="round" />
+            <polygon points="227,97 244,102 234,113" fill="#e27480" />
+            <!-- 厚厚的雨雲 -->
+            <ellipse cx="215" cy="74" rx="82" ry="26" fill="rgba(221,226,240,0.28)" stroke="#dde2f0" stroke-width="2" />
+            <text x="215" y="78" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">☁ 水氣變冷結成厚雲！</text>
+            <!-- 動態雨滴 -->
+            <g class="rain-drop" stroke="#7ec8d9" stroke-width="2.5" stroke-linecap="round">
+              <line x1="168" y1="108" x2="162" y2="124" />
+              <line x1="196" y1="112" x2="190" y2="128" />
+              <line x1="224" y1="108" x2="218" y2="124" />
+              <line x1="252" y1="112" x2="246" y2="128" />
+            </g>
+            <text x="352" y="114" text-anchor="middle" fill="#72c4a0" font-size="11" font-weight="700">所以「鋒面過境」</text>
+            <text x="352" y="132" text-anchor="middle" fill="#72c4a0" font-size="11" font-weight="700">幾乎一定會下雨！</text>
+          `;
+        }
+      } else if (currentFrontMode === "cold") {
+        svg.innerHTML = `
+          <text x="230" y="24" text-anchor="middle" fill="#7ec8d9" font-size="13" font-weight="700">冷鋒：藍軍力氣大！像推土機一樣把暖空氣「鏟」起來</text>
+          <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+          <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+          <!-- 強大冷空氣快速向右推 -->
+          <g class="push-right">
+            <path d="M 18,220 L 18,125 Q 165,125 240,220 Z" fill="rgba(126,200,217,0.38)" stroke="#7ec8d9" stroke-width="2.5" />
+            <text x="115" y="176" text-anchor="middle" fill="#7ec8d9" font-size="12.5" font-weight="700">❄ 強力冷軍 ➔</text>
+            <text x="115" y="196" text-anchor="middle" fill="#eceaf6" font-size="10.5">把暖空氣硬鏟上去</text>
+          </g>
+          <!-- 暖空氣被急遽抬升成高聳雷雨雲 -->
+          <path d="M 355,205 Q 290,175 268,95" fill="none" stroke="#e27480" stroke-width="4.5" />
+          <polygon points="265,84 277,98 260,101" fill="#e27480" />
+          <ellipse cx="262" cy="68" rx="52" ry="28" fill="rgba(126,200,217,0.35)" stroke="#7ec8d9" stroke-width="2" />
+          <text x="262" y="72" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">⛈ 猛烈陣雨</text>
+          <g class="rain-drop" stroke="#7ec8d9" stroke-width="2.8" stroke-linecap="round">
+            <line x1="238" y1="104" x2="232" y2="122" />
+            <line x1="262" y1="104" x2="256" y2="122" />
+            <line x1="286" y1="104" x2="280" y2="122" />
+          </g>
+          <text x="385" y="150" text-anchor="middle" fill="#ff9eb5" font-size="11">暖空氣被趕走</text>
+          <text x="230" y="248" text-anchor="middle" fill="#7ec8d9" font-size="11" font-weight="700">符號記憶：藍色尖牙（▲）像推土機／進攻箭頭，指向冷軍前進方向！</text>
+        `;
+      } else if (currentFrontMode === "warm") {
+        svg.innerHTML = `
+          <text x="230" y="24" text-anchor="middle" fill="#ff9eb5" font-size="13" font-weight="700">暖鋒：紅軍力氣大！但因為比較輕，順著冷軍的背「慢慢爬」</text>
+          <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+          <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+          <!-- 冷空氣緩緩向右退 -->
+          <path d="M 210,220 Q 320,152 442,145 L 442,220 Z" fill="rgba(126,200,217,0.28)" stroke="#7ec8d9" stroke-width="2" />
+          <text x="358" y="192" text-anchor="middle" fill="#7ec8d9" font-size="11.5" font-weight="700">❄ 弱勢冷軍慢慢退 ➔</text>
+          <!-- 暖空氣溫和往上滑 -->
+          <path d="M 45,198 Q 160,165 295,95" fill="none" stroke="#e27480" stroke-width="5" />
+          <polygon points="306,89 289,90 297,104" fill="#e27480" />
+          <text x="108" y="155" text-anchor="middle" fill="#ff9eb5" font-size="12" font-weight="700">☀ 強力暖軍</text>
+          <text x="108" y="173" text-anchor="middle" fill="#eceaf6" font-size="10">溫和爬坡上去</text>
+          <!-- 寬廣層狀雲 -->
+          <ellipse cx="290" cy="72" rx="108" ry="20" fill="rgba(226,116,128,0.28)" stroke="#ff9eb5" stroke-width="2" />
+          <text x="290" y="76" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">🌧 範圍廣、溫和細雨</text>
+          <g class="rain-drop" stroke="#ddaacc" stroke-width="2" stroke-linecap="round">
+            <line x1="230" y1="100" x2="226" y2="115" />
+            <line x1="270" y1="100" x2="266" y2="115" />
+            <line x1="310" y1="100" x2="306" y2="115" />
+            <line x1="350" y1="100" x2="346" y2="115" />
+          </g>
+          <text x="230" y="248" text-anchor="middle" fill="#ff9eb5" font-size="11" font-weight="700">符號記憶：紅色圓圓的半圓（●）像溫和的熱氣球，指向暖軍前進方向！</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <text x="230" y="24" text-anchor="middle" fill="#ddaacc" font-size="13" font-weight="700">滯留鋒（5～6月梅雨）：冷暖兩軍力氣一樣大，在臺灣上空「拔河」！</text>
+          <rect x="0" y="220" width="460" height="50" fill="#231f36" />
+          <line x1="0" y1="220" x2="460" y2="220" stroke="#8888cc" stroke-width="2" />
+          <text x="230" y="246" text-anchor="middle" fill="#f0c37e" font-size="11.5" font-weight="700">★ 誰也推不動誰 ➔ 雲雨卡在臺灣上空下好幾天（梅雨／霉雨）！</text>
+          <!-- 拔河動畫群組 -->
+          <g class="tug-anim">
+            <!-- 左：北方冷軍往右推 -->
+            <path d="M 22,220 L 22,145 Q 140,145 226,220 Z" fill="rgba(126,200,217,0.34)" stroke="#7ec8d9" stroke-width="2.5" />
+            <text x="102" y="185" text-anchor="middle" fill="#7ec8d9" font-size="12" font-weight="700">❄ 北方冷軍</text>
+            <text x="102" y="204" text-anchor="middle" fill="#eceaf6" font-size="10.5">想往南推 ➔</text>
+
+            <!-- 右：南方暖軍往左推並爬升 -->
+            <path d="M 438,220 L 438,145 Q 320,145 234,220 Z" fill="rgba(226,116,128,0.3)" stroke="#e27480" stroke-width="2.5" />
+            <text x="358" y="185" text-anchor="middle" fill="#ff9eb5" font-size="12" font-weight="700">☀ 南方暖軍</text>
+            <text x="358" y="204" text-anchor="middle" fill="#eceaf6" font-size="10.5">⬅ 想往北推</text>
+
+            <!-- 中間卡住的超大梅雨雲 -->
+            <ellipse cx="230" cy="74" rx="115" ry="26" fill="rgba(221,170,204,0.34)" stroke="#ddaacc" stroke-width="2.2" />
+            <text x="230" y="78" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">☔ 卡住不動的連綿梅雨帶</text>
+          </g>
+          <g class="rain-drop" stroke="#ddaacc" stroke-width="2.4" stroke-linecap="round">
+            <line x1="160" y1="108" x2="155" y2="126" />
+            <line x1="195" y1="112" x2="190" y2="130" />
+            <line x1="230" y1="108" x2="225" y2="126" />
+            <line x1="265" y1="112" x2="260" y2="130" />
+            <line x1="300" y1="108" x2="295" y2="126" />
+          </g>
+        `;
+      }
+    }
+
+    function renderFrontInfo() {
+      const card = document.getElementById("frontInfoCard");
+      if (currentFrontMode === "basic") {
+        const stepNotes = {
+          1: "現在兩股性質完全不同的空氣正準備碰面：冷空氣比較「重」，暖空氣比較「輕」而且帶著滿滿水氣。",
+          2: "一相撞，重的冷空氣立刻往最底下鑽，輕的暖空氣無路可去，只好沿著交界斜面被硬推上高空——這條交界就叫「鋒面」！",
+          3: "高空氣溫很低，被推上去的暖濕空氣一遇冷，水氣就凝結成厚厚的雲並下起雨來！這就是為什麼新聞說「鋒面報到」就要帶傘。"
+        };
+        card.innerHTML = `
+          <h3 style="font-size:1.08rem; color:var(--miku-cyan);">① 什麼是「鋒面」？（步驟 ${basicStep} / 3）</h3>
+          <div class="season-summary" style="border-left-color:var(--miku-cyan); color:var(--text-main);">
+            ${stepNotes[basicStep]}
+          </div>
+          <div class="symbol-decode-box">
+            <strong style="color:#f0c37e; font-size:0.9rem;">💡 新手必記三句話：</strong>
+            <div style="font-size:0.86rem; color:var(--text-main); margin-top:6px; display:flex; flex-direction:column; gap:5px;">
+              <div>① <strong>鋒面</strong>＝冷氣團與暖氣團交會的「戰線」</div>
+              <div>② <strong>誰往上飛？</strong>永遠是比較輕的「暖濕空氣」被推上去</div>
+              <div>③ <strong>為什麼下雨？</strong>暖濕空氣飛到高空遇冷 ➔ 凝結成雲致雨</div>
+            </div>
+          </div>
+        `;
+      } else if (currentFrontMode === "cold") {
+        card.innerHTML = `
+          <h3 style="font-size:1.08rem; color:#7ec8d9;">② 冷鋒（天氣圖符號解讀）</h3>
+          <div class="symbol-decode-box">
+            <svg viewBox="0 0 300 48" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <line x1="15" y1="30" x2="285" y2="30" stroke="#7ec8d9" stroke-width="4" />
+              <polygon points="55,30 70,10 85,30" fill="#7ec8d9" />
+              <polygon points="135,30 150,10 165,30" fill="#7ec8d9" />
+              <polygon points="215,30 230,10 245,30" fill="#7ec8d9" />
+            </svg>
+            <div style="font-size:0.82rem; color:#7ec8d9; text-align:center; font-weight:700;">整排藍色三角形（尖端指向冷軍前進方向）</div>
+          </div>
+          <div style="font-size:0.87rem; display:flex; flex-direction:column; gap:6px;">
+            <div>① <strong>誰力氣大？</strong>藍色冷氣團力氣大，主動把暖空氣推走</div>
+            <div>② <strong>過境天氣：</strong>起大風、下短暫陣雨，接著氣溫明顯「驟降」</div>
+            <div>③ <strong>臺灣何時見？</strong>冬天大陸冷氣團或寒流南下時最常見！</div>
+          </div>
+        `;
+      } else if (currentFrontMode === "warm") {
+        card.innerHTML = `
+          <h3 style="font-size:1.08rem; color:#ff9eb5;">③ 暖鋒（天氣圖符號解讀）</h3>
+          <div class="symbol-decode-box">
+            <svg viewBox="0 0 300 48" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <line x1="15" y1="32" x2="285" y2="32" stroke="#e27480" stroke-width="4" />
+              <path d="M 55,32 A 15,15 0 0 1 85,32 Z" fill="#e27480" />
+              <path d="M 135,32 A 15,15 0 0 1 165,32 Z" fill="#e27480" />
+              <path d="M 215,32 A 15,15 0 0 1 245,32 Z" fill="#e27480" />
+            </svg>
+            <div style="font-size:0.82rem; color:#ff9eb5; text-align:center; font-weight:700;">整排紅色半圓形（圓弧指向暖軍前進方向）</div>
+          </div>
+          <div style="font-size:0.87rem; display:flex; flex-direction:column; gap:6px;">
+            <div>① <strong>誰力氣大？</strong>紅色暖氣團力氣大，順著冷空氣背脊慢慢爬升</div>
+            <div>② <strong>過境天氣：</strong>降雨範圍較廣但雨勢溫和，過境後氣溫「回升」</div>
+            <div>③ <strong>臺灣何時見？</strong>臺灣緯度較低，單獨的暖鋒較少直接通過</div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <h3 style="font-size:1.08rem; color:#ddaacc;">④ 滯留鋒（為什麼又紅又藍、兩邊交錯？）</h3>
+          <div class="symbol-decode-box">
+            <svg viewBox="0 0 300 56" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <line x1="15" y1="28" x2="285" y2="28" stroke="#ddaacc" stroke-width="4" />
+              <polygon points="45,28 59,10 73,28" fill="#7ec8d9" />
+              <path d="M 105,28 A 14,14 0 0 0 133,28 Z" fill="#e27480" />
+              <polygon points="165,28 179,10 193,28" fill="#7ec8d9" />
+              <path d="M 225,28 A 14,14 0 0 0 253,28 Z" fill="#e27480" />
+            </svg>
+            <div style="font-size:0.82rem; color:#ddaacc; text-align:center; font-weight:700;">
+              藍三角（朝一邊）＋ 紅半圓（朝另一邊）＝ 兩軍拔河僵持！
+            </div>
+          </div>
+          <div style="font-size:0.87rem; display:flex; flex-direction:column; gap:6px;">
+            <div>① <strong>為什麼長這樣？</strong>冷軍想往南推（畫藍三角），暖軍想往北推（畫紅半圓），兩邊力氣一樣大，符號只好「一左一右交錯畫」！</div>
+            <div>② <strong>過境天氣：</strong>鋒面卡在原地不動，帶來連續數天到數週的陰雨（梅雨季）</div>
+            <div>③ <strong>臺灣何時見？</strong>每年 <strong>5～6 月春夏之交</strong>，是中南部水庫超重要的救命水！</div>
+          </div>
+        `;
+      }
+    }
+
     // 初始化
     setSeason("winter");
+    setFrontMode("basic");
   </script>
   <script src="./greetings.js"></script>
   <script>
