@@ -3,134 +3,566 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>曉山瑞希的數學 MV | 25點開始的複習計畫</title>
+  <title>G7 S1 一元一次方程式・數學 MV 剪輯室 | 曉山瑞希的數學 MV</title>
   <style>
     :root {
       --bg-deep: #140d18;
-      --bg-panel: rgba(34, 22, 42, 0.9);
-      --bg-card: rgba(48, 32, 60, 0.92);
+      --bg-panel: rgba(34, 22, 42, 0.92);
+      --bg-card: rgba(48, 32, 60, 0.94);
       --bg-hover: rgba(66, 44, 82, 0.96);
-      --accent: #ddaacc;
-      --accent-bright: #f2c2e4;
       --border-soft: rgba(221, 170, 204, 0.32);
+
       --text-main: #f6eef7;
       --text-muted: #bba3be;
+
+      --accent: #ddaacc;
+      --accent-bright: #f2c2e4;
+      --accent-gold: #f0c37e;
+      --accent-cyan: #7ec8d9;
+
+      --status-ok: #72c4a0;
+      --status-err: #e27480;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       background: radial-gradient(circle at 75% 15%, #3a2042 0%, #170f1d 48%, #0c0810 100%);
       color: var(--text-main);
+      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 20px 14px 56px;
+      padding: 18px 14px 56px;
     }
-    .container { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
     header {
-      background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 14px;
-      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
     }
+
     .brand h1 {
-      font-size: 1.18rem; font-weight: 700;
+      font-size: 1.14rem;
+      font-weight: 700;
       background: linear-gradient(90deg, #ffffff, var(--accent-bright), var(--accent));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .brand small { display: block; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 1px; }
+
+    .brand small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .btn-back {
-      text-decoration: none; background: var(--bg-card); border: 1px solid var(--border-soft);
-      color: var(--text-main); padding: 7px 14px; border-radius: 8px; font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      transition: 0.18s;
+      cursor: pointer;
     }
     .btn-back:hover { border-color: var(--accent-bright); background: var(--bg-hover); }
 
-    .char-banner {
+    /* 瑞希對話條 */
+    .mizuki-bar {
       background: linear-gradient(135deg, rgba(58, 34, 68, 0.92), rgba(24, 15, 31, 0.96));
       border: 1px solid rgba(221, 170, 204, 0.45);
-      border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .char-avatar {
-      width: 74px; height: 74px; flex-shrink: 0; border-radius: 14px;
+
+    .mizuki-mini-avatar {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 12px;
       background: linear-gradient(160deg, #271630, #472852);
       border: 1px solid rgba(242, 194, 228, 0.45);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .char-tag {
-      display: inline-block; font-size: 0.73rem; color: var(--accent-bright);
-      background: rgba(221, 170, 204, 0.2); border: 1px solid rgba(221, 170, 204, 0.5);
-      padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
-    }
-    .char-quote { font-size: 0.93rem; line-height: 1.6; }
 
-    .panel { background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 14px; padding: 20px; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    .mizuki-bar .tag {
+      font-size: 0.73rem;
+      color: var(--accent-bright);
+      display: block;
+      margin-bottom: 2px;
     }
-    .section-head h2 { font-size: 1.05rem; color: #ffffff; }
-    .sem-badge {
-      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-      background: rgba(221, 170, 204, 0.22); color: var(--accent-bright); border: 1px solid rgba(221, 170, 204, 0.5);
-    }
-    .sem-badge.lock { background: rgba(187, 163, 190, 0.12); color: var(--text-muted); border-color: var(--border-soft); }
+    .mizuki-bar p { font-size: 0.9rem; color: var(--text-main); }
 
-    /* MV 剪輯時間軸風格卡 */
+    /* 三大分頁 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .tab-btn small { font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
+    .tab-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .tab-btn.active {
+      background: linear-gradient(145deg, rgba(221, 170, 204, 0.24), rgba(187, 102, 136, 0.14));
+      border-color: var(--accent-bright);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(221, 170, 204, 0.25);
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .hidden { display: none !important; }
+
     .timeline-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #120b17; border: 1px solid var(--border-soft); border-radius: 8px;
-      padding: 7px 12px; margin-bottom: 14px; font-family: monospace; font-size: 0.8rem; color: var(--accent-bright);
-    }
-    .clip-list { display: flex; flex-direction: column; gap: 12px; }
-    .clip-card {
-      background: var(--bg-card); border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--accent-bright); border-radius: 10px; padding: 15px 17px;
-    }
-    .clip-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .clip-head h3 { font-size: 0.98rem; color: #ffffff; }
-    .timecode { font-family: monospace; font-size: 0.75rem; color: var(--accent-bright); background: rgba(18, 11, 23, 0.7); padding: 2px 8px; border-radius: 4px; }
-    .clip-body { font-size: 0.86rem; color: var(--text-muted); line-height: 1.65; }
-    .clip-body strong { color: #ffffff; }
-    .code-pill {
-      display: inline-block; background: rgba(18, 11, 23, 0.75); border: 1px solid rgba(221, 170, 204, 0.35);
-      color: var(--accent-bright); padding: 1px 7px; border-radius: 5px; font-family: monospace; font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #120b17;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 12px;
+      margin-bottom: 14px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .quiz-link-bar {
-      margin-top: 16px; background: rgba(221, 170, 204, 0.14);
-      border: 1px solid rgba(221, 170, 204, 0.45); border-radius: 10px;
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    /* ==================== TAB 1: 天平平衡模擬器 ==================== */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
     }
-    .btn-go {
-      text-decoration: none; background: linear-gradient(135deg, var(--accent-bright), #bb6688);
-      color: #140d18; font-weight: 700; font-size: 0.86rem; padding: 8px 16px; border-radius: 8px;
+
+    .lv-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.16s;
     }
-    .locked-box {
-      opacity: 0.5; background: var(--bg-card); border: 1px dashed var(--border-soft);
-      border-radius: 10px; padding: 16px; font-size: 0.86rem; color: var(--text-muted);
+    .lv-pill.active {
+      border-color: var(--accent-bright);
+      background: rgba(221, 170, 204, 0.24);
+      color: #ffffff;
+      font-weight: 700;
     }
-    @media (max-width: 640px) { .char-banner { flex-direction: column; text-align: center; } }
+    .lv-pill.cleared {
+      border-color: var(--status-ok);
+      color: #c2f5de;
+    }
+
+    .scale-workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .scale-stage {
+      background: radial-gradient(circle at 50% 35%, #2a1833 0%, #160d1c 72%, #0f0914 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .eq-banner {
+      text-align: center;
+      background: rgba(18, 11, 23, 0.78);
+      border: 1px solid rgba(242, 194, 228, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+    .eq-banner.solved {
+      border-color: var(--status-ok);
+      color: #c2f5de;
+      box-shadow: 0 0 18px rgba(114, 196, 160, 0.28);
+    }
+
+    .scale-stage svg { width: 100%; height: auto; display: block; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .act-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .act-btn small { font-size: 0.7rem; font-weight: 400; color: var(--text-muted); }
+    .act-btn:hover:not(:disabled) { border-color: var(--accent-bright); background: var(--bg-hover); transform: translateY(-1px); }
+    .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .scale-log-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scale-msg {
+      background: rgba(18, 11, 23, 0.65);
+      border-left: 3px solid var(--accent-bright);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+    .scale-msg.ok { border-left-color: var(--status-ok); color: #c2f5de; background: rgba(114, 196, 160, 0.14); }
+    .scale-msg.warn { border-left-color: var(--accent-gold); color: #fae0b4; background: rgba(240, 195, 126, 0.12); }
+
+    .step-history {
+      background: #120b17;
+      border: 1px solid rgba(221, 170, 204, 0.22);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+    }
+
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(221, 170, 204, 0.15);
+    }
+    .step-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-row .eq { font-family: monospace; color: var(--accent-bright); font-weight: 700; }
+    .step-row .op { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ==================== TAB 2: 劇本轉算式配對 ==================== */
+    .match-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .match-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .match-tab.active {
+      border-color: var(--accent-bright);
+      background: rgba(221, 170, 204, 0.24);
+      color: #ffffff;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-col-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+
+    .m-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 13px 14px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.16s;
+    }
+    .m-card.formula { font-family: monospace; font-size: 0.96rem; font-weight: 700; color: var(--accent-bright); }
+    .m-card:hover:not(:disabled) { border-color: var(--accent-bright); background: var(--bg-hover); }
+    .m-card.picked {
+      border-color: var(--accent-gold);
+      background: rgba(240, 195, 126, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(240, 195, 126, 0.25);
+    }
+    .m-card.matched {
+      border-color: var(--status-ok);
+      background: rgba(114, 196, 160, 0.16);
+      color: #c2f5de;
+      cursor: default;
+      opacity: 0.82;
+    }
+    .m-card.wrong {
+      border-color: var(--status-err);
+      background: rgba(226, 116, 128, 0.24);
+    }
+
+    .match-feedback {
+      margin-top: 14px;
+      background: rgba(18, 11, 23, 0.65);
+      border-left: 3px solid var(--accent-bright);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* ==================== TAB 3: NG 鏡頭抓錯室 ==================== */
+    .case-selector { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .case-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .case-pill.active {
+      border-color: var(--accent-bright);
+      background: rgba(221, 170, 204, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .case-pill.solved { border-color: var(--status-ok); color: #c2f5de; }
+
+    .dossier-card {
+      background: linear-gradient(155deg, rgba(56, 36, 68, 0.95), rgba(26, 16, 33, 0.96));
+      border: 1px solid rgba(242, 194, 228, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(242, 194, 228, 0.16);
+      border: 1px solid rgba(242, 194, 228, 0.45);
+      color: var(--accent-bright);
+    }
+
+    .ng-steps-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .ng-step-item {
+      background: rgba(16, 9, 21, 0.72);
+      border-left: 3px solid var(--accent);
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.94rem;
+      color: #fdf5fa;
+    }
+
+    .clue-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .clue-btn {
+      background: rgba(240, 195, 126, 0.14);
+      border: 1px solid rgba(240, 195, 126, 0.5);
+      color: var(--accent-gold);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .clue-btn:hover, .clue-btn.active { background: var(--accent-gold); color: #140d18; font-weight: 700; }
+
+    .clue-hint-box {
+      margin-top: 10px;
+      background: rgba(240, 195, 126, 0.1);
+      border: 1px dashed rgba(240, 195, 126, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      color: #fae0b4;
+    }
+
+    .det-q-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: rgba(18, 11, 23, 0.6);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 12px 15px;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.91rem;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent-bright); background: var(--bg-hover); }
+    .opt-btn.correct { background: rgba(114, 196, 160, 0.2); border-color: var(--status-ok); color: #c2f5de; }
+    .opt-btn.wrong { background: rgba(226, 116, 128, 0.2); border-color: var(--status-err); color: #ffd0d5; }
+
+    .exp-box {
+      margin-top: 6px;
+      background: rgba(221, 170, 204, 0.14);
+      border-left: 3px solid var(--accent-bright);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .exp-box code {
+      background: rgba(16, 9, 21, 0.75);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--accent-bright);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-bright), #bb6688);
+      color: #140d18;
+      font-weight: 700;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 780px) {
+      .scale-workspace { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+      .match-tabs { grid-template-columns: repeat(2, 1fr); }
+      .match-board { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <h1>曉山瑞希的數學 MV</h1>
-        <small>25點開始的複習計畫 // AKIYAMA MIZUKI — MATH MV TIMELINE</small>
+        <h1>G7 S1 一元一次方程式・數學 MV 剪輯室</h1>
+        <small>曉山瑞希的數學 MV // G7 S1 第三章：一元一次方程式互動特訓</small>
       </div>
-      <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+      <div class="nav-links">
+        <a class="btn-back" href="./mizuki-math.html">&larr; 曉山瑞希的數學 MV</a>
+        <a class="btn-back" href="./index.html?exam=G7_1_3">G7 S1 題庫打卡</a>
+        <a class="btn-back" href="./index.html">自習室首頁</a>
+      </div>
     </header>
 
-    <section class="char-banner">
-      <div class="char-avatar" aria-label="曉山瑞希意象頭像">
-        <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
-          <!-- 粉紫側馬尾與蝴蝶結 -->
+    <section class="mizuki-bar">
+      <div class="mizuki-mini-avatar" aria-label="曉山瑞希頭像">
+        <svg viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
           <path d="M26,34 C10,44 10,68 18,86 C26,76 28,60 32,48 Z" fill="#d99ac6" />
           <polygon points="24,30 14,24 14,36" fill="#f2c2e4" />
           <polygon points="24,30 34,24 34,36" fill="#f2c2e4" />
           <circle cx="24" cy="30" r="3" fill="#ffffff" />
           <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#fdf5fa" />
           <path d="M24,45 C24,20 35,12 50,12 C65,12 76,20 76,45 C71,36 64,33 57,42 C52,33 45,33 40,42 C34,35 28,38 24,45 Z" fill="#e4add5" />
-          <!-- 明亮粉眸 -->
           <ellipse cx="40" cy="51" rx="3.4" ry="4.2" fill="#46223d" />
           <circle cx="40" cy="52" r="2.3" fill="#f2a2d8" />
           <ellipse cx="60" cy="51" rx="3.4" ry="4.2" fill="#46223d" />
@@ -140,97 +572,572 @@
         </svg>
       </div>
       <div>
-        <span class="char-tag">▶ 曉山 瑞希（網名：Amia）</span>
-        <p class="char-quote">「呀吼～♪ 數學計算最怕一個負號沒剪好就整段報銷啦！我把 G7 S1 一元一次方程式最容易翻車的鏡頭都剪成精華 MV 了，快看吧！」</p>
+        <span class="tag">▶ 曉山 瑞希（網名：Amia）</span>
+        <p id="mizukiSpeech">「呀吼～♪ 歡迎來到瑞希的數學 MV 剪輯室！先把天平調平衡搞懂 x，再去抓出那 10 個最愛翻車的 NG 鏡頭吧！」</p>
       </div>
     </section>
 
-    <section class="panel">
-      <div class="section-head">
-        <h2># G7 S1 一元一次方程式・MV 剪輯重點（第三章）</h2>
-        <span class="sem-badge">G7 S1 開放中</span>
-      </div>
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabScale" onclick="switchTab('scale')">
+        <span>① 天平平衡模擬器</span>
+        <small>Scene 01・動手玩懂等量公理與移項</small>
+      </button>
+      <button class="tab-btn" id="tabMatch" onclick="switchTab('match')">
+        <span>② 劇本轉算式配對</span>
+        <small>Scene 02・4 大類應用題中文轉算式</small>
+      </button>
+      <button class="tab-btn" id="tabNg" onclick="switchTab('ng')">
+        <span>③ NG 鏡頭抓錯室</span>
+        <small>Scene 03・10 題段考粗心抓蟲特訓</small>
+      </button>
+    </nav>
 
-            <!-- 互動剪輯室入口卡片 -->
-      <a href="./math-mv.html" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; text-decoration:none; background:linear-gradient(135deg, rgba(221,170,204,0.24), rgba(187,102,136,0.12)); border:1px solid rgba(242,194,228,0.58); border-radius:12px; padding:16px 18px; margin-bottom:14px; transition:0.2s;">
-        <div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-            <span style="font-size:0.72rem; padding:2px 8px; border-radius:999px; background:rgba(221,170,204,0.28); color:#fde4f5; border:1px solid rgba(242,194,228,0.55);">G7 S1 第三章</span>
-            <span style="font-size:0.72rem; padding:2px 8px; border-radius:999px; background:rgba(240,195,126,0.18); color:#f0c37e; border:1px solid rgba(240,195,126,0.45);">天平平衡模擬＋4大列式配對＋10題NG抓錯</span>
-          </div>
-          <h3 style="font-size:1.08rem; color:#ffffff; margin-bottom:4px;">G7 S1 一元一次方程式・數學 MV 剪輯室</h3>
-          <p style="font-size:0.84rem; color:#e0c8e4;">動手玩天平搞懂未知數與等量公理、應用題中文轉算式配對，以及 10 支最易翻車的計算 NG 鏡頭抓蟲！</p>
-        </div>
-        <span style="background:linear-gradient(135deg, #f2c2e4, #bb6688); color:#140d18; font-weight:700; font-size:0.86rem; padding:9px 16px; border-radius:8px; white-space:nowrap;">進入 MV 剪輯室 &rarr;</span>
-      </a>
-
+    <!-- ==================== TAB 1: 天平平衡互動模擬器 ==================== -->
+    <section id="viewScale" class="panel">
       <div class="timeline-bar">
-        <span>▶ PLAY // G7_S1_MATH_CH3.mp4</span>
-        <span>TC 25:00:00:00</span>
+        <span>▶ SCENE 01 // BALANCE_SCALE_EQUATION.mp4</span>
+        <span>已破關：<strong id="scaleClearedCount" style="color:var(--status-ok);">0 / 6</strong> 關</span>
       </div>
 
-      <div class="clip-list">
-        <div class="clip-card">
-          <div class="clip-head">
-            <h3>Scene 01｜3-1 去括號＆分數化簡（頭號翻車區！）</h3>
-            <span class="timecode">00:00 - 01:15</span>
-          </div>
-          <div class="clip-body">
-            • 括號前面有負號，裡面<strong>每一項都要變號</strong>：<span class="code-pill">-2(x - 5) = -2x + 10</span><br>
-            • 分數相減通分時，<strong>分子一定要加括號</strong>：<span class="code-pill">(x+1)/2 - (x-1)/3 = [3(x+1) - 2(x-1)] / 6</span><br>
-            • 二位數列式：十位 x、個位 6 ➔ 數值是 <span class="code-pill">10x + 6</span>，不是 x + 6！
+      <div class="level-pills" id="levelPills"></div>
+
+      <div class="scale-workspace">
+        <div class="scale-stage">
+          <div class="eq-banner" id="scaleEqBanner">x + 3 = 7</div>
+          <svg id="scaleSvg" viewBox="0 0 420 235" xmlns="http://www.w3.org/2000/svg"></svg>
+
+          <div class="action-grid">
+            <button class="act-btn" id="actSub1" onclick="applyScaleOp('sub1')">
+              <span>兩邊同時 - 1</span>
+              <small>各拿走 1 枚硬幣（等量減法）</small>
+            </button>
+            <button class="act-btn" id="actSubX" onclick="applyScaleOp('subX')">
+              <span>兩邊同時 - x</span>
+              <small>各拿走 1 個神秘盒（消去右邊 x）</small>
+            </button>
+            <button class="act-btn" id="actDiv2" onclick="applyScaleOp('div2')">
+              <span>兩邊同時 ÷ 2</span>
+              <small>兩盤都平分成 2 份取 1 份</small>
+            </button>
+            <button class="act-btn" id="actDiv3" onclick="applyScaleOp('div3')">
+              <span>兩邊同時 ÷ 3</span>
+              <small>兩盤都平分成 3 份取 1 份</small>
+            </button>
           </div>
         </div>
 
-        <div class="clip-card">
-          <div class="clip-head">
-            <h3>Scene 02｜3-2 解方程式（分數＆小數去分母鐵則）</h3>
-            <span class="timecode">01:15 - 02:30</span>
+        <div class="scale-log-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong id="scaleLvTitle" style="font-size:1.02rem; color:var(--accent-bright);">Level 1</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-back" onclick="loadScaleLevel(currentLevelIdx)">還原此關</button>
+              <button class="btn-primary hidden" id="nextLevelBtn" style="padding:6px 12px; font-size:0.82rem;" onclick="goNextLevel()">下一關 &rarr;</button>
+            </div>
           </div>
-          <div class="clip-body">
-            • 分數方程式等號兩邊同乘最小公倍數時，<strong>沒有分母的常數項也要記得乘！</strong><br>
-            • 例：<span class="code-pill">x/3 - 1 = 2</span> 同乘 3 ➔ <span class="code-pill">x - 3 = 6</span>（最常漏乘 -1！）<br>
-            • 無解：<span class="code-pill">0x = 非0</span>（如 2x+3 = 2x-5）；無限多解：<span class="code-pill">0x = 0</span>（左右完全相等）。
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <div class="clip-head">
-            <h3>Scene 03｜3-3 應用題五大秒殺公式卡</h3>
-            <span class="timecode">02:30 - 04:00</span>
-          </div>
-          <div class="clip-body">
-            • <strong>兩段剩餘分數（段考常客！）</strong>：先走 3/8 再走剩下的 2/5 ➔ 最後剩 <span class="code-pill">(1 - 3/8) × (1 - 2/5) x = (3/8)x</span>。<br>
-            • <strong>成本定價打折</strong>：加三成再打八折 ➔ 售價 <span class="code-pill">1.3x × 0.8 = 1.04x</span>，賺 <span class="code-pill">0.04x</span>。<br>
-            • <strong>盈虧分組</strong>：每人分 5 顆多 12、分 7 顆少 18 ➔ <span class="code-pill">5x + 12 = 7x - 18</span>。<br>
-            • <strong>年齡問題</strong>：4 年後兩人年齡「各自都加 4」，所以年齡和會加 8！
-          </div>
-        </div>
-      </div>
+          <div class="scale-msg" id="scaleMsg">目標：讓天平左盤只剩下「1 個 x 神秘盒」，右盤剩下的硬幣數量就是 x 的解！</div>
 
-      <div class="quiz-link-bar">
-        <div>
-          <strong style="color:#ffffff;">G7 S1 數學 200 題段考題庫打卡</strong>
-          <div style="font-size:0.8rem; color:var(--text-muted);">看懂剪輯重點後就去刷 10 題實戰吧！點亮今日「數」字水晶印記。</div>
+          <div>
+            <span style="font-size:0.78rem; color:var(--text-muted); display:block; margin-bottom:6px;">
+              ✦ 剪輯軌道（同步轉譯成代數算式）：
+            </span>
+            <div class="step-history" id="stepHistory"></div>
+          </div>
+
+          <div style="font-size:0.8rem; color:var(--text-muted); background:rgba(18,11,23,0.45); padding:9px 11px; border-radius:8px;">
+            💡 <strong>瑞希小筆記：</strong><br>
+            ① 神秘盒 <strong>x</strong> 代表未知數，金幣 <strong>1</strong> 代表常數 1。<br>
+            ② 只要對天平「左右兩邊做完全一樣的操作」，等號就永遠成立，這就是「移項變號」真正的原理喔！
+          </div>
         </div>
-        <a class="btn-go" href="./index.html?exam=G7_1_3">前往 G7 S1 數學測驗 &rarr;</a>
       </div>
     </section>
 
-    <section class="panel">
-      <div class="section-head">
-        <h2># G7 S2 下學期數學 MV（七年級下學期）</h2>
-        <span class="sem-badge lock">G7 S2 尚未開放</span>
+    <!-- ==================== TAB 2: 劇本轉算式配對特訓 ==================== -->
+    <section id="viewMatch" class="panel hidden">
+      <div class="timeline-bar">
+        <span>▶ SCENE 02 // SCRIPT_TO_EQUATION_MATCH.mp4</span>
+        <span>完成進度：<strong id="matchProgress" style="color:var(--status-ok);">0 / 5</strong></span>
       </div>
-      <div class="locked-box">
-        G7 S2（二元一次聯立方程式、直角坐標、比例與不等式）MV 將於下學期開學後解鎖。
+
+      <div class="match-tabs">
+        <button class="match-tab active" id="mt_basic" onclick="loadMatchSet('basic')">① 基礎文字翻譯</button>
+        <button class="match-tab" id="mt_discount" onclick="loadMatchSet('discount')">② 折扣與成數</button>
+        <button class="match-tab" id="mt_fraction" onclick="loadMatchSet('fraction')">③ 兩段剩餘分數</button>
+        <button class="match-tab" id="mt_wordprob" onclick="loadMatchSet('wordprob')">④ 經典應用列式</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 id="matchTitle" style="font-size:1.04rem; color:#ffffff;"></h2>
+          <p id="matchDesc" style="font-size:0.83rem; color:var(--text-muted);"></p>
+        </div>
+        <button class="btn-back" onclick="loadMatchSet(currentMatchKey)">重新洗牌</button>
+      </div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <span class="match-col-title">STEP 1：點選左欄「中文劇本」</span>
+          <div id="matchLeftCol" class="match-col"></div>
+        </div>
+        <div class="match-col">
+          <span class="match-col-title">STEP 2：點選右欄「數學算式」</span>
+          <div id="matchRightCol" class="match-col"></div>
+        </div>
+      </div>
+
+      <div id="matchFeedback" class="match-feedback">請先點選左邊一張中文敘述，再點選右邊對應的代數算式！</div>
+    </section>
+
+    <!-- ==================== TAB 3: NG 鏡頭抓錯室 ==================== -->
+    <section id="viewNg" class="panel hidden">
+      <div class="timeline-bar">
+        <span>▶ SCENE 03 // NG_CLIP_DEBUGGER.mp4</span>
+        <span>已抓出：<strong id="solvedCount" style="color:var(--status-ok);">0 / 10</strong> 支 NG 鏡頭</span>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:1.05rem; color:#ffffff;"># MV 剪輯室抓蟲（專治國一段考 10 大粗心翻車點）</h2>
+        <p style="font-size:0.82rem; color:var(--text-muted);">檢查下面 4 個解題步驟，點選金色「🔍 剪輯提示」或直接抓出哪一步開始 NG！</p>
+      </div>
+
+      <div class="case-selector" id="caseSelector"></div>
+
+      <div class="dossier-card">
+        <div class="dossier-meta">
+          <span id="caseCode" class="tag-pill" style="border-color:var(--accent-gold); color:var(--accent-gold);"></span>
+          <strong id="caseTitle" style="color:#ffffff; font-size:1.02rem;"></strong>
+        </div>
+        <div class="ng-steps-box" id="ngStepsBox"></div>
+        <div class="clue-chips">
+          <span style="font-size:0.78rem; color:var(--text-muted);">🔍 瑞希剪輯提示：</span>
+          <div id="caseClues" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+        <div id="clueHintBox" class="clue-hint-box hidden"></div>
+      </div>
+
+      <div class="det-q-box">
+        <strong id="caseQuestion" style="font-size:0.98rem; color:#ffffff;"></strong>
+        <div id="caseOptions" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="caseExp" class="exp-box hidden"></div>
+        <button id="nextCaseBtn" class="btn-primary hidden" onclick="goNextCase()">前往下一支 NG 鏡頭 &rarr;</button>
       </div>
     </section>
   </div>
+
+  <script>
+    const SCALE_LEVELS = [{"id": 1, "name": "Level 1｜基礎入門", "lx": 1, "lc": 3, "rx": 0, "rc": 7, "ans": 4, "tip": "左盤多了 3 枚硬幣，試著讓「兩邊同時 -1」三次，把 x 單獨留下來！"}, {"id": 2, "name": "Level 2｜先減後除", "lx": 2, "lc": 2, "rx": 0, "rc": 10, "ans": 4, "tip": "先消掉左邊多餘的 2 枚硬幣，再用「兩邊同時 ÷ 2」就能看出 1 個 x 等於多少！"}, {"id": 3, "name": "Level 3｜三倍未知數", "lx": 3, "lc": 1, "rx": 0, "rc": 10, "ans": 3, "tip": "先讓兩邊同時 -1，剩下 3x = 9，再「兩邊同時 ÷ 3」就破關囉！"}, {"id": 4, "name": "Level 4｜兩邊都有 x", "lx": 2, "lc": 3, "rx": 1, "rc": 8, "ans": 5, "tip": "右盤也有 1 個 x！先按「兩邊同時 -x」把右邊的 x 消掉，再把左邊的硬幣消掉！"}, {"id": 5, "name": "Level 5｜綜合調音", "lx": 3, "lc": 2, "rx": 1, "rc": 10, "ans": 4, "tip": "① 先「兩邊同時 -x」消掉右邊的 x → ② 再消掉左邊的硬幣 → ③ 最後「兩邊同時 ÷ 2」！"}, {"id": 6, "name": "Level 6｜魔王關卡", "lx": 4, "lc": 1, "rx": 2, "rc": 9, "ans": 4, "tip": "右邊有 2 個 x，連續「兩邊同時 -x」兩次，接著「-1」，最後「÷ 2」一次搞定！"}];
+    const MATCH_SETS = {"basic": {"title": "配對 1｜基礎文字翻譯 × 代數列式", "desc": "先點左邊的「中文敘述」，再點右邊對應的「數學代數式」完成分鏡連線！", "pairs": [{"id": "b1", "left": "比 x 的 3 倍少 4", "right": "3x - 4", "exp": "「的幾倍」用乘法（3x），「少 4」就是減 4，注意順序不能寫成 4 - 3x！"}, {"id": "b2", "left": "十位數字為 x、個位數字為 6 的二位數", "right": "10x + 6", "exp": "十位數字代表幾個 10，所以數值一定要寫成 10x + 6，不是 x + 6！"}, {"id": "b3", "left": "三個連續偶數，正中間的數是 x，三數總和", "right": "(x - 2) + x + (x + 2) = 3x", "exp": "連續偶數或奇數相鄰都差 2；設正中間為 x，加減 2 剛好消掉，算最快！"}, {"id": "b4", "left": "x 公斤比 y 公斤的 2 倍多 5 公斤", "right": "x = 2y + 5", "exp": "看到「比……多」時，把「是／比」想成等號，2y 再加 5 就是 x。"}, {"id": "b5", "left": "一打鉛筆共 x 元，買 5 枝要付多少元？", "right": "(5/12) x 元", "exp": "一打是 12 枝，每枝 x/12 元，買 5 枝就是 5 × (x/12) = (5/12)x 元。"}]}, "discount": {"title": "配對 2｜成本、定價與折扣成數", "desc": "段考商店題最愛玩「加幾成、打幾折」，把中文換成小數乘法就秒殺！", "pairs": [{"id": "d1", "left": "成本 x 元，加三成作為定價", "right": "1.3x 元", "exp": "「加三成」＝加上成本的 30%，即 x × (1 + 0.3) = 1.3x 元。"}, {"id": "d2", "left": "定價 x 元，打七五折出售", "right": "0.75x 元", "exp": "打七五折就是乘以 75%（0.75），不是乘以 0.25 喔（0.25x 是便宜掉的錢）！"}, {"id": "d3", "left": "成本 x 元，加三成作定價，再打八折售出", "right": "1.3x × 0.8 = 1.04x 元", "exp": "售價 1.04x ＞ 成本 1x，代表還「賺了 0.04x（賺 4%）」！"}, {"id": "d4", "left": "成本 x 元，照定價賣出賺 200 元，則定價為", "right": "x + 200 元", "exp": "利潤＝售價 - 成本，所以定價（售價）＝成本 + 利潤＝x + 200。"}, {"id": "d5", "left": "定價 x 元打八折後，反而比成本 500 元賠了 20 元", "right": "0.8x = 500 - 20", "exp": "「賠 20 元」代表售價只拿到 480 元，列式 0.8x = 480 即可解出定價 x = 600！"}]}, "fraction": {"title": "配對 3｜兩段剩餘分數＆比例列式", "desc": "遇到「剩下的幾分之幾」千萬別直接加減，要用「剩餘比例相乘」！", "pairs": [{"id": "f1", "left": "全長 x 公里，先走 3/8，再走「剩下的」2/5，最後剩", "right": "(1 - 3/8) × (1 - 2/5) x = (3/8)x", "exp": "第一次剩 5/8，第二次又走掉剩下的 2/5（剩 3/5），相乘 (5/8)×(3/5) = 3/8！"}, {"id": "f2", "left": "原有 x 元，買書花掉 1/3，又買飲料花 50 元，還剩", "right": "(2/3)x - 50 元", "exp": "花掉全部的 1/3 還剩 (2/3)x，再減掉固定金額 50 元即可。"}, {"id": "f3", "left": "全班 x 人，男生占全班的 3/5 多 2 人，則男生人數為", "right": "(3/5)x + 2 人", "exp": "「占全班的 3/5」就是 (3/5)x，「多 2 人」直接加 2。"}, {"id": "f4", "left": "一條繩子剪去全長的 2/5 後，還剩下 18 公分", "right": "(1 - 2/5)x = 18", "exp": "剪去 2/5 代表剩下全長的 3/5，即 (3/5)x = 18 ➔ 解得全長 x = 30 公分。"}, {"id": "f5", "left": "甲數是 x，乙數比甲數多 25%，則乙數為", "right": "1.25x", "exp": "比甲數多 25% ＝ x + 0.25x = 1.25x（也就是 5/4 倍）。"}]}, "wordprob": {"title": "配對 4｜段考五大經典應用題方程式", "desc": "抓住題目裡「不管怎麼分都相等的總量」列等號，應用題就全通了！", "pairs": [{"id": "w1", "left": "【盈虧】學生 x 人，每人分 5 顆多 12 顆，分 7 顆少 18 顆", "right": "5x + 12 = 7x - 18", "exp": "兩種分法的「糖果總數相等」！解出 2x = 30 ➔ 學生 15 人、糖果 87 顆。"}, {"id": "w2", "left": "【年齡】今年父 40 歲、子 12 歲，x 年後父是子的 3 倍", "right": "40 + x = 3(12 + x)", "exp": "經過 x 年，父子兩人都會同時長大 x 歲，右側一定要記得加括號！"}, {"id": "w3", "left": "【雞兔同籠】雞兔共 20 隻，設兔 x 隻，共有 56 隻腳", "right": "4x + 2(20 - x) = 56", "exp": "兔 x 隻就有 4x 隻腳，雞有 (20 - x) 隻就有 2(20 - x) 隻腳，相加等於 56。"}, {"id": "w4", "left": "【行程相遇】相距 300m，甲速 60、乙速 40，同時相向 x 分相遇", "right": "(60 + 40)x = 300", "exp": "相向而行兩人一起縮短距離，用「速度和 × 時間＝總距離」，解得 x = 3 分。"}, {"id": "w5", "left": "【分房問題】帳篷 x 頂，每頂住 4 人多 3 人，住 5 人則空 1 頂", "right": "4x + 3 = 5(x - 1)", "exp": "「空 1 頂」代表只用了 (x - 1) 頂帳篷，總人數固定故 4x + 3 = 5(x - 1)！"}]}};
+    const NG_CASES = [{"id": "ng1", "code": "NG 01｜去括號陷阱", "title": "括號前面有負號！解方程式 5 - 2(x - 3) = 7", "steps": ["【Step 1】原式：5 - 2(x - 3) = 7", "【Step 2】去括號：5 - 2x - 6 = 7", "【Step 3】合併同類項：-2x - 1 = 7", "【Step 4】移項求解：-2x = 8 ➔ x = -4"], "clues": [{"word": "分配律檢查", "hint": "括號外面的係數是「-2」（連同負號一起算）！"}, {"word": "負負得正", "hint": "(-2) × (-3) 應該等於 +6，不是 -6 喔！"}, {"word": "驗算習慣", "hint": "把 x = -4 代回原式：5 - 2(-4 - 3) = 5 - 2(-7) = 19 ≠ 7，立刻抓包！"}], "question": "剪輯師請抓蟲！哪一個步驟開始出現 NG 鏡頭？正確應該怎麼修？", "options": ["Step 2 開始 NG！去括號應為 5 - 2x + 6 = 7，正確解為 x = 2", "Step 3 開始 NG！5 - 6 應該等於 +1，不是 -1", "Step 4 開始 NG！-2x = 8 除過去應該是 x = +4", "全部步驟都完全正確，沒有 NG！"], "ans": 0, "exp": "① <strong>頭號翻車區：</strong>括號前是負數時，裡面每一項都要變號：<code>-2(x - 3) = -2x + 6</code>。<br>② 正確算式：<code>5 - 2x + 6 = 7 ➔ 11 - 2x = 7 ➔ -2x = -4 ➔ x = 2</code>。"}, {"id": "ng2", "code": "NG 02｜去分母大漏網", "title": "常數項漏乘分母！解方程式 x/3 - 1 = 2", "steps": ["【Step 1】原式：x/3 - 1 = 2", "【Step 2】等號兩邊同乘 3 去分母：x - 1 = 6", "【Step 3】將 -1 移項到右邊：x = 6 + 1", "【Step 4】算出答案：x = 7"], "clues": [{"word": "等量乘法公理", "hint": "等號兩邊同乘 3 時，左邊「每一項」都要乘以 3！"}, {"word": "常數項 -1", "hint": "-1 雖然沒有分母，但它也在左邊，一樣要乘以 3 變成 -3！"}, {"word": "驗算檢查", "hint": "把 x = 7 代回原式：7/3 - 1 = 4/3 ≠ 2！"}], "question": "這段去分母剪輯哪裡 NG 了？正確的答案應該是多少？", "options": ["Step 2 開始 NG！左邊的 -1 漏乘 3，應為 x - 3 = 6，正確解為 x = 9", "Step 2 開始 NG！右邊的 2 不應該乘以 3", "Step 3 開始 NG！-1 移過去應該還是 -1", "全部步驟都完全正確！"], "ans": 0, "exp": "① <strong>去分母鐵則：</strong>等號兩邊同乘最小公倍數時，<strong>沒有分母的整數項也必須一起乘</strong>！<br>② 正確算式：<code>3 × (x/3) - 3 × 1 = 3 × 2 ➔ x - 3 = 6 ➔ x = 9</code>。"}, {"id": "ng3", "code": "NG 03｜移項忘記變號", "title": "移項變號大翻車！解方程式 4x + 5 = 2x - 7", "steps": ["【Step 1】原式：4x + 5 = 2x - 7", "【Step 2】把 2x 移到左邊、+5 移到右邊：4x - 2x = -7 + 5", "【Step 3】合併同類項：2x = -2", "【Step 4】兩邊同除以 2：x = -1"], "clues": [{"word": "檢查 +5 的移動", "hint": "+5 原本在等號左邊，移到等號右邊時符號有沒有變？"}, {"word": "天平思維", "hint": "要消掉左邊的 +5，兩邊要同時「-5」，所以右邊應該是 -7 - 5！"}, {"word": "驗算檢查", "hint": "x = -1 代回左邊 = 1，右邊 = -9，左右不相等！"}], "question": "哪一個步驟出現了「移項忘記變號」的 NG 鏡頭？", "options": ["Step 2 開始 NG！左邊的 +5 移到右邊應變成 -5，即 2x = -12 ➔ x = -6", "Step 2 開始 NG！右邊的 2x 移到左邊應該變成 +2x", "Step 3 開始 NG！-7 + 5 應該等於 +2", "Step 4 開始 NG！2x = -2 應該算出 x = 0"], "ans": 0, "exp": "① 移項時只要跨越等號，<strong>正負號就必須反轉</strong>：左邊的 <code>+5</code> 移到右邊應變為 <code>-5</code>。<br>② 正確算式：<code>4x - 2x = -7 - 5 ➔ 2x = -12 ➔ x = -6</code>。"}, {"id": "ng4", "code": "NG 04｜分數相減忘加括號", "title": "分子隱形括號陷阱！解 (x + 1)/2 - (x - 2)/3 = 1", "steps": ["【Step 1】原式：(x + 1)/2 - (x - 2)/3 = 1", "【Step 2】兩邊同乘 6：3(x + 1) - 2(x - 2) = 6", "【Step 3】去括號展開：3x + 3 - 2x - 4 = 6", "【Step 4】合併移項：x - 1 = 6 ➔ x = 7"], "clues": [{"word": "看清楚 Step 3", "hint": "Step 2 寫出 3(x + 1) - 2(x - 2) = 6 是非常好的習慣！"}, {"word": "-2 × (-2)", "hint": "展開 -2(x - 2) 時，負二乘以負二應該等於 +4，不是 -4！"}, {"word": "分數線＝括號", "hint": "分數線本身就有括號效果，去分母後展開要特別小心第二項變號。"}], "question": "這道分數方程式在哪一步 NG 了？正確解答為何？", "options": ["Step 2 開始 NG！等號右邊的 1 不應該乘以 6", "Step 3 開始 NG！-2(x - 2) 展開應為 -2x + 4，即 x + 7 = 6 ➔ x = -1", "Step 4 開始 NG！3x - 2x 應該等於 5x", "全部步驟都完全正確！"], "ans": 1, "exp": "① <strong>分數相減最常錯：</strong>去分母後寫出 <code>-2(x - 2)</code>，展開時負負得正應為 <code>-2x + 4</code>。<br>② 正確算式：<code>3x + 3 - 2x + 4 = 6 ➔ x + 7 = 6 ➔ x = -1</code>。"}, {"id": "ng5", "code": "NG 05｜小數方程式搞混", "title": "小數去小數點！解 0.2x - 0.5 = 0.7", "steps": ["【Step 1】原式：0.2x - 0.5 = 0.7", "【Step 2】為了去掉小數點，左邊同乘 10、右邊保持不變：2x - 5 = 0.7", "【Step 3】移項：2x = 5.7", "【Step 4】除以 2：x = 2.85"], "clues": [{"word": "天平平衡原則", "hint": "等號左邊放大 10 倍，右邊不跟著放大 10 倍，天平會直接翻掉！"}, {"word": "正確同乘 10", "hint": "左邊 2x - 5，右邊 0.7 × 10 應該變成 7！"}, {"word": "不要跟通分搞混", "hint": "分數「分子分母同乘 10」值不變；方程式是「等號左右兩邊同乘 10」！"}], "question": "哪一個步驟違反了等量公理？正確答案是多少？", "options": ["Step 2 開始 NG！等號右邊的 0.7 也必須乘以 10 變成 7，即 2x - 5 = 7 ➔ x = 6", "Step 2 開始 NG！0.2x 乘以 10 應該是 20x", "Step 3 開始 NG！-5 移過去應變成 -5", "Step 4 開始 NG！5.7 ÷ 2 應該是 2.35"], "ans": 0, "exp": "① 方程式利用「等量乘法公理」去小數點時，<strong>等號左、右兩邊每一項都必須同乘 10</strong>。<br>② 正確算式：<code>2x - 5 = 7 ➔ 2x = 12 ➔ x = 6</code>。"}, {"id": "ng6", "code": "NG 06｜係數除過去的陷阱", "title": "負係數＆倒數翻車！解 -3x = 12", "steps": ["【Step 1】原式：-3x = 12", "【Step 2】把 -3 移到右邊變成加 3：x = 12 + 3", "【Step 3】計算結果：x = 15", "【Step 4】答：x = 15"], "clues": [{"word": "-3x 的意義", "hint": "-3x 代表「(-3) 乘以 x」，不是「x 減 3」！"}, {"word": "乘法移項變除法", "hint": "要消掉乘以 (-3)，應該「等號兩邊同除以 (-3)」，且負號要帶著！"}, {"word": "驗算檢查", "hint": "(-3) × 15 = -45 ≠ 12！"}], "question": "這個超常見的國一初學者 NG 鏡頭錯在哪一步？", "options": ["Step 2 開始 NG！-3x 是乘法關係，應兩邊同除以 (-3)，正確解為 x = -4", "Step 2 開始 NG！移過去應該是 12 - 3 = 9", "Step 2 開始 NG！除過去負號會消失，正確解為 x = +4", "全部步驟都完全正確！"], "ans": 0, "exp": "① <strong>初學最常混淆：</strong><code>x - 3 = 12</code> 才是移項變 <code>+3</code>；<code>-3x = 12</code> 是乘法關係，兩邊要同除以 <code>-3</code>。<br>② 正確算式：<code>x = 12 ÷ (-3) = -4</code>。"}, {"id": "ng7", "code": "NG 07｜二位數列式陷阱", "title": "應用題：某二位數十位數為 x、個位數為 4，且此二位數比 x 的 12 倍少 2", "steps": ["【Step 1】設十位數字為 x，個位數字為 4", "【Step 2】此二位數可表示為 x + 4", "【Step 3】依題意列式：x + 4 = 12x - 2", "【Step 4】解得 11x = 6 ➔ x = 6/11"], "clues": [{"word": "舉實際數字想想", "hint": "如果是 34，它的數值是 3 + 4 = 7，還是 3 × 10 + 4 = 34？"}, {"word": "數字必須是整數", "hint": "算出來 x = 6/11 是分數，十位數字怎麼可能是分數！這就是紅燈警報！"}, {"word": "正確表示法", "hint": "十位數字 x、個位數字 4，數值必為 10x + 4！"}], "question": "這道應用題的哪一個步驟一開始就列錯了？正確的二位數是多少？", "options": ["Step 2 開始 NG！二位數應表示為 10x + 4，列式 10x + 4 = 12x - 2 ➔ x = 3，此數為 34", "Step 3 開始 NG！比 x 的 12 倍少 2 應寫成 2 - 12x", "Step 4 開始 NG！12x - x 應該等於 13x", "題目無解，沒有錯誤"], "ans": 0, "exp": "① 十位數字是 x 時，代表有 x 個 10，數值務必寫成 <code>10x + 4</code>。<br>② 正確算式：<code>10x + 4 = 12x - 2 ➔ 6 = 2x ➔ x = 3</code>，所以這個二位數是 <strong>34</strong>。"}, {"id": "ng8", "code": "NG 08｜兩段剩餘分數陷阱", "title": "應用題：小美帶 x 元逛街，先花 1/2 買書，再花「剩下的」1/3 買文具，還剩 200 元", "steps": ["【Step 1】設小美原本帶了 x 元", "【Step 2】兩次共花掉全部的 (1/2 + 1/3) = 5/6", "【Step 3】所以剩下全部的 1 - 5/6 = 1/6，列式 (1/6)x = 200", "【Step 4】解得 x = 1200 元"], "clues": [{"word": "注意關鍵字「剩下的」", "hint": "第二次花的是「剩下的 1/3」，不是「全部的 1/3」喔！"}, {"word": "分段算最穩", "hint": "第一次花 1/2 後剩 (1/2)x；第二次花掉 (1/2)x 的 1/3，剩下 (1/2)x 的 2/3！"}, {"word": "剩餘比例相乘", "hint": "最後剩下的比例＝(1 - 1/2) × (1 - 1/3) = (1/2) × (2/3) = 1/3！"}], "question": "這道段考必考的「兩段剩餘分數」題在哪裡 NG 了？", "options": ["Step 2 開始 NG！第二次是花「剩下的」1/3，最後剩 (1/2)×(2/3)x = (1/3)x = 200 ➔ x = 600 元", "Step 2 開始 NG！1/2 + 1/3 應該等於 2/5", "Step 4 開始 NG！200 除以 1/6 應該是 33.3 元", "全部步驟都完全正確！"], "ans": 0, "exp": "① 看到「<strong>剩下的幾分之幾</strong>」絕不能直接把分數相加！<br>② 正確列式：<code>(1 - 1/2) × (1 - 1/3) x = 200 ➔ (1/3)x = 200 ➔ x = 600 元</code>。"}, {"id": "ng9", "code": "NG 09｜年齡問題漏加歲", "title": "應用題：今年姐 18 歲、弟 6 歲，請問幾年後姐姐年齡是弟弟的 2 倍？", "steps": ["【Step 1】設 x 年後姐姐年齡是弟弟的 2 倍", "【Step 2】x 年後姐姐是 (18 + x) 歲", "【Step 3】依題意列式：18 + x = 2 × 6", "【Step 4】解得 18 + x = 12 ➔ x = -6"], "clues": [{"word": "時間對每個人都公平", "hint": "過了 x 年，姐姐長大 x 歲，弟弟難道永遠凍齡在 6 歲嗎？"}, {"word": "負數警報", "hint": "題目問「幾年後」，算出 x = -6（6年前）就代表列式一定出問題了！"}, {"word": "括號保護", "hint": "弟弟 x 年後是 (6 + x) 歲，2 倍要寫成 2(6 + x)！"}], "question": "哪一個步驟忘記讓弟弟一起長大了？正確答案是幾年後？", "options": ["Step 3 開始 NG！弟弟也會長大 x 歲，應列 18 + x = 2(6 + x)，解得 x = 6 年後", "Step 2 開始 NG！姐姐應該是 18 - x 歲", "Step 4 開始 NG！12 - 18 應該等於 +6", "全部步驟都完全正確！"], "ans": 0, "exp": "① <strong>年齡問題鐵則：</strong>經過 x 年，題目裡的<strong>每一個人</strong>都要同時加 x 歲！<br>② 正確算式：<code>18 + x = 2(6 + x) ➔ 18 + x = 12 + 2x ➔ x = 6 年後</code>（屆時姐 24 歲、弟 12 歲，剛好 2 倍）。"}, {"id": "ng10", "code": "NG 10｜特殊解（無解 vs. 0）", "title": "壓軸陷阱！解方程式 3(x + 1) = 3x + 8", "steps": ["【Step 1】原式：3(x + 1) = 3x + 8", "【Step 2】去括號：3x + 3 = 3x + 8", "【Step 3】移項合併：3x - 3x = 8 - 3 ➔ 0x = 5", "【Step 4】所以答案是 x = 0"], "clues": [{"word": "0 乘以任何數＝0", "hint": "把 x = 0 代回 0x = 5，左邊是 0 × 0 = 0，會等於右邊的 5 嗎？"}, {"word": "無解的長相", "hint": "化簡後出現「0x = 非0數字」（例如 0 = 5），代表根本沒有任何 x 能讓等號成立！"}, {"word": "對比無限多解", "hint": "若化簡成「0x = 0」（如 3x + 3 = 3x + 3），那才是「無限多組解」！"}], "question": "最後一題壓軸抓蟲！Step 4 犯了什麼經典觀念錯誤？", "options": ["Step 2 開始 NG！3(x + 1) 應該等於 3x + 1", "Step 3 開始 NG！3x - 3x 應該等於 x", "Step 4 開始 NG！0 乘任何數都是 0，不可能等於 5，因此本題為「無解」", "Step 4 開始 NG！本題應該是「無限多組解」"], "ans": 2, "exp": "① <strong>特殊解必背區分：</strong><br>　• <code>0x = 非0</code>（如 0x = 5）➔ <strong>無解</strong>（沒有任何數乘 0 會變 5）<br>　• <code>0x = 0</code> ➔ <strong>無限多組解</strong>（任何數代進去都成立）<br>② 只有像 <code>5x = 0</code> 這種情況，答案才是 <code>x = 0</code> 喔！"}];
+
+    let currentLevelIdx = 0;
+    let curLX = 1, curLC = 3, curRX = 0, curRC = 7;
+    let scaleLogs = [];
+    let clearedLevels = new Set();
+
+    let currentMatchKey = "basic";
+    let pickedLeftId = null;
+    let matchedIds = new Set();
+
+    let currentCaseIdx = 0;
+    let solvedCases = new Set();
+
+    function setMizuki(text) {
+      document.getElementById("mizukiSpeech").textContent = text;
+    }
+
+    function switchTab(tab) {
+      ["scale", "match", "ng"].forEach(t => {
+        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "scale") {
+        setMizuki("「動手按下面的按鈕，讓天平兩邊同步變化，把神秘盒 x 單獨留下來就能解開答案喔～♪」");
+      } else if (tab === "match") {
+        setMizuki("「應用題卡關通常是因為中文還沒翻成算式！來玩 4 組劇本轉算式配對吧♪」");
+      } else {
+        setMizuki("「換你當剪輯師抓蟲囉！把這 10 支最愛翻車的 NG 鏡頭通通抓出來吧！」");
+      }
+    }
+
+    // ==================== TAB 1: 天平平衡模擬器 ====================
+    function formatSide(xCount, cCount) {
+      const parts = [];
+      if (xCount === 1) parts.push("x");
+      else if (xCount > 1) parts.push(`${xCount}x`);
+      if (cCount > 0 || parts.length === 0) parts.push(`${cCount}`);
+      return parts.join(" + ");
+    }
+
+    function formatEquation(lx, lc, rx, rc) {
+      return `${formatSide(lx, lc)} = ${formatSide(rx, rc)}`;
+    }
+
+    function renderLevelPills() {
+      const el = document.getElementById("levelPills");
+      el.innerHTML = SCALE_LEVELS.map((lv, i) => {
+        const cls = ["lv-pill"];
+        if (i === currentLevelIdx) cls.push("active");
+        if (clearedLevels.has(lv.id)) cls.push("cleared");
+        return `<button class="${cls.join(' ')}" onclick="loadScaleLevel(${i})">${clearedLevels.has(lv.id) ? '✓ ' : ''}${lv.name}</button>`;
+      }).join("");
+      document.getElementById("scaleClearedCount").textContent = `${clearedLevels.size} / ${SCALE_LEVELS.length}`;
+    }
+
+    function loadScaleLevel(idx) {
+      currentLevelIdx = idx;
+      const lv = SCALE_LEVELS[idx];
+      curLX = lv.lx; curLC = lv.lc; curRX = lv.rx; curRC = lv.rc;
+      scaleLogs = [{ op: "初始題目", eq: formatEquation(curLX, curLC, curRX, curRC) }];
+
+      document.getElementById("scaleLvTitle").textContent = lv.name;
+      document.getElementById("nextLevelBtn").classList.add("hidden");
+      setScaleMsg(lv.tip, "");
+      renderLevelPills();
+      renderScaleVisual();
+    }
+
+    function setScaleMsg(text, mode) {
+      const box = document.getElementById("scaleMsg");
+      box.className = "scale-msg" + (mode ? " " + mode : "");
+      box.innerHTML = text;
+    }
+
+    function renderScaleVisual() {
+      const eqStr = formatEquation(curLX, curLC, curRX, curRC);
+      const isSolved = (curLX === 1 && curLC === 0 && curRX === 0);
+
+      const banner = document.getElementById("scaleEqBanner");
+      banner.textContent = eqStr;
+      banner.classList.toggle("solved", isSolved);
+
+      // 更新步驟歷史
+      const hist = document.getElementById("stepHistory");
+      hist.innerHTML = scaleLogs.map((s, i) => `
+        <div class="step-row">
+          <span class="op">${i === 0 ? "▶" : "➔"} ${s.op}</span>
+          <span class="eq">${s.eq}</span>
+        </div>
+      `).join("");
+      hist.scrollTop = hist.scrollHeight;
+
+      // 啟用/停用按鈕提示
+      document.getElementById("actSub1").disabled = isSolved;
+      document.getElementById("actSubX").disabled = isSolved;
+      document.getElementById("actDiv2").disabled = isSolved;
+      document.getElementById("actDiv3").disabled = isSolved;
+
+      // 繪製 SVG 天平
+      const svg = document.getElementById("scaleSvg");
+      const ns = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      const beamColor = isSolved ? "#72c4a0" : "#ddaacc";
+
+      // 底座與支柱
+      svg.appendChild(el("polygon", { points: "172,222 248,222 220,165 200,165", fill: "#2d1b38", stroke: beamColor, "stroke-width": 2 }));
+      svg.appendChild(el("circle", { cx: 210, cy: 162, r: 10, fill: beamColor }));
+      svg.appendChild(el("text", { x: 210, y: 166, "text-anchor": "middle", fill: "#140d18", "font-size": 12, "font-weight": 700 }, "="));
+
+      // 橫樑
+      svg.appendChild(el("line", { x1: 95, y1: 162, x2: 325, y2: 162, stroke: beamColor, "stroke-width": 5, "stroke-linecap": "round" }));
+
+      // 左右秤盤支架與盤面
+      [95, 325].forEach((cx, sideIdx) => {
+        svg.appendChild(el("line", { x1: cx, y1: 162, x2: cx, y2: 140, stroke: beamColor, "stroke-width": 3 }));
+        svg.appendChild(el("rect", { x: cx - 76, y: 132, width: 152, height: 10, rx: 5, fill: beamColor }));
+        svg.appendChild(el("text", { x: cx, y: 184, "text-anchor": "middle", fill: "#bba3be", "font-size": 11, "font-weight": 700 },
+          sideIdx === 0 ? `左盤：${formatSide(curLX, curLC)}` : `右盤：${formatSide(curRX, curRC)}`));
+      });
+
+      // 在秤盤上畫神秘盒 x 與金幣 1
+      function drawPanItems(centerX, xCount, cCount) {
+        const items = [];
+        for (let i = 0; i < xCount; i++) items.push("x");
+        for (let i = 0; i < cCount; i++) items.push("1");
+
+        const cols = 4;
+        const cellW = 32;
+        const cellH = 26;
+        items.forEach((type, idx) => {
+          const row = Math.floor(idx / cols);
+          const col = idx % cols;
+          const itemsInThisRow = Math.min(cols, items.length - row * cols);
+          const rowStartX = centerX - ((itemsInThisRow - 1) * cellW) / 2;
+          const ix = rowStartX + col * cellW;
+          const iy = 117 - row * cellH;
+
+          if (type === "x") {
+            svg.appendChild(el("rect", {
+              x: ix - 13, y: iy - 11, width: 26, height: 22, rx: 5,
+              fill: isSolved ? "rgba(114,196,160,0.35)" : "rgba(242,194,228,0.3)",
+              stroke: isSolved ? "#72c4a0" : "#f2c2e4", "stroke-width": 2
+            }));
+            svg.appendChild(el("text", {
+              x: ix, y: iy + 4, "text-anchor": "middle", fill: "#ffffff", "font-size": 13, "font-weight": 700, "font-family": "monospace"
+            }, "x"));
+          } else {
+            svg.appendChild(el("circle", {
+              cx: ix, cy: iy, r: 10,
+              fill: "rgba(240,195,126,0.28)", stroke: "#f0c37e", "stroke-width": 1.8
+            }));
+            svg.appendChild(el("text", {
+              x: ix, y: iy + 4, "text-anchor": "middle", fill: "#fae0b4", "font-size": 11, "font-weight": 700
+            }, "1"));
+          }
+        });
+      }
+
+      drawPanItems(95, curLX, curLC);
+      drawPanItems(325, curRX, curRC);
+
+      // 狀態文字
+      svg.appendChild(el("text", {
+        x: 210, y: 26, "text-anchor": "middle",
+        fill: isSolved ? "#72c4a0" : "#bba3be", "font-size": 12, "font-weight": 700
+      }, isSolved ? `✦ 天平解鎖完成！神秘盒 x = ${curRC} ✦` : "等號就像天平：左右兩邊永遠保持平衡"));
+    }
+
+    function applyScaleOp(op) {
+      let opLabel = "";
+      if (op === "sub1") {
+        if (curLC < 1 || curRC < 1) {
+          setScaleMsg("⚠ 有一邊已經沒有硬幣可以拿走了！看看是不是該「減 x」或「做除法」囉。", "warn");
+          return;
+        }
+        curLC -= 1; curRC -= 1;
+        opLabel = "兩邊同時 - 1";
+      } else if (op === "subX") {
+        if (curLX < 1 || curRX < 1) {
+          setScaleMsg("⚠ 右盤已經沒有神秘盒 x 了！不能再兩邊同時 - x 囉。", "warn");
+          return;
+        }
+        curLX -= 1; curRX -= 1;
+        opLabel = "兩邊同時 - x";
+      } else if (op === "div2" || op === "div3") {
+        const d = op === "div2" ? 2 : 3;
+        if (curLX % d !== 0 || curLC % d !== 0 || curRX % d !== 0 || curRC % d !== 0) {
+          setScaleMsg(`⚠ 目前兩盤的數量沒辦法剛好整除 ${d}！先把多餘的硬幣或右邊的 x 消掉，再來平分吧。`, "warn");
+          return;
+        }
+        curLX /= d; curLC /= d; curRX /= d; curRC /= d;
+        opLabel = `兩邊同時 ÷ ${d}`;
+      }
+
+      scaleLogs.push({ op: opLabel, eq: formatEquation(curLX, curLC, curRX, curRC) });
+
+      if (curLX === 1 && curLC === 0 && curRX === 0) {
+        const lv = SCALE_LEVELS[currentLevelIdx];
+        clearedLevels.add(lv.id);
+        renderLevelPills();
+        setScaleMsg(`<strong>✦ 恭喜解開！神秘盒 x = ${curRC}！</strong><br>你看，一步一步讓兩邊同步減少或平分，最後自然就能求出 x = ${curRC}，這就是等量公理喔！`, "ok");
+        setMizuki(`「漂亮～♪ 你把 ${lv.name} 解開了，答案正是 x = ${curRC}！去挑戰下一關吧！」`);
+        const nextBtn = document.getElementById("nextLevelBtn");
+        nextBtn.textContent = currentLevelIdx === SCALE_LEVELS.length - 1 ? "重玩 Level 1" : "下一關 →";
+        nextBtn.classList.remove("hidden");
+      } else {
+        setScaleMsg(`✓ 執行了「${opLabel}」，天平依然完美平衡！繼續把左盤整理到只剩 1 個 x 吧。`, "");
+      }
+      renderScaleVisual();
+    }
+
+    function goNextLevel() {
+      loadScaleLevel((currentLevelIdx + 1) % SCALE_LEVELS.length);
+    }
+
+    // ==================== TAB 2: 劇本轉算式配對 ====================
+    function loadMatchSet(key) {
+      currentMatchKey = key;
+      pickedLeftId = null;
+      matchedIds = new Set();
+
+      ["basic", "discount", "fraction", "wordprob"].forEach(k => {
+        document.getElementById("mt_" + k).classList.toggle("active", k === key);
+      });
+
+      const setObj = MATCH_SETS[key];
+      document.getElementById("matchTitle").textContent = setObj.title;
+      document.getElementById("matchDesc").textContent = setObj.desc;
+      document.getElementById("matchProgress").textContent = `0 / ${setObj.pairs.length}`;
+      document.getElementById("matchFeedback").innerHTML = "請先點選左邊一張中文敘述，再點選右邊對應的代數算式！";
+      document.getElementById("matchFeedback").style.borderLeftColor = "var(--accent-bright)";
+
+      const leftList = [...setObj.pairs].sort(() => Math.random() - 0.5);
+      const rightList = [...setObj.pairs].sort(() => Math.random() - 0.5);
+
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      leftList.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "m-card";
+        btn.dataset.id = p.id;
+        btn.textContent = p.left;
+        btn.onclick = () => pickLeft(p.id, btn);
+        leftCol.appendChild(btn);
+      });
+
+      rightList.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "m-card formula";
+        btn.dataset.id = p.id;
+        btn.textContent = p.right;
+        btn.onclick = () => pickRight(p.id, btn);
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function pickLeft(id, btn) {
+      if (matchedIds.has(id)) return;
+      pickedLeftId = id;
+      document.querySelectorAll("#matchLeftCol .m-card").forEach(b => b.classList.remove("picked"));
+      btn.classList.add("picked");
+    }
+
+    function pickRight(rightId, rightBtn) {
+      if (matchedIds.has(rightId)) return;
+      const fb = document.getElementById("matchFeedback");
+      if (!pickedLeftId) {
+        fb.innerHTML = "⚠ 請先點選「左欄」的中文敘述，再點右欄算式喔！";
+        fb.style.borderLeftColor = "var(--accent-gold)";
+        return;
+      }
+
+      const leftBtn = document.querySelector(`#matchLeftCol .m-card[data-id="${pickedLeftId}"]`);
+      const setObj = MATCH_SETS[currentMatchKey];
+
+      if (pickedLeftId === rightId) {
+        matchedIds.add(rightId);
+        leftBtn.classList.remove("picked");
+        leftBtn.classList.add("matched");
+        leftBtn.disabled = true;
+        rightBtn.classList.add("matched");
+        rightBtn.disabled = true;
+
+        const pair = setObj.pairs.find(p => p.id === rightId);
+        document.getElementById("matchProgress").textContent = `${matchedIds.size} / ${setObj.pairs.length}`;
+        fb.style.borderLeftColor = "var(--status-ok)";
+        fb.innerHTML = `<strong>✓ 翻譯成功！【${pair.left}】⇄【${pair.right}】</strong><br>${pair.exp}`;
+
+        if (matchedIds.size === setObj.pairs.length) {
+          setMizuki(`「呀吼～♪【${setObj.title}】5 組全對，你的應用題列式功力大增啦！」`);
+        } else {
+          setMizuki("「精準命中！這句中文被你完美翻譯成算式了呢～♪」");
+        }
+        pickedLeftId = null;
+      } else {
+        rightBtn.classList.add("wrong");
+        setTimeout(() => rightBtn.classList.remove("wrong"), 420);
+        fb.style.borderLeftColor = "var(--status-err)";
+        fb.innerHTML = "✗ 這組配對不對喔！把中文關鍵字（幾倍、多、少、剩下）再讀一遍，重選右邊算式吧。";
+        setMizuki("「哎呀小 NG 了一下～換個算式再試一次吧！」");
+      }
+    }
+
+    // ==================== TAB 3: NG 鏡頭抓錯室 ====================
+    function renderCaseSelector() {
+      const sel = document.getElementById("caseSelector");
+      sel.innerHTML = NG_CASES.map((c, idx) => {
+        const cls = ["case-pill"];
+        if (idx === currentCaseIdx) cls.push("active");
+        if (solvedCases.has(c.id)) cls.push("solved");
+        const numStr = String(idx + 1).padStart(2, "0");
+        return `<button class="${cls.join(' ')}" onclick="loadCase(${idx})">${solvedCases.has(c.id) ? '✓ ' : ''}NG ${numStr}</button>`;
+      }).join("");
+      document.getElementById("solvedCount").textContent = `${solvedCases.size} / ${NG_CASES.length}`;
+    }
+
+    function loadCase(idx) {
+      currentCaseIdx = idx;
+      const c = NG_CASES[idx];
+      renderCaseSelector();
+
+      document.getElementById("caseCode").textContent = c.code;
+      document.getElementById("caseTitle").textContent = c.title;
+      document.getElementById("ngStepsBox").innerHTML = c.steps.map(st =>
+        `<div class="ng-step-item">${st}</div>`
+      ).join("");
+
+      const clueBox = document.getElementById("caseClues");
+      const hintBox = document.getElementById("clueHintBox");
+      hintBox.classList.add("hidden");
+      hintBox.textContent = "";
+
+      clueBox.innerHTML = "";
+      c.clues.forEach(cl => {
+        const b = document.createElement("button");
+        b.className = "clue-btn";
+        b.textContent = `「${cl.word}」`;
+        b.onclick = () => {
+          clueBox.querySelectorAll(".clue-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          hintBox.innerHTML = `<strong>🔍 剪輯提示【${cl.word}】：</strong>${cl.hint}`;
+          hintBox.classList.remove("hidden");
+        };
+        clueBox.appendChild(b);
+      });
+
+      document.getElementById("caseQuestion").textContent = `【抓蟲考題】${c.question}`;
+      const optsEl = document.getElementById("caseOptions");
+      optsEl.innerHTML = "";
+      document.getElementById("caseExp").classList.add("hidden");
+      document.getElementById("nextCaseBtn").classList.add("hidden");
+
+      c.options.forEach((txt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = `${["A", "B", "C", "D"][i]}. ${txt}`;
+        btn.onclick = () => checkCaseAnswer(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function checkCaseAnswer(idx, btn) {
+      const c = NG_CASES[currentCaseIdx];
+      const all = document.querySelectorAll("#caseOptions .opt-btn");
+      all.forEach(b => b.disabled = true);
+
+      if (idx === c.ans) {
+        btn.classList.add("correct");
+        solvedCases.add(c.id);
+        renderCaseSelector();
+        setMizuki(`「抓到了！連【${c.code}】這種超陰險的計算陷阱都逃不過你的法眼呢～♪」`);
+      } else {
+        btn.classList.add("wrong");
+        all[c.ans].classList.add("correct");
+        setMizuki("「差點就被這支 NG 鏡頭騙過去了吧！看看下面的剪輯解析，考試時絕不能踩這個坑喔！」");
+      }
+
+      const exp = document.getElementById("caseExp");
+      exp.innerHTML = `<strong>剪輯室解析：</strong><br>${c.exp}`;
+      exp.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("nextCaseBtn");
+      nextBtn.textContent = currentCaseIdx === NG_CASES.length - 1 ? "回到 NG 01" : "前往下一支 NG 鏡頭 →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function goNextCase() {
+      loadCase((currentCaseIdx + 1) % NG_CASES.length);
+    }
+
+    // 初始化
+    loadScaleLevel(0);
+    loadMatchSet("basic");
+    loadCase(0);
+  </script>
   <script src="./greetings.js"></script>
   <script>
     if (window.NightcordGreetings) {
-      NightcordGreetings.apply("mizuki", ".char-quote", ".char-banner");
+      NightcordGreetings.apply("mizuki", "#mizukiSpeech", ".mizuki-bar");
     }
   </script>
 </body>
