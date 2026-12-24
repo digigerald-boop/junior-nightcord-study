@@ -568,6 +568,28 @@
     @media (max-width: 480px) {
       .tabs, .front-mode-bar { grid-template-columns: 1fr; }
     }
+  
+    .btn-home-desk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: rgba(246, 201, 84, 0.16);
+      border: 1px solid rgba(246, 201, 84, 0.55);
+      color: #f6c954;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+    .btn-home-desk:hover {
+      background: rgba(246, 201, 84, 0.3);
+      color: #ffffff;
+      border-color: #f6c954;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -581,6 +603,7 @@
         <a class="btn-back" href="./mafuyu-geo.html">&larr; 朝比奈真冬的地理頻道</a>
         <a class="btn-back" href="./geo-hydro.html">切換：G7 S1 水文盲圖</a>
         <a class="btn-back" href="./index.html">自習室首頁</a>
+        <a class="btn-home-desk" href="../index.html">🏠 回到首頁</a>
       </div>
     </header>
 

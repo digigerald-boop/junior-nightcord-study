@@ -648,6 +648,28 @@
       .channel-card { flex-direction: column; align-items: flex-start; }
       .btn-enter { width: 100%; text-align: center; }
     }
+  
+    .btn-home-desk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: rgba(246, 201, 84, 0.16);
+      border: 1px solid rgba(246, 201, 84, 0.55);
+      color: #f6c954;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+    .btn-home-desk:hover {
+      background: rgba(246, 201, 84, 0.3);
+      color: #ffffff;
+      border-color: #f6c954;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -701,6 +723,7 @@
         </div>
       </div>
       <div class="header-right">
+        <a class="btn-home-desk" href="../index.html">🏠 回到首頁</a>
         <div class="user-pill">
           <span class="dot"></span>
           <span>ID: <strong id="currentUserDisplay">未登入</strong></span>

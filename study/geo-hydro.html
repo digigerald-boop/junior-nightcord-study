@@ -486,6 +486,28 @@
       .diagrams-grid { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: 1fr; }
     }
+  
+    .btn-home-desk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: rgba(246, 201, 84, 0.16);
+      border: 1px solid rgba(246, 201, 84, 0.55);
+      color: #f6c954;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+    .btn-home-desk:hover {
+      background: rgba(246, 201, 84, 0.3);
+      color: #ffffff;
+      border-color: #f6c954;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -495,7 +517,8 @@
         <h1>G7 S1 臺灣水文盲圖研究室</h1>
         <small>朝比奈真冬的地理頻道 // G7 S1 第六課：臺灣的水文</small>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;"><a class="btn-back" href="./mafuyu-geo.html">&larr; 朝比奈真冬的地理頻道</a><a class="btn-back" href="./geo-climate.html">切換：G7 S1 季風模擬</a><a class="btn-back" href="./index.html">自習室首頁</a></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><a class="btn-back" href="./mafuyu-geo.html">&larr; 朝比奈真冬的地理頻道</a><a class="btn-back" href="./geo-climate.html">切換：G7 S1 季風模擬</a><a class="btn-back" href="./index.html">自習室首頁</a>
+        <a class="btn-home-desk" href="../index.html">🏠 回到首頁</a></div>
     </header>
 
     <section class="miku-bar" style="border-color: rgba(136,136,204,0.42);">
@@ -1126,6 +1149,12 @@
     buildTaiwanMap("exploreSvg", "explore");
     buildTaiwanMap("blindSvg", "blind");
     selectExploreRiver("zhuoshui");
+  </script>
+  <script src="./greetings.js"></script>
+  <script>
+    if (window.NightcordGreetings) {
+      NightcordGreetings.apply("mafuyu", "#mikuSpeech", ".miku-bar");
+    }
   </script>
 </body>
 </html>

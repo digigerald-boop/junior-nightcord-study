@@ -116,6 +116,28 @@
       border-radius: 10px; padding: 16px; font-size: 0.86rem; color: var(--text-muted);
     }
     @media (max-width: 640px) { .track-grid { grid-template-columns: 1fr; } .char-banner { flex-direction: column; text-align: center; } }
+  
+    .btn-home-desk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: rgba(246, 201, 84, 0.16);
+      border: 1px solid rgba(246, 201, 84, 0.55);
+      color: #f6c954;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+    .btn-home-desk:hover {
+      background: rgba(246, 201, 84, 0.3);
+      color: #ffffff;
+      border-color: #f6c954;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -138,7 +160,10 @@
         <h1>宵崎奏的歷史教室</h1>
         <small>25點開始的複習計畫 // YOISAKI KANADE — HISTORY STUDIO</small>
       </div>
-      <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <a class="btn-home-desk" href="../index.html">🏠 回到首頁</a>
+        <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+      </div>
     </header>
 
     <section class="char-banner">
@@ -248,5 +273,11 @@
       </div>
     </section>
   </div>
+  <script src="./greetings.js"></script>
+  <script>
+    if (window.NightcordGreetings) {
+      NightcordGreetings.apply("kanade", ".char-quote", ".char-banner");
+    }
+  </script>
 </body>
 </html>
