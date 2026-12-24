@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朝比奈真冬的地理頻道 | 25點開始的複習計畫</title>
+  <style>
+    :root {
+      --bg-deep: #0b0a18;
+      --bg-panel: rgba(22, 21, 44, 0.88);
+      --bg-card: rgba(31, 30, 62, 0.92);
+      --bg-hover: rgba(45, 44, 86, 0.96);
+      --accent: #8888cc;
+      --accent-ice: #a7d8eb;
+      --accent-glow: rgba(136, 136, 204, 0.45);
+      --border-soft: rgba(136, 136, 204, 0.28);
+      --text-main: #eaebf8;
+      --text-muted: #9a9cc0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      background: radial-gradient(circle at 80% 10%, #24214d 0%, #111026 45%, #080712 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* 真冬專屬：靜謐雪花與水波光影背景 */
+    .bg-deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.42; }
+    .bg-deco svg { width: 100%; height: 100%; }
+    .container { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffffff, var(--accent-ice), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand small { display: block; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 1px; }
+    .btn-back {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      transition: 0.18s;
+    }
+    .btn-back:hover { border-color: var(--accent-ice); background: var(--bg-hover); }
+
+    /* 真冬角色卡片 */
+    .char-banner {
+      background: linear-gradient(135deg, rgba(35, 32, 72, 0.92), rgba(18, 17, 38, 0.96));
+      border: 1px solid rgba(136, 136, 204, 0.4);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 0 24px rgba(136, 136, 204, 0.14);
+    }
+    .char-avatar {
+      width: 74px; height: 74px; flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #1a1836, #2d295c);
+      border: 1px solid rgba(167, 216, 235, 0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .char-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      color: var(--accent-ice);
+      background: rgba(136, 136, 204, 0.18);
+      border: 1px solid rgba(136, 136, 204, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .char-quote { font-size: 0.93rem; color: var(--text-main); line-height: 1.6; }
+
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .section-head h2 { font-size: 1.05rem; color: #ffffff; display: flex; align-items: center; gap: 8px; }
+    .sem-badge {
+      font-size: 0.74rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(167, 216, 235, 0.16);
+      color: var(--accent-ice);
+      border: 1px solid rgba(167, 216, 235, 0.45);
+    }
+    .sem-badge.lock { background: rgba(154, 156, 192, 0.12); color: var(--text-muted); border-color: var(--border-soft); }
+
+    .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .lab-card {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--card-accent, var(--accent));
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .lab-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--card-accent, var(--accent-ice));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .lab-card h3 { font-size: 1.05rem; color: #ffffff; }
+    .lab-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+    .lab-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lab-tag {
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); color: var(--accent-ice);
+      border: 1px solid rgba(167, 216, 235, 0.25);
+    }
+    .lab-cta {
+      margin-top: auto; padding-top: 8px;
+      font-size: 0.84rem; font-weight: 700;
+      color: var(--card-accent, var(--accent-ice));
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .quiz-link-bar {
+      margin-top: 14px;
+      background: rgba(136, 136, 204, 0.12);
+      border: 1px solid rgba(136, 136, 204, 0.38);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .btn-go {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-ice));
+      color: #0b0a18; font-weight: 700; font-size: 0.86rem;
+      padding: 8px 16px; border-radius: 8px;
+    }
+
+    .locked-box {
+      opacity: 0.5;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-soft);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 660px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .char-banner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- 沉靜水族館圓環與雪花結晶 -->
+      <circle cx="180" cy="180" r="110" fill="none" stroke="#8888cc" stroke-opacity="0.22" stroke-width="1.2" />
+      <circle cx="1020" cy="620" r="150" fill="none" stroke="#a7d8eb" stroke-opacity="0.18" stroke-width="1.2" />
+      <g stroke="#a7d8eb" stroke-opacity="0.35" stroke-width="1.4">
+        <line x1="980" y1="120" x2="980" y2="156" /><line x1="962" y1="138" x2="998" y2="138" />
+        <line x1="967" y1="125" x2="993" y2="151" /><line x1="993" y1="125" x2="967" y2="151" />
+        <line x1="150" y1="640" x2="150" y2="670" /><line x1="135" y1="655" x2="165" y2="655" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>朝比奈真冬的地理頻道</h1>
+        <small>25點開始的複習計畫 // ASAHINA MAFUYU — GEOGRAPHY CHANNEL</small>
+      </div>
+      <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+    </header>
+
+    <section class="char-banner">
+      <div class="char-avatar" aria-label="朝比奈真冬意象頭像">
+        <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+          <!-- 深紫高馬尾輪廓 -->
+          <path d="M68,26 C86,32 90,56 80,82 C74,70 72,54 66,42 Z" fill="#463f78" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#f2f2fa" />
+          <!-- 深紫整齊瀏海 -->
+          <path d="M24,45 C24,20 35,12 50,12 C65,12 76,20 76,45 C71,36 65,33 58,41 C54,32 46,32 42,41 C35,33 29,36 24,45 Z" fill="#524a8a" />
+          <!-- 沉靜紫眸（淡冷光） -->
+          <ellipse cx="40" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="40" cy="51" r="2.2" fill="#8888cc" />
+          <ellipse cx="60" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="60" cy="51" r="2.2" fill="#8888cc" />
+          <line x1="47" y1="61" x2="53" y2="61" stroke="#8b88a8" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#242144" stroke="#8888cc" stroke-opacity="0.45" />
+        </svg>
+      </div>
+      <div>
+        <span class="char-tag">❄ 朝比奈 真冬（網名：雪）</span>
+        <p class="char-quote">「……把地圖和風向整理成靜靜的圖解了。不用勉強自己死背，照著 G7 S1 的順序看一遍，應該就能記住。」</p>
+      </div>
+    </section>
+
+    <!-- G7 S1 地理圖解研究室 -->
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S1 地理圖解研究室（七年級上學期）</h2>
+        <span class="sem-badge">G7 S1 開放中</span>
+      </div>
+
+      <div class="lab-grid">
+        <a class="lab-card" href="./geo-hydro.html" style="--card-accent:#7ec8d9;">
+          <div class="lab-tags">
+            <span class="lab-tag">G7 S1 第六課</span>
+            <span class="lab-tag">盲圖定位＋6張圖解</span>
+          </div>
+          <h3>G7 S1 臺灣水文盲圖定位研究室</h3>
+          <p>10 大必考河川（濁水溪、高屏溪、淡水河、花東縱谷三溪等）探索地圖、無地名盲圖空間測驗，以及水系／流域／荒溪型／地層下陷 6 張圖解。</p>
+          <div class="lab-cta">
+            <span>臺灣的水文空間特訓</span>
+            <span>進入研究室 &rarr;</span>
+          </div>
+        </a>
+
+        <a class="lab-card" href="./geo-climate.html" style="--card-accent:#a7d8eb;">
+          <div class="lab-tags">
+            <span class="lab-tag">G7 S1 第五課</span>
+            <span class="lab-tag">季風切換＋6張圖解</span>
+          </div>
+          <h3>G7 S1 臺灣季風與氣候互動模擬</h3>
+          <p>一鍵切換冬季東北季風、夏季西南季風與 5～6 月梅雨滯留鋒，互動查看九降風、落山風、焚風與山脈剖面，附 12 題推理特訓與南北半球氣候圖破題。</p>
+          <div class="lab-cta">
+            <span>臺灣的氣候因果模擬</span>
+            <span>進入研究室 &rarr;</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="quiz-link-bar">
+        <div>
+          <strong style="color:#ffffff;">G7 S1 地理 200 題段考題庫打卡</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">圖解看熟了嗎？回到段考頻道完成 10 題測驗，點亮今日「地」字水晶印記。</div>
+        </div>
+        <a class="btn-go" href="./index.html?exam=G7_1_3">前往 G7 S1 地理測驗 &rarr;</a>
+      </div>
+    </section>
+
+    <!-- G7 S2 預留區（避免與下學期搞混） -->
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S2 下學期地理頻道（七年級下學期）</h2>
+        <span class="sem-badge lock">G7 S2 尚未開放</span>
+      </div>
+      <div class="locked-box">
+        G7 S2（臺灣的人口、聚落、產業與區域特色）圖解研究室將於下學期開學後解鎖，與 G7 S1 完全分區存放，不會混淆。
+      </div>
+    </section>
+  </div>
+</body>
+</html>

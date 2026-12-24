@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25時、沒有人的自習室。 | Nightcord Study</title>
+  <style>
+    :root {
+      --bg-void: #0d0b15;
+      --bg-panel: rgba(24, 21, 37, 0.88);
+      --bg-card: rgba(34, 30, 52, 0.92);
+      --bg-hover: rgba(48, 42, 74, 0.95);
+      --border-soft: rgba(154, 146, 198, 0.24);
+      --border-glow: rgba(212, 165, 204, 0.55);
+
+      --text-main: #eceaf6;
+      --text-muted: #9b95b5;
+
+      /* 25時成員與無人世界初音代表色 */
+      --n25-unit: #884499;
+      --n25-kanade: #bb6688;   /* 宵崎 奏 */
+      --n25-mafuyu: #8888cc;   /* 朝比奈 真冬 */
+      --n25-ena: #ccaa88;      /* 東雲 繪名 */
+      --n25-mizuki: #ddaacc;   /* 曉山 瑞希 */
+      --miku-hair: #dde2f0;    /* 25初音 銀白 */
+      --miku-cyan: #7ec8d9;    /* 地理 / 異色瞳・冷藍 */
+      --miku-pink: #d48ab8;    /* 異色瞳・淡紫粉 */
+
+      --status-ok: #72c4a0;
+      --status-err: #e27480;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #231d3b 0%, #131020 42%, #0a0811 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 無人世界 (Empty SEKAI) 浮游幾何碎片背景 */
+    .sekai-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.55;
+    }
+
+    .sekai-bg svg { width: 100%; height: 100%; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .shard-float-1 { animation: floatSlow 9s ease-in-out infinite; transform-origin: center; }
+    .shard-float-2 { animation: floatSlow 12s ease-in-out infinite reverse; transform-origin: center; }
+    .shard-float-3 { animation: floatSlow 15s ease-in-out infinite; transform-origin: center; }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 頂部 Nightcord 狀態列 */
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .nc-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 2px 6px;
+      background: rgba(136, 136, 204, 0.12);
+      border: 1px solid rgba(136, 136, 204, 0.28);
+      border-radius: 6px;
+    }
+
+    .nc-eq span {
+      display: block;
+      width: 3px;
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--miku-cyan), var(--miku-pink));
+      transform-origin: bottom;
+      animation: eqPulse 1.4s ease-in-out infinite;
+    }
+    .nc-eq span:nth-child(2) { animation-delay: 0.25s; }
+    .nc-eq span:nth-child(3) { animation-delay: 0.55s; }
+    .nc-eq span:nth-child(4) { animation-delay: 0.15s; }
+
+    .brand-title h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffffff, var(--miku-hair), var(--n25-mizuki));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(126, 200, 217, 0.12);
+      border: 1px solid rgba(126, 200, 217, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .user-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      box-shadow: 0 0 6px var(--status-ok);
+    }
+
+    .user-pill button {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .user-pill button:hover {
+      border-color: var(--miku-pink);
+      color: #ffffff;
+    }
+
+    .stats-badge {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .stats-badge strong { color: var(--miku-cyan); font-size: 0.94rem; }
+
+    /* 25時初音 (無人世界) 陪伴橫幅卡片 */
+    .miku-banner {
+      background: linear-gradient(135deg, rgba(30, 26, 48, 0.92) 0%, rgba(20, 18, 33, 0.95) 60%, rgba(39, 28, 56, 0.9) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .miku-avatar-wrap {
+      flex-shrink: 0;
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #1a1829, #2b2642);
+      border: 1px solid rgba(221, 226, 240, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(126, 200, 217, 0.16);
+    }
+
+    .miku-dialogue { flex: 1; min-width: 0; }
+
+    .miku-name-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--miku-hair);
+      background: rgba(221, 226, 240, 0.1);
+      border: 1px solid rgba(221, 226, 240, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .miku-name-tag .eye-dot-l { width: 6px; height: 6px; border-radius: 50%; background: var(--miku-cyan); }
+    .miku-name-tag .eye-dot-r { width: 6px; height: 6px; border-radius: 50%; background: var(--miku-pink); }
+    .miku-text { font-size: 0.93rem; color: var(--text-main); }
+
+    /* 通用面板 */
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* 四科印章圖例條 */
+    .stamp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(13, 11, 21, 0.36);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(154, 146, 198, 0.14);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; color: var(--text-main); }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0e0c18;
+      background: var(--chip-color);
+      box-shadow: 0 0 6px var(--chip-color);
+    }
+
+    /* 月份控制與 1-31 日曆格子 */
+    .month-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: 0.18s;
+    }
+
+    .btn-icon:hover { background: var(--bg-hover); border-color: var(--miku-cyan); }
+    .current-month-label { font-weight: 600; font-size: 0.94rem; min-width: 92px; text-align: center; color: var(--n25-mizuki); }
+
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+
+    .day-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      min-height: 78px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      cursor: pointer;
+      transition: 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-cell:hover { border-color: var(--miku-cyan); background: var(--bg-hover); transform: translateY(-1px); }
+    .day-cell.today { border: 1px solid var(--miku-pink); box-shadow: inset 0 0 12px rgba(212, 138, 184, 0.22); }
+    .day-cell.completed { background: linear-gradient(155deg, rgba(136, 136, 204, 0.16), rgba(34, 30, 52, 0.92)); border-color: rgba(154, 146, 198, 0.45); }
+    .day-cell.all-clear { background: linear-gradient(155deg, rgba(126, 200, 217, 0.18), rgba(212, 138, 184, 0.18)); border-color: rgba(126, 200, 217, 0.72); box-shadow: 0 0 12px rgba(126, 200, 217, 0.18); }
+
+    .day-top { display: flex; justify-content: space-between; align-items: center; gap: 2px; }
+    .day-num { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; line-height: 1; }
+    .day-cell.today .day-num { color: var(--miku-pink); }
+    .day-sub-count { font-size: 0.64rem; color: var(--miku-hair); background: rgba(13, 11, 21, 0.6); padding: 1px 4px; border-radius: 4px; line-height: 1.2; }
+    .day-cell.all-clear .day-sub-count { color: #0e0c18; background: linear-gradient(90deg, var(--miku-cyan), var(--miku-pink)); font-weight: 700; }
+
+    .stamps-4grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; width: 100%; }
+
+    .sub-stamp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      border-radius: 5px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      border: 1px dashed rgba(155, 149, 181, 0.22);
+      color: rgba(155, 149, 181, 0.28);
+      background: rgba(13, 11, 21, 0.28);
+      user-select: none;
+    }
+
+    .sub-stamp.lit {
+      border: 1px solid var(--st-color);
+      background: var(--st-bg);
+      color: var(--st-color);
+      box-shadow: 0 0 7px var(--st-glow);
+    }
+
+    .day-detail-bar {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border-left: 3px solid var(--miku-cyan);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .day-detail-bar strong { color: var(--text-main); }
+
+    /* 25點開始的複習計畫 — 四位成員專屬卡片 (2x2) */
+    .member-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .member-card {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--mc-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      right: -25px;
+      bottom: -25px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, var(--mc-glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .member-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--mc-color);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .mc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mc-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--mc-color);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--mc-color);
+    }
+
+    .member-card h3 {
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+
+    .member-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .mc-footer {
+      margin-top: auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mc-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 段考頻道入口列表 */
+    .channel-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .channel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .channel-card.active:hover { background: var(--bg-hover); border-color: var(--miku-pink); transform: translateY(-2px); }
+    .channel-card.locked { opacity: 0.45; cursor: not-allowed; }
+    .channel-left { display: flex; align-items: center; gap: 14px; }
+
+    .channel-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(136, 136, 204, 0.15);
+      border: 1px solid rgba(136, 136, 204, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .channel-info h3 { font-size: 1rem; color: var(--text-main); margin-bottom: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .tag-live { font-size: 0.7rem; background: rgba(126, 200, 217, 0.16); color: var(--miku-cyan); border: 1px solid rgba(126, 200, 217, 0.45); padding: 1px 7px; border-radius: 999px; }
+    .tag-lock { font-size: 0.7rem; background: rgba(155, 149, 181, 0.14); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; }
+    .channel-info p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .btn-enter {
+      background: linear-gradient(135deg, var(--n25-mafuyu), var(--miku-cyan));
+      color: #0e0c18;
+      font-weight: 700;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 登入彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #1b182c;
+      border: 1px solid rgba(126, 200, 217, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-card h2 {
+      font-size: 1.15rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .login-input {
+      width: 100%;
+      background: #110f1d;
+      border: 1px solid var(--border-soft);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .login-input:focus { border-color: var(--miku-cyan); box-shadow: 0 0 0 2px rgba(126, 200, 217, 0.2); }
+
+    .quick-users { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quick-user-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .quick-user-chip:hover { border-color: var(--miku-pink); }
+
+    /* 測驗與科目視圖 */
+    .hidden { display: none !important; }
+    .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 12px; }
+
+    .subject-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--sub-color, var(--n25-mafuyu));
+      color: var(--text-main);
+      padding: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-btn:hover { background: var(--bg-hover); border-color: var(--sub-color, var(--miku-cyan)); transform: translateY(-2px); }
+    .sub-head { display: flex; align-items: center; justify-content: space-between; }
+    .sub-icon { width: 36px; height: 36px; border-radius: 9px; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: var(--sub-color, var(--miku-cyan)); }
+    .sub-today-badge { font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+    .sub-today-badge.done { background: rgba(114, 196, 160, 0.18); color: var(--status-ok); border: 1px solid rgba(114, 196, 160, 0.45); }
+    .sub-today-badge.todo { background: rgba(155, 149, 181, 0.12); color: var(--text-muted); }
+    .sub-name { font-weight: 700; font-size: 1.02rem; display: block; }
+    .sub-meta { font-size: 0.77rem; color: var(--text-muted); line-height: 1.4; }
+
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+    .unit-pill { font-size: 0.76rem; color: var(--miku-cyan); background: rgba(126, 200, 217, 0.12); border: 1px solid rgba(126, 200, 217, 0.32); padding: 2px 9px; border-radius: 999px; }
+    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.07); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--n25-mafuyu), var(--miku-cyan), var(--miku-pink)); transition: width 0.3s ease; }
+    .question-box { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; font-size: 1.02rem; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 13px 16px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--miku-cyan); background: var(--bg-hover); }
+    .option-btn.correct { background: rgba(114, 196, 160, 0.18); border-color: var(--status-ok); color: #b7f0d6; }
+    .option-btn.wrong { background: rgba(226, 116, 128, 0.18); border-color: var(--status-err); color: #f8bfc5; }
+    .explanation-box { margin-top: 14px; padding: 13px 15px; background: rgba(226, 116, 128, 0.1); border-left: 3px solid var(--status-err); border-radius: 6px; font-size: 0.88rem; }
+
+    .btn-primary {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--miku-pink), var(--n25-mafuyu));
+      color: #0e0c18;
+      font-weight: 700;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .error-banner { background: rgba(226, 116, 128, 0.14); border: 1px solid var(--status-err); color: #ffd5da; padding: 12px 14px; border-radius: 8px; font-size: 0.86rem; margin-top: 10px; }
+
+    @media (max-width: 640px) {
+      .member-plan-grid { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .calendar-grid { gap: 4px; }
+      .day-cell { min-height: 66px; padding: 4px; gap: 3px; }
+      .day-sub-count { display: none; }
+      .sub-stamp { height: 16px; font-size: 0.58rem; border-radius: 3px; }
+      .channel-card { flex-direction: column; align-items: flex-start; }
+      .btn-enter { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 無人世界背景 -->
+  <div class="sekai-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="shardLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#dde2f0" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#8888cc" stop-opacity="0.03" />
+        </linearGradient>
+        <linearGradient id="shardCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7ec8d9" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#d48ab8" stop-opacity="0.04" />
+        </linearGradient>
+      </defs>
+      <polygon class="shard-float-1" points="120,90 245,140 155,255" fill="url(#shardLight)" stroke="#dde2f0" stroke-opacity="0.25" />
+      <polygon class="shard-float-2" points="1180,80 1350,150 1230,275" fill="url(#shardCyan)" stroke="#7ec8d9" stroke-opacity="0.25" />
+      <polygon class="shard-float-3" points="1040,590 1210,645 1095,785" fill="url(#shardLight)" stroke="#d48ab8" stroke-opacity="0.22" />
+      <polygon class="shard-float-2" points="90,620 215,670 120,790" fill="url(#shardCyan)" stroke="#dde2f0" stroke-opacity="0.18" />
+    </svg>
+  </div>
+
+  <!-- 登入使用者 Modal -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="login-card">
+      <h2>✦ Nightcord 連線身分登入</h2>
+      <p>請輸入你的 <strong>user_id</strong>（例如英文名字或座號代號）。系統會將你的每日四科印記獨立紀錄，並同步寫入 Google Drive 試算表。</p>
+      <input type="text" id="loginUserIdInput" class="login-input" placeholder="例如：chen29、Mafuyu 或 Gerald" maxlength="32" />
+      <div id="recentUsersWrap" class="hidden">
+        <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px;">最近登入過的帳號：</span>
+        <div class="quick-users" id="recentUsersList"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button id="loginCancelBtn" class="btn-icon hidden" onclick="closeLoginModal()">取消</button>
+        <button class="btn-primary" style="margin-top:0;" onclick="confirmLogin()">連線進入自習室</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 頂部狀態列 -->
+    <header>
+      <div class="brand">
+        <div class="nc-eq" title="Nightcord 語音連線中">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-title">
+          <h1>25時、沒有人的自習室。</h1>
+          <small>EMPTY SEKAI // NIGHTCORD STUDY TERMINAL</small>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-pill">
+          <span class="dot"></span>
+          <span>ID: <strong id="currentUserDisplay">未登入</strong></span>
+          <button onclick="openLoginModal(true)">切換</button>
+        </div>
+        <div class="stats-badge">
+          本月打卡：<strong id="monthCompletedDays">0</strong> 天（全滿 <strong id="monthAllClearDays" style="color: var(--miku-pink);">0</strong> 天）
+        </div>
+      </div>
+    </header>
+
+    <!-- 25時初音陪伴卡片 -->
+    <section class="miku-banner">
+      <div class="miku-avatar-wrap" aria-label="25時初音意象圖示">
+        <svg viewBox="0 0 100 100" width="68" height="68" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,6 92,82 8,82" fill="none" stroke="#7ec8d9" stroke-opacity="0.32" stroke-width="1.2" />
+          <path d="M22,42 C12,56 11,76 16,92 C23,86 27,72 28,58 Z" fill="#cfd6e8" />
+          <path d="M78,42 C88,56 89,76 84,92 C77,86 73,72 72,58 Z" fill="#c3cae0" />
+          <path d="M25,45 C25,24 36,16 50,16 C64,16 75,24 75,45 C75,62 64,71 50,71 C36,71 25,62 25,45 Z" fill="#f2f3f8" />
+          <path d="M23,46 C23,22 35,13 50,13 C65,13 77,22 77,46 C73,38 69,34 65,43 C61,33 56,31 52,44 C48,32 42,32 37,43 C32,34 27,38 23,46 Z" fill="#dde2f0" />
+          <ellipse cx="40" cy="51" rx="3.4" ry="4.2" fill="#232233" />
+          <circle cx="40" cy="52" r="2.2" fill="#7ec8d9" />
+          <ellipse cx="60" cy="51" rx="3.4" ry="4.2" fill="#232233" />
+          <circle cx="60" cy="52" r="2.2" fill="#d48ab8" />
+          <path d="M47,61 Q50,63 53,61" fill="none" stroke="#8b88a2" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#1e1c2b" stroke="#dde2f0" stroke-opacity="0.4" stroke-width="1" />
+          <polygon points="50,73 43,80 50,86 57,80" fill="#dde2f0" fill-opacity="0.85" />
+        </svg>
+      </div>
+      <div class="miku-dialogue">
+        <div class="miku-name-tag">
+          <span class="eye-dot-l"></span>
+          <span class="eye-dot-r"></span>
+          初音未來（沒有人的世界）
+        </div>
+        <div class="miku-text" id="mikuDialogueText">
+          「……歡迎來到沒有人的自習室。每完成一科 10 題，就會點亮一顆專屬印記喔。」
+        </div>
+      </div>
+    </section>
+
+    <!-- 首頁視圖 -->
+    <div id="homeView" style="display:flex; flex-direction:column; gap:18px;">
+      <!-- 1. 每日複習打卡日誌 (1-31號，四科獨立印章) -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7ec8d9" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            每日連線打卡日誌（四科獨立蓋章・同科不重複計算）
+          </div>
+          <div class="month-controls">
+            <button class="btn-icon" id="syncCloudBtn" onclick="syncFromCloud()" title="從 Google Drive 同步此 user_id 的雲端紀錄">☁ 同步雲端</button>
+            <button class="btn-icon" id="prevMonthBtn">&lt; 上月</button>
+            <span class="current-month-label" id="currentMonthLabel">2026年 12月</span>
+            <button class="btn-icon" id="nextMonthBtn">下月 &gt;</button>
+          </div>
+        </div>
+
+        <div class="stamp-legend">
+          <span>印記圖例：</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#7ec8d9;">地</span>地理</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#ccaa88;">歷</span>歷史</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#ddaacc;">自</span>自然（生物）</span>
+          <span class="legend-item"><span class="legend-chip" style="--chip-color:#bb6688;">數</span>數學</span>
+          <span id="cloudStatusText" style="margin-left:auto; font-size:0.74rem;"></span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="day-detail-bar" id="dayDetailBar">
+          點選上方 1～31 日期格子，可檢視當天實際完成的每一科成績、作答次數與專注耗時。
+        </div>
+      </section>
+
+      <!-- 2. 獨立新區塊：25點開始的複習計畫（四位成員專屬頁面） -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d48ab8" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            25點開始的複習計畫
+          </div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">四位成員的專屬科目圖解與整理教室</span>
+        </div>
+
+        <div class="member-plan-grid">
+          <!-- 朝比奈真冬：地理 -->
+          <a class="member-card" href="./mafuyu-geo.html" style="--mc-color:#8888cc; --mc-glow:rgba(136,136,204,0.28);">
+            <div class="mc-top">
+              <span class="mc-badge">G7 S1 地理</span>
+              <span style="font-size:0.74rem; color:#9b95b5;">❄ 雪 / Mafuyu</span>
+            </div>
+            <h3>朝比奈真冬的地理頻道</h3>
+            <p>收錄 G7 S1 地理圖解研究室（臺灣水文盲圖定位＋季風與氣候互動模擬），靜靜把地圖刻進腦海裡。</p>
+            <div class="mc-footer">
+              <span>含 2 間圖解研究室</span>
+              <span>進入頻道 &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 宵崎奏：歷史 -->
+          <a class="member-card" href="./kanade-hist.html" style="--mc-color:#bb6688; --mc-glow:rgba(187,102,136,0.28);">
+            <div class="mc-top">
+              <span class="mc-badge">G7 S1 歷史</span>
+              <span style="font-size:0.74rem; color:#9b95b5;">♪ K / Kanade</span>
+            </div>
+            <h3>宵崎奏的歷史教室</h3>
+            <p>把清帝國時期的農商發展、1860 開港轉型與社會文化，譜成清晰好懂的時間音軌。</p>
+            <div class="mc-footer">
+              <span>G7 S1 清代臺灣史整理</span>
+              <span>進入教室 &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 東雲繪名：生物 -->
+          <a class="member-card" href="./ena-bio.html" style="--mc-color:#ccaa88; --mc-glow:rgba(204,170,136,0.28);">
+            <div class="mc-top">
+              <span class="mc-badge">G7 S1 生物</span>
+              <span style="font-size:0.74rem; color:#9b95b5;">✎ Enanan / Ena</span>
+            </div>
+            <h3>東雲繪名的生物紀錄</h3>
+            <p>繪名的深夜素描觀察筆記！整理神經內分泌協調作用、植物感應與人體四大恆定性重點。</p>
+            <div class="mc-footer">
+              <span>G7 S1 協調與恆定筆記</span>
+              <span>翻開紀錄 &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 曉山瑞希：數學 -->
+          <a class="member-card" href="./mizuki-math.html" style="--mc-color:#ddaacc; --mc-glow:rgba(221,170,204,0.28);">
+            <div class="mc-top">
+              <span class="mc-badge">G7 S1 數學</span>
+              <span style="font-size:0.74rem; color:#9b95b5;">▶ Amia / Mizuki</span>
+            </div>
+            <h3>曉山瑞希的數學 MV</h3>
+            <p>用剪輯時間軸拆解一元一次方程式！去括號變號陷阱、分數通分與應用題公式一次剪接完成。</p>
+            <div class="mc-footer">
+              <span>G7 S1 一元一次方程式</span>
+              <span>播放 MV &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. 段考複習頻道（純測驗題庫打卡入口） -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7ec8d9" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+              <line x1="12" y1="22" x2="12" y2="15.5" />
+              <polyline points="22 8.5 12 15.5 2 8.5" />
+            </svg>
+            段考複習頻道（G7 題庫測驗打卡）
+          </div>
+        </div>
+
+        <div class="channel-list">
+          <div class="channel-card active" onclick="openExamMenu('G7_1_3')">
+            <div class="channel-left">
+              <div class="channel-icon-box">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#7ec8d9" stroke-width="1.8">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h3>
+                  # G7 S1・第三次段考（上學期期末考）
+                  <span class="tag-live">四科 800 題已就緒</span>
+                </h3>
+                <p>地理、歷史、自然（生物）、數學各 200 題獨立題庫，每輪隨機抽 10 題並點亮該科專屬印記。</p>
+              </div>
+            </div>
+            <button class="btn-enter">進入測驗</button>
+          </div>
+
+          <div class="channel-card locked">
+            <div class="channel-left">
+              <div class="channel-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9b95b5" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h3>
+                  # G7 S2・第一次段考（下學期）
+                  <span class="tag-lock">尚未開放</span>
+                </h3>
+                <p>下學期題庫預留頻道，將於開學後解鎖連線。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 科目選擇視圖 -->
+    <div id="subjectView" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title" id="examTitleDisplay">G7 S1・第三次段考（期末考）</div>
+        <button class="btn-icon" onclick="goHome()">返回首頁</button>
+      </div>
+      <p style="font-size: 0.87rem; color: var(--text-muted);">
+        請選擇要連線複習的科目（目前登入 ID：<strong id="subjectUserDisplay" style="color:var(--miku-cyan);"></strong>，完成 10 題自動蓋章並同步雲端）：
+      </p>
+      <div class="subject-grid" id="subjectGrid"></div>
+      <div id="loadErrorBox" class="error-banner hidden"></div>
+    </div>
+
+    <!-- 測驗進行視圖 -->
+    <div id="quizView" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title" id="quizSubjectTitle">科目名稱</div>
+        <button class="btn-icon" onclick="abortQuiz()">放棄並返回</button>
+      </div>
+
+      <div class="quiz-meta">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="questionProgress">第 1 / 10 題</span>
+          <span class="unit-pill" id="questionUnit">單元</span>
+        </div>
+        <span>專注計時：<strong id="timerDisplay" style="color: var(--miku-cyan);">00:00</strong></span>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="question-box" id="questionText">題目載入中...</div>
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="explanation-box hidden" id="explanationBox"></div>
+      <button class="btn-primary hidden" id="nextQuestionBtn" onclick="nextQuestion()">下一題 &rarr;</button>
+    </div>
+
+    <!-- 結算視圖 -->
+    <div id="resultView" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title">Nightcord 複習任務結算</div>
+      </div>
+      <div style="background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border-soft);">
+        <h3 style="color: var(--status-ok); margin-bottom: 10px;" id="resultHeadline">✦ 該科專屬印記已點亮並寫入日誌</h3>
+        <p id="resultSummary" style="font-size: 0.94rem; line-height: 1.85;"></p>
+      </div>
+      <button class="btn-primary" onclick="goHome()">返回首頁查看打卡日誌</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Google Apps Script 網頁應用程式網址（請貼上部署後的 URL）
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw9ElKtdc1skvmIRlsFdU5nhuhmUXF3BvKVjYvLp36YaFuHV1Qth8aLf3BRVVpBtC_w/exec";
+
+    // =========================================================================
+    // 2. 四科印章定義
+    // =========================================================================
+    const SUBJECT_STAMPS = [
+      { id: "geography", name: "地理", short: "地", color: "#7ec8d9", bg: "rgba(126, 200, 217, 0.22)", glow: "rgba(126, 200, 217, 0.45)" },
+      { id: "history",   name: "歷史", short: "歷", color: "#ccaa88", bg: "rgba(204, 170, 136, 0.22)", glow: "rgba(204, 170, 136, 0.45)" },
+      { id: "science",   name: "自然（生物）", short: "自", color: "#ddaacc", bg: "rgba(221, 170, 204, 0.22)", glow: "rgba(221, 170, 204, 0.45)" },
+      { id: "math",      name: "數學", short: "數", color: "#bb6688", bg: "rgba(187, 102, 136, 0.24)", glow: "rgba(187, 102, 136, 0.5)" }
+    ];
+
+    // =========================================================================
+    // 3. 外部獨立題庫設定
+    // =========================================================================
+    const EXAM_CONFIG = {
+      "G7_1_3": {
+        title: "G7 S1・第三次段考（期末考）",
+        subjects: [
+          {
+            id: "geography", name: "地理",
+            desc: "康軒五、六課：臺灣的氣候與水文（200題）",
+            file: "./bank/g7_s1_e3_geography.json", color: "#7ec8d9",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+          },
+          {
+            id: "history", name: "歷史",
+            desc: "康軒五、六課：清帝國農商與社會文化（200題）",
+            file: "./bank/g7_s1_e3_history.json", color: "#ccaa88",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+          },
+          {
+            id: "science", name: "自然（生物）",
+            desc: "康軒五、六章：協調作用與恆定性（200題）",
+            file: "./bank/g7_s1_e3_science.json", color: "#ddaacc",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>`
+          },
+          {
+            id: "math", name: "數學",
+            desc: "康軒第三章：一元一次方程式（200題）",
+            file: "./bank/g7_s1_e3_math.json", color: "#bb6688",
+            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 20 2 20 12 2"/><circle cx="12" cy="14" r="2.2"/></svg>`
+          }
+        ]
+      }
+    };
+
+    const MIKU_LINES = {
+      home: [
+        "「……歡迎來到沒有人的自習室。每完成一科 10 題，就會點亮一顆專屬印記喔。」",
+        "「……25點開始的複習計畫已經準備好了。今天想先進誰的房間複習呢？」"
+      ],
+      subject: "「……四科都已經準備好了。完成不同科目，日曆上的四顆印記會一顆一顆亮起來喔。」",
+      correct: [
+        "「……答對了。你的節奏，很穩定呢。」",
+        "「……嗯，很順利。繼續保持這個感覺吧。」",
+        "「……沒錯，就是這個答案。你真的很努力呢。」"
+      ],
+      wrong: [
+        "「……沒關係，看看解析就好。我會在這裡陪你。」",
+        "「……稍微停下來確認一下觀念吧，下一次一定能答對。」"
+      ],
+      finish: "「……辛苦了。這一科的專屬印記，我已經幫你點亮在今天的日誌上了。」",
+      allClear: "「……四科印記全部都點亮了呢。今天真的很了不起，好好休息吧。」"
+    };
+
+    function setMikuLine(textOrArr) {
+      const text = Array.isArray(textOrArr)
+        ? textOrArr[Math.floor(Math.random() * textOrArr.length)]
+        : textOrArr;
+      document.getElementById("mikuDialogueText").textContent = text;
+    }
+
+    // =========================================================================
+    // 4. 使用者登入管理 (user_id + 本機獨立儲存 + Apps Script 雲端同步)
+    // =========================================================================
+    const CURRENT_USER_KEY = "nightcord_current_user_id";
+    const RECENT_USERS_KEY = "nightcord_recent_users";
+    const LEGACY_STORAGE_KEY = "nightcord_study_logs_v1";
+
+    let currentUserId = "";
+    const bankCache = {};
+    let viewDate = new Date();
+    let currentExamId = "G7_1_3";
+    let currentSubjectName = "";
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let startTime = 0;
+    let timerInterval = null;
+
+    function getUserStorageKey(uid) {
+      return `nightcord_study_logs_v2_${uid}`;
+    }
+
+    function loadRecentUsers() {
+      try { return JSON.parse(localStorage.getItem(RECENT_USERS_KEY)) || []; }
+      catch (e) { return []; }
+    }
+
+    function saveRecentUser(uid) {
+      const list = loadRecentUsers().filter(u => u !== uid);
+      list.unshift(uid);
+      localStorage.setItem(RECENT_USERS_KEY, JSON.stringify(list.slice(0, 6)));
+    }
+
+    function openLoginModal(allowCancel = false) {
+      const modal = document.getElementById("loginModal");
+      const input = document.getElementById("loginUserIdInput");
+      const cancelBtn = document.getElementById("loginCancelBtn");
+      cancelBtn.classList.toggle("hidden", !allowCancel);
+      input.value = currentUserId || "";
+
+      const recents = loadRecentUsers();
+      const wrap = document.getElementById("recentUsersWrap");
+      const listEl = document.getElementById("recentUsersList");
+      if (recents.length > 0) {
+        wrap.classList.remove("hidden");
+        listEl.innerHTML = recents.map(u =>
+          `<button class="quick-user-chip" onclick="quickPickUser('${u.replace(/'/g, "\\'")}')">${u}</button>`
+        ).join("");
+      } else {
+        wrap.classList.add("hidden");
+      }
+
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+    }
+
+    function quickPickUser(uid) {
+      document.getElementById("loginUserIdInput").value = uid;
+      confirmLogin();
+    }
+
+    function confirmLogin() {
+      const raw = document.getElementById("loginUserIdInput").value.trim();
+      if (!raw) {
+        alert("請輸入你的 user_id 喔！");
+        return;
+      }
+      currentUserId = raw;
+      localStorage.setItem(CURRENT_USER_KEY, currentUserId);
+      saveRecentUser(currentUserId);
+
+      // 若本機有舊版 v1 紀錄且尚未遷移，自動匯入給第一位登入的使用者
+      if (!localStorage.getItem("nightcord_v1_migrated")) {
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy && !localStorage.getItem(getUserStorageKey(currentUserId))) {
+          localStorage.setItem(getUserStorageKey(currentUserId), legacy);
+        }
+        localStorage.setItem("nightcord_v1_migrated", "1");
+      }
+
+      document.getElementById("currentUserDisplay").textContent = currentUserId;
+      closeLoginModal();
+      renderCalendar();
+      setMikuLine(`「……歡迎回來，${currentUserId}。今天也一起慢慢完成複習吧。」`);
+
+      if (GAS_WEB_APP_URL) {
+        syncFromCloud(true);
+      }
+    }
+
+    document.getElementById("loginUserIdInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") confirmLogin();
+    });
+
+    function loadLogs() {
+      if (!currentUserId) return {};
+      try { return JSON.parse(localStorage.getItem(getUserStorageKey(currentUserId))) || {}; }
+      catch (e) { return {}; }
+    }
+
+    function saveLogs(logs) {
+      if (!currentUserId) return;
+      localStorage.setItem(getUserStorageKey(currentUserId), JSON.stringify(logs));
+    }
+
+    function updateCloudStatus(msg, color) {
+      const el = document.getElementById("cloudStatusText");
+      el.textContent = msg;
+      el.style.color = color || "var(--text-muted)";
+    }
+
+    // 從 Google Apps Script 同步該 user_id 的雲端紀錄
+    async function syncFromCloud(silent = false) {
+      if (!currentUserId) {
+        openLoginModal(false);
+        return;
+      }
+      if (!GAS_WEB_APP_URL) {
+        updateCloudStatus("💾 本機模式（尚未設定 Apps Script 網址）", "var(--text-muted)");
+        if (!silent) alert("尚未在 index.html 設定 GAS_WEB_APP_URL 喔！設定好 Google Apps Script 網址後即可啟用雲端同步。");
+        return;
+      }
+      updateCloudStatus("☁ 正在從 Google Drive 同步...", "var(--miku-cyan)");
+      try {
+        const url = `${GAS_WEB_APP_URL}?user_id=${encodeURIComponent(currentUserId)}&t=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status !== "ok" || !Array.isArray(data.records)) {
+          throw new Error(data.message || "回傳格式異常");
+        }
+        const logs = loadLogs();
+        data.records.forEach(rec => {
+          const dk = rec.date;
+          if (!dk) return;
+          if (!logs[dk]) logs[dk] = [];
+          const exists = logs[dk].some(x => x.subject === rec.subject && x.time === rec.time && x.score === rec.score && x.seconds === rec.seconds);
+          if (!exists) {
+            logs[dk].push({
+              exam: rec.exam,
+              subject: rec.subject,
+              score: rec.score,
+              total: rec.total,
+              seconds: rec.seconds,
+              time: rec.time
+            });
+          }
+        });
+        saveLogs(logs);
+        renderCalendar();
+        updateCloudStatus(`☁ 已與 Google Drive 同步（${currentUserId}）`, "var(--status-ok)");
+      } catch (err) {
+        console.error("雲端同步失敗:", err);
+        updateCloudStatus("⚠ 雲端同步失敗（改用本機紀錄）", "var(--status-err)");
+      }
+    }
+
+    // =========================================================================
+    // 5. 日曆渲染與防灌水統計
+    // =========================================================================
+    function formatDateKey(year, month, day) {
+      return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function getUniqueSubjects(records) {
+      const set = new Set();
+      (records || []).forEach(r => { if (r && r.subject) set.add(r.subject); });
+      return set;
+    }
+
+    function renderCalendar() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      document.getElementById("currentMonthLabel").textContent = `${year}年 ${month + 1}月`;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const logs = loadLogs();
+      const today = new Date();
+      const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      let completedDaysCount = 0;
+      let allClearDaysCount = 0;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = formatDateKey(year, month, day);
+        const dayRecords = logs[dateKey] || [];
+        const uniqueSubs = getUniqueSubjects(dayRecords);
+        const doneCount = SUBJECT_STAMPS.filter(st => uniqueSubs.has(st.name)).length;
+        const isCompleted = doneCount > 0;
+        const isAllClear = doneCount === SUBJECT_STAMPS.length;
+
+        if (isCompleted) completedDaysCount++;
+        if (isAllClear) allClearDaysCount++;
+
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        if (dateKey === todayKey) cell.classList.add("today");
+        if (isCompleted) cell.classList.add("completed");
+        if (isAllClear) cell.classList.add("all-clear");
+
+        const stampsHtml = SUBJECT_STAMPS.map(st => {
+          const lit = uniqueSubs.has(st.name);
+          return `<span class="sub-stamp ${lit ? 'lit' : ''}" style="--st-color:${st.color}; --st-bg:${st.bg}; --st-glow:${st.glow};" title="${st.name}：${lit ? '已完成' : '尚未完成'}">${st.short}</span>`;
+        }).join("");
+
+        cell.innerHTML = `
+          <div class="day-top">
+            <span class="day-num">${day}</span>
+            ${isCompleted ? `<span class="day-sub-count">${doneCount}/${SUBJECT_STAMPS.length}</span>` : ""}
+          </div>
+          <div class="stamps-4grid">${stampsHtml}</div>
+        `;
+        cell.onclick = () => showDayDetail(dateKey, dayRecords, uniqueSubs);
+        grid.appendChild(cell);
+      }
+
+      document.getElementById("monthCompletedDays").textContent = completedDaysCount;
+      document.getElementById("monthAllClearDays").textContent = allClearDaysCount;
+    }
+
+    function showDayDetail(dateKey, records, uniqueSubs) {
+      const bar = document.getElementById("dayDetailBar");
+      if (!records || records.length === 0) {
+        bar.innerHTML = `<strong>${dateKey}</strong>（ID: ${currentUserId || "未登入"}）：尚無複習連線紀錄。`;
+        return;
+      }
+      const doneNames = SUBJECT_STAMPS.filter(st => uniqueSubs.has(st.name)).map(st => st.name);
+      const missingNames = SUBJECT_STAMPS.filter(st => !uniqueSubs.has(st.name)).map(st => st.name);
+      const summaryLine = `已點亮 <strong>${doneNames.length} / ${SUBJECT_STAMPS.length} 科</strong>（共完成 ${records.length} 輪測驗）` +
+        (missingNames.length > 0 ? `｜尚未完成：${missingNames.join("、")}` : `｜<span style="color:var(--status-ok); font-weight:700;">✦ 今日四科全滿！</span>`);
+
+      const details = records.map((r, i) => {
+        const mins = Math.floor(r.seconds / 60);
+        const secs = r.seconds % 60;
+        const flag = r.seconds < 30 ? " <span style='color:var(--status-err)'>[⚠作答過快]</span>" : "";
+        return `${i + 1}. 【${r.subject}】答對 ${r.score}/${r.total} 題（耗時 ${mins}分${secs}秒，${r.time}完成）${flag}`;
+      }).join("<br>");
+
+      bar.innerHTML = `<strong>${dateKey}（${currentUserId}）複習紀錄：</strong>${summaryLine}<br><div style="margin-top:6px;">${details}</div>`;
+    }
+
+    document.getElementById("prevMonthBtn").onclick = () => { viewDate.setMonth(viewDate.getMonth() - 1); renderCalendar(); };
+    document.getElementById("nextMonthBtn").onclick = () => { viewDate.setMonth(viewDate.getMonth() + 1); renderCalendar(); };
+
+    // =========================================================================
+    // 6. 頁面切換、JSON 載入與測驗控制
+    // =========================================================================
+    function switchView(viewId) {
+      ["homeView", "subjectView", "quizView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      renderCalendar();
+      setMikuLine(MIKU_LINES.home);
+      switchView("homeView");
+    }
+
+    function openExamMenu(examId) {
+      if (!currentUserId) {
+        openLoginModal(false);
+        return;
+      }
+      currentExamId = examId;
+      const exam = EXAM_CONFIG[examId];
+      document.getElementById("examTitleDisplay").textContent = exam.title;
+      document.getElementById("subjectUserDisplay").textContent = currentUserId;
+      document.getElementById("loadErrorBox").classList.add("hidden");
+
+      const today = new Date();
+      const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+      const todaySubs = getUniqueSubjects(loadLogs()[todayKey] || []);
+
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = "";
+
+      exam.subjects.forEach(sub => {
+        const doneToday = todaySubs.has(sub.name);
+        const btn = document.createElement("button");
+        btn.className = "subject-btn";
+        btn.style.setProperty("--sub-color", sub.color);
+        btn.innerHTML = `
+          <div class="sub-head">
+            <div class="sub-icon">${sub.icon}</div>
+            <span class="sub-today-badge ${doneToday ? 'done' : 'todo'}">${doneToday ? '今日已蓋章 ✓' : '今日尚未打卡'}</span>
+          </div>
+          <div>
+            <span class="sub-name">${sub.name}</span>
+            <span class="sub-meta">${sub.desc}</span>
+          </div>
+        `;
+        btn.onclick = () => loadAndStartQuiz(sub);
+        grid.appendChild(btn);
+      });
+
+      setMikuLine(MIKU_LINES.subject);
+      switchView("subjectView");
+    }
+
+    async function loadAndStartQuiz(subConfig) {
+      const errBox = document.getElementById("loadErrorBox");
+      errBox.classList.add("hidden");
+
+      try {
+        let data = bankCache[subConfig.file];
+        if (!data) {
+          const res = await fetch(`${subConfig.file}?v=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          data = await res.json();
+          bankCache[subConfig.file] = data;
+        }
+        if (!data.questions || data.questions.length === 0) throw new Error("題庫檔案內目前沒有題目");
+
+        currentSubjectName = subConfig.name;
+        const pool = [...data.questions];
+        pool.sort(() => Math.random() - 0.5);
+        quizQuestions = pool.slice(0, 10);
+
+        currentIndex = 0;
+        score = 0;
+        startTime = Date.now();
+
+        document.getElementById("quizSubjectTitle").textContent = `${subConfig.name} — 深夜複習測驗`;
+        startTimer();
+        renderQuestion();
+        switchView("quizView");
+      } catch (err) {
+        errBox.innerHTML = `無法載入題庫檔案 <code>${subConfig.file}</code>（${err.message}）。<br>請確認已將 <code>bank/</code> 資料夾完整上傳至 GitHub Pages。`;
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("timerDisplay").textContent =
+          `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
+      }, 1000);
+    }
+
+    function abortQuiz() {
+      if (confirm("確定要中斷這次測驗嗎？中斷將不會留下今日打卡印記喔。")) goHome();
+    }
+
+    function renderQuestion() {
+      const qObj = quizQuestions[currentIndex];
+      document.getElementById("questionProgress").textContent = `第 ${currentIndex + 1} / ${quizQuestions.length} 題`;
+      document.getElementById("questionUnit").textContent = qObj.unit || currentSubjectName;
+      document.getElementById("progressFill").style.width = `${(currentIndex / quizQuestions.length) * 100}%`;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      const optList = document.getElementById("optionsList");
+      optList.innerHTML = "";
+      document.getElementById("explanationBox").classList.add("hidden");
+      document.getElementById("nextQuestionBtn").classList.add("hidden");
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${["A", "B", "C", "D"][idx]}. ${optText}`;
+        btn.onclick = () => handleAnswer(idx, btn);
+        optList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+      const qObj = quizQuestions[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === qObj.ans) {
+        clickedBtn.classList.add("correct");
+        score++;
+        setMikuLine(MIKU_LINES.correct);
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[qObj.ans].classList.add("correct");
+        const expBox = document.getElementById("explanationBox");
+        expBox.innerHTML = `<strong>解析：</strong>${qObj.exp || "請再仔細確認觀念喔。"}`;
+        expBox.classList.remove("hidden");
+        setMikuLine(MIKU_LINES.wrong);
+      }
+
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? "完成並點亮該科印記 ✦" : "下一題 →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < quizQuestions.length) renderQuestion();
+      else finishQuiz();
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
+      const now = new Date();
+      const dateKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const record = {
+        user_id: currentUserId,
+        exam: EXAM_CONFIG[currentExamId].title,
+        subject: currentSubjectName,
+        score: score,
+        total: quizQuestions.length,
+        seconds: totalSeconds,
+        time: timeStr
+      };
+
+      const logs = loadLogs();
+      if (!logs[dateKey]) logs[dateKey] = [];
+      logs[dateKey].push(record);
+      saveLogs(logs);
+
+      let cloudNote = "💾 已儲存於本機（尚未設定 Apps Script 網址）";
+      if (GAS_WEB_APP_URL) {
+        cloudNote = "☁ 已發送同步至 Google Drive（ID: " + currentUserId + "）";
+        fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ date: dateKey, ...record })
+        }).catch(err => console.error("雲端同步失敗:", err));
+      }
+
+      const uniqueToday = getUniqueSubjects(logs[dateKey]);
+      const doneCountToday = SUBJECT_STAMPS.filter(st => uniqueToday.has(st.name)).length;
+      const isAllClear = doneCountToday === SUBJECT_STAMPS.length;
+
+      document.getElementById("resultHeadline").textContent = isAllClear
+        ? "✦ 今日四科印記全部點亮達成！"
+        : `✦【${record.subject}】印記已點亮（今日進度 ${doneCountToday}/${SUBJECT_STAMPS.length} 科）`;
+
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      const warningHtml = totalSeconds < 30
+        ? `<br><span style="color: var(--status-err);">⚠ 系統偵測作答時間過短（${totalSeconds}秒），此紀錄已標記為「疑似快速猜題」。</span>`
+        : "";
+
+      document.getElementById("resultSummary").innerHTML = `
+        • 登入帳號（user_id）：<strong>${record.user_id}</strong><br>
+        • 測驗範圍：${record.exam}<br>
+        • 複習科目：<strong>${record.subject}</strong><br>
+        • 答對題數：<strong>${record.score} / ${record.total} 題</strong><br>
+        • 專注耗時：${mins} 分 ${secs} 秒（完成時間 ${timeStr}）<br>
+        • 同步狀態：<span style="color:var(--miku-cyan);">${cloudNote}</span>
+        ${warningHtml}
+      `;
+
+      setMikuLine(isAllClear ? MIKU_LINES.allClear : MIKU_LINES.finish);
+      viewDate = new Date();
+      switchView("resultView");
+    }
+
+    // =========================================================================
+    // 7. 初始化：檢查登入狀態 & 支援 ?exam=G7_1_3 快捷參數
+    // =========================================================================
+    (function init() {
+      const savedUser = localStorage.getItem(CURRENT_USER_KEY);
+      if (savedUser) {
+        currentUserId = savedUser;
+        document.getElementById("currentUserDisplay").textContent = currentUserId;
+        renderCalendar();
+        if (GAS_WEB_APP_URL) syncFromCloud(true);
+        else updateCloudStatus("💾 本機紀錄中（填入 Apps Script 網址即同步雲端）");
+      } else {
+        renderCalendar();
+        openLoginModal(false);
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const openExam = params.get("exam");
+      if (openExam && EXAM_CONFIG[openExam] && currentUserId) {
+        openExamMenu(openExam);
+      }
+    })();
+  </script>
+</body>
+</html>

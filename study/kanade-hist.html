@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宵崎奏的歷史教室 | 25點開始的複習計畫</title>
+  <style>
+    :root {
+      --bg-deep: #120d14;
+      --bg-panel: rgba(31, 22, 34, 0.9);
+      --bg-card: rgba(44, 31, 48, 0.92);
+      --bg-hover: rgba(62, 43, 68, 0.96);
+      --accent: #bb6688;
+      --accent-silver: #cfd6ea;
+      --border-soft: rgba(187, 102, 136, 0.3);
+      --text-main: #f3ecf2;
+      --text-muted: #b39eb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      background: radial-gradient(circle at 20% 10%, #341f31 0%, #160f1a 48%, #0b080e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.32; }
+    .bg-deco svg { width: 100%; height: 100%; }
+    .container { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.18rem; font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, var(--accent-silver), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand small { display: block; font-size: 0.74rem; color: var(--text-muted); letter-spacing: 1px; }
+    .btn-back {
+      text-decoration: none; background: var(--bg-card); border: 1px solid var(--border-soft);
+      color: var(--text-main); padding: 7px 14px; border-radius: 8px; font-size: 0.84rem;
+    }
+    .btn-back:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+    .char-banner {
+      background: linear-gradient(135deg, rgba(48, 30, 48, 0.92), rgba(22, 16, 28, 0.96));
+      border: 1px solid rgba(187, 102, 136, 0.45);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .char-avatar {
+      width: 74px; height: 74px; flex-shrink: 0;
+      border-radius: 14px; background: linear-gradient(160deg, #211626, #3b2439);
+      border: 1px solid rgba(207, 214, 234, 0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .char-tag {
+      display: inline-block; font-size: 0.73rem; color: var(--accent-silver);
+      background: rgba(187, 102, 136, 0.22); border: 1px solid rgba(187, 102, 136, 0.5);
+      padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .char-quote { font-size: 0.93rem; line-height: 1.6; }
+
+    .panel { background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 14px; padding: 20px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    }
+    .section-head h2 { font-size: 1.05rem; color: #ffffff; }
+    .sem-badge {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(187, 102, 136, 0.2); color: #f0b0ca; border: 1px solid rgba(187, 102, 136, 0.5);
+    }
+    .sem-badge.lock { background: rgba(179, 158, 176, 0.12); color: var(--text-muted); border-color: var(--border-soft); }
+
+    /* 奏的「音軌對比」重點卡 */
+    .track-list { display: flex; flex-direction: column; gap: 12px; }
+    .track-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 17px;
+    }
+    .track-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .track-head h3 { font-size: 1rem; color: #ffffff; }
+    .track-bpm { font-size: 0.72rem; color: var(--accent-silver); background: rgba(255, 255, 255, 0.06); padding: 2px 8px; border-radius: 4px; }
+    .track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .sub-note {
+      background: rgba(18, 13, 20, 0.55); border: 1px solid rgba(187, 102, 136, 0.2);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.84rem; color: var(--text-muted);
+    }
+    .sub-note strong { color: #f0b0ca; display: block; margin-bottom: 4px; }
+
+    .quiz-link-bar {
+      margin-top: 16px; background: rgba(187, 102, 136, 0.14);
+      border: 1px solid rgba(187, 102, 136, 0.42); border-radius: 10px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .btn-go {
+      text-decoration: none; background: linear-gradient(135deg, var(--accent), var(--accent-silver));
+      color: #120d14; font-weight: 700; font-size: 0.86rem; padding: 8px 16px; border-radius: 8px;
+    }
+    .locked-box {
+      opacity: 0.5; background: var(--bg-card); border: 1px dashed var(--border-soft);
+      border-radius: 10px; padding: 16px; font-size: 0.86rem; color: var(--text-muted);
+    }
+    @media (max-width: 640px) { .track-grid { grid-template-columns: 1fr; } .char-banner { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- 五線譜波紋背景 -->
+      <g fill="none" stroke="#bb6688" stroke-opacity="0.35" stroke-width="1">
+        <path d="M 0,180 Q 300,140 600,180 T 1200,180" />
+        <path d="M 0,192 Q 300,152 600,192 T 1200,192" />
+        <path d="M 0,204 Q 300,164 600,204 T 1200,204" />
+        <path d="M 0,216 Q 300,176 600,216 T 1200,216" />
+        <path d="M 0,228 Q 300,188 600,228 T 1200,228" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>宵崎奏的歷史教室</h1>
+        <small>25點開始的複習計畫 // YOISAKI KANADE — HISTORY STUDIO</small>
+      </div>
+      <a class="btn-back" href="./index.html">&larr; 返回自習室首頁</a>
+    </header>
+
+    <section class="char-banner">
+      <div class="char-avatar" aria-label="宵崎奏意象頭像">
+        <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+          <!-- 銀藍長直髮 -->
+          <path d="M22,36 C16,58 16,80 20,94 L80,94 C84,80 84,58 78,36 Z" fill="#c2cce2" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#f7f4f8" />
+          <path d="M23,46 C23,21 35,12 50,12 C65,12 77,21 77,46 C71,36 63,34 55,44 C49,33 43,34 36,44 C31,36 27,38 23,46 Z" fill="#d3dbed" />
+          <!-- 溫柔玫紅眼眸 -->
+          <ellipse cx="40" cy="51" rx="3.2" ry="4" fill="#321e2c" />
+          <circle cx="40" cy="52" r="2.2" fill="#bb6688" />
+          <ellipse cx="60" cy="51" rx="3.2" ry="4" fill="#321e2c" />
+          <circle cx="60" cy="52" r="2.2" fill="#bb6688" />
+          <path d="M47,61 Q50,63 53,61" fill="none" stroke="#9d8392" stroke-width="1.4" stroke-linecap="round" />
+          <!-- 連帽外套領口 -->
+          <path d="M32,74 Q50,70 68,74 L74,94 L26,94 Z" fill="#2d2638" stroke="#bb6688" stroke-opacity="0.5" />
+        </svg>
+      </div>
+      <div>
+        <span class="char-tag">♪ 宵崎 奏（網名：K）</span>
+        <p class="char-quote">「……歷史就像一首很長的曲子，只要抓住 1860 年開港這個轉調點，前後兩段旋律就會變得很清楚。我們慢慢聽完吧。」</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S1 清帝國時期・歷史重點音軌（第五、六課）</h2>
+        <span class="sem-badge">G7 S1 開放中</span>
+      </div>
+
+            <!-- 互動研究室入口卡片 -->
+      <a href="./hist-qing.html" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; text-decoration:none; background:linear-gradient(135deg, rgba(187,102,136,0.22), rgba(207,214,234,0.1)); border:1px solid rgba(232,155,185,0.55); border-radius:12px; padding:16px 18px; margin-bottom:14px; transition:0.2s;">
+        <div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <span style="font-size:0.72rem; padding:2px 8px; border-radius:999px; background:rgba(187,102,136,0.28); color:#f6c6da; border:1px solid rgba(232,155,185,0.5);">G7 S1 第五、六課</span>
+            <span style="font-size:0.72rem; padding:2px 8px; border-radius:999px; background:rgba(240,195,126,0.18); color:#f0c37e; border:1px solid rgba(240,195,126,0.45);">1860開港對比＋4大配對＋12份史料偵探</span>
+          </div>
+          <h3 style="font-size:1.08rem; color:#ffffff; margin-bottom:4px;">G7 S1 清代臺灣歷史互動研究室</h3>
+          <p style="font-size:0.84rem; color:#d5c4d2;">互動切換 1860 開港前後大轉型、守護神／水圳／傳教士／民變連連看，以及 12 份段考史料觀點拆解。</p>
+        </div>
+        <span style="background:linear-gradient(135deg, #e89bb9, #cfd6ea); color:#120d14; font-weight:700; font-size:0.86rem; padding:9px 16px; border-radius:8px; white-space:nowrap;">進入互動研究室 &rarr;</span>
+      </a>
+
+      <div class="track-list">
+        <div class="track-card">
+          <div class="track-head">
+            <h3>Track 01｜G7 S1 第五課：1860 開港前後經濟大轉調</h3>
+            <span class="track-bpm">必考對照</span>
+          </div>
+          <div class="track-grid">
+            <div class="sub-note">
+              <strong>清領前期（1683–1860）</strong>
+              • 合資墾號＋一田二主（大租戶／小租戶／佃農）<br>
+              • 三大水圳：八堡圳（施世榜）、瑠公圳（郭錫瑠）、曹公圳（曹謹）<br>
+              • 出口主力：<strong>稻米、蔗糖</strong>（北米南糖）<br>
+              • 商業組織：<strong>郊商</strong>（一府二鹿三艋舺）
+            </div>
+            <div class="sub-note">
+              <strong>開港通商後（1860–1895）</strong>
+              • 開放四口：雞籠、淡水、安平、打狗<br>
+              • 出口主力：<strong>茶葉、蔗糖、樟腦</strong>（長期出超）<br>
+              • 商業主導：<strong>洋行與買辦</strong>（陶德＆李春生）<br>
+              • 經濟與政治重心：由南臺灣<strong>北移至臺北大稻埕</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-head">
+            <h3>Track 02｜G7 S1 第六課：移墾社會 ➔ 土著化文治社會</h3>
+            <span class="track-bpm">必考對照</span>
+          </div>
+          <div class="track-grid">
+            <div class="sub-note">
+              <strong>社會衝突與宗族轉型</strong>
+              • 渡臺禁令禁攜眷 ➔ 男多女少、<strong>羅漢腳</strong>眾多<br>
+              • 三大民變：朱一貴（增彰化縣、淡水廳）➔ 林爽文（改名嘉義、新埔義民廟）➔ 戴潮春<br>
+              • 宗族轉型：早期同姓結盟<strong>唐山祖</strong> ➔ 後期血緣定居<strong>開臺祖</strong>
+            </div>
+            <div class="sub-note">
+              <strong>信仰、族群與西方文化</strong>
+              • 原鄉神：漳（開漳聖王）、安溪（清水祖師）、同安（保生大帝）、客（三山國王）<br>
+              • 原漢互動：新港文書、割地換水、番大租、土牛溝、開山撫番<br>
+              • 傳教士：南<strong>馬雅各</strong>（新樓醫院）、北<strong>馬偕</strong>（偕醫館、牛津學堂、淡水女學堂）、南<strong>巴克禮</strong>（白話字教會報）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-link-bar">
+        <div>
+          <strong style="color:#ffffff;">G7 S1 歷史 200 題段考題庫打卡</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">聽完音軌整理後，回到段考頻道完成 10 題測驗，點亮今日「歷」字水晶印記。</div>
+        </div>
+        <a class="btn-go" href="./index.html?exam=G7_1_3">前往 G7 S1 歷史測驗 &rarr;</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2># G7 S2 下學期歷史教室（七年級下學期）</h2>
+        <span class="sem-badge lock">G7 S2 尚未開放</span>
+      </div>
+      <div class="locked-box">
+        G7 S2（日治時期與戰後臺灣歷史）教室將於下學期開學後解鎖，與 G7 S1 分離保存。
+      </div>
+    </section>
+  </div>
+</body>
+</html>

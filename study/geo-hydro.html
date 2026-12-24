@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G7 S1 臺灣水文盲圖研究室 | 朝比奈真冬的地理頻道</title>
+  <style>
+    :root {
+      --bg-void: #0d0b15;
+      --bg-panel: rgba(24, 21, 37, 0.9);
+      --bg-card: rgba(34, 30, 52, 0.94);
+      --bg-hover: rgba(48, 42, 74, 0.96);
+      --border-soft: rgba(154, 146, 198, 0.25);
+
+      --text-main: #eceaf6;
+      --text-muted: #9b95b5;
+
+      --n25-kanade: #bb6688;
+      --n25-mafuyu: #8888cc;
+      --n25-ena: #ccaa88;
+      --n25-mizuki: #ddaacc;
+      --miku-hair: #dde2f0;
+      --miku-cyan: #7ec8d9;
+      --miku-pink: #d48ab8;
+
+      --status-ok: #72c4a0;
+      --status-err: #e27480;
+      --status-warn: #f0c37e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #231d3b 0%, #131020 42%, #0a0811 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 54px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, var(--miku-cyan), var(--miku-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      transition: 0.18s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--miku-cyan);
+      background: var(--bg-hover);
+    }
+
+    /* 25時初音對話條 */
+    .miku-bar {
+      background: linear-gradient(135deg, rgba(30, 26, 48, 0.92), rgba(20, 18, 33, 0.95));
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .miku-mini-avatar {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #1b182c;
+      border: 1px solid rgba(221, 226, 240, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .miku-bar p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .miku-bar .tag {
+      font-size: 0.72rem;
+      color: var(--miku-cyan);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* 模式切換分頁 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn small {
+      font-size: 0.72rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(145deg, rgba(126, 200, 217, 0.18), rgba(212, 138, 184, 0.16));
+      border-color: var(--miku-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(126, 200, 217, 0.18);
+    }
+
+    /* 面板通用 */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .hidden { display: none !important; }
+
+    /* 地圖左右雙欄佈局 */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .map-frame {
+      background: radial-gradient(circle at 50% 45%, #192236 0%, #101322 70%, #0b0c16 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+    }
+
+    .map-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .map-legend-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .river-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 18;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer;
+    }
+
+    .river-line {
+      fill: none;
+      stroke-width: 4.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke-width 0.18s, filter 0.18s, stroke 0.18s;
+      pointer-events: none;
+    }
+
+    .river-group:hover .river-line {
+      stroke-width: 7;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+
+    .river-group {
+      transition: opacity 0.22s ease;
+    }
+
+    #exploreSvg.has-selection .river-group {
+      opacity: 0.18;
+    }
+
+    #exploreSvg.has-selection .river-group:hover {
+      opacity: 0.75;
+    }
+
+    #exploreSvg.has-selection .river-group.selected {
+      opacity: 1;
+    }
+
+    .river-group.selected .river-line {
+      stroke-width: 7.5;
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+
+    .river-group.selected .river-label {
+      font-size: 12.5px;
+      fill: #ffffff;
+    }
+
+    .river-label {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #eceaf6;
+      pointer-events: none;
+      text-shadow: 0 1px 4px #0a0811, 0 0 6px #0a0811;
+    }
+
+    /* 探索模式右側詳情卡 */
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .info-header h2 {
+      font-size: 1.25rem;
+      color: var(--miku-cyan);
+    }
+
+    .pill {
+      font-size: 0.73rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(126, 200, 217, 0.14);
+      border: 1px solid rgba(126, 200, 217, 0.4);
+      color: var(--miku-cyan);
+      white-space: nowrap;
+    }
+
+    .pill.pink {
+      background: rgba(212, 138, 184, 0.16);
+      border-color: rgba(212, 138, 184, 0.45);
+      color: var(--miku-pink);
+    }
+
+    .detail-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-diagram-box {
+      background: rgba(13, 11, 21, 0.55);
+      border: 1px solid rgba(154, 146, 198, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .mini-diagram-box .cap {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .river-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .quick-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quick-pill:hover, .quick-pill.active {
+      border-color: var(--miku-cyan);
+      background: rgba(126, 200, 217, 0.18);
+    }
+
+    /* 盲圖測驗區 */
+    .quiz-panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .clue-box {
+      background: rgba(13, 11, 21, 0.55);
+      border-left: 3px solid var(--miku-pink);
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .feedback-box.ok {
+      background: rgba(114, 196, 160, 0.16);
+      border: 1px solid var(--status-ok);
+      color: #c2f5de;
+    }
+
+    .feedback-box.err {
+      background: rgba(226, 116, 128, 0.16);
+      border: 1px solid var(--status-err);
+      color: #ffd0d5;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--miku-cyan), var(--n25-mafuyu));
+      color: #0e0c18;
+      font-weight: 700;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    /* 6 大水文圖解館 */
+    .diagrams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .diagram-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diagram-card h3 {
+      font-size: 0.98rem;
+      color: var(--miku-cyan);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .diagram-card .svg-wrap {
+      background: #101220;
+      border: 1px solid rgba(154, 146, 198, 0.2);
+      border-radius: 10px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .diagram-card strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 780px) {
+      .map-workspace { grid-template-columns: 1fr; }
+      .diagrams-grid { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>G7 S1 臺灣水文盲圖研究室</h1>
+        <small>朝比奈真冬的地理頻道 // G7 S1 第六課：臺灣的水文</small>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><a class="btn-back" href="./mafuyu-geo.html">&larr; 朝比奈真冬的地理頻道</a><a class="btn-back" href="./geo-climate.html">切換：G7 S1 季風模擬</a><a class="btn-back" href="./index.html">自習室首頁</a></div>
+    </header>
+
+    <section class="miku-bar" style="border-color: rgba(136,136,204,0.42);">
+      <div class="miku-mini-avatar" aria-label="朝比奈真冬頭像" style="background: linear-gradient(160deg, #1a1836, #2d295c); border-color: rgba(136,136,204,0.45);">
+        <svg viewBox="0 0 100 100" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68,26 C86,32 90,56 80,82 C74,70 72,54 66,42 Z" fill="#463f78" />
+          <path d="M26,44 C26,23 36,15 50,15 C64,15 74,23 74,44 C74,62 63,71 50,71 C37,71 26,62 26,44 Z" fill="#f2f2fa" />
+          <path d="M24,45 C24,20 35,12 50,12 C65,12 76,20 76,45 C71,36 65,33 58,41 C54,32 46,32 42,41 C35,33 29,36 24,45 Z" fill="#524a8a" />
+          <ellipse cx="40" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="40" cy="51" r="2.2" fill="#8888cc" />
+          <ellipse cx="60" cy="50" rx="3.2" ry="4" fill="#231f42" />
+          <circle cx="60" cy="51" r="2.2" fill="#8888cc" />
+          <line x1="47" y1="61" x2="53" y2="61" stroke="#8b88a8" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M32,74 Q50,69 68,74 L74,94 L26,94 Z" fill="#242144" stroke="#8888cc" stroke-opacity="0.45" />
+        </svg>
+      </div>
+      <div>
+        <span class="tag" style="color: #a7d8eb;">❄ 朝比奈 真冬（網名：雪）</span>
+        <p id="mikuSpeech">「……先在地圖上點選河川，把這 10 條河川的位置記下來吧。點下去的時候，其他河川會先暗下來，比較好專心看。」</p>
+      </div>
+    </section>
+
+    <!-- 三大分頁 -->
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabExplore" onclick="switchTab('explore')">
+        <span>① 水文探索地圖</span>
+        <small>點河川看位置、剖面與重點</small>
+      </button>
+      <button class="tab-btn" id="tabBlind" onclick="switchTab('blind')">
+        <span>② 盲圖定位特訓</span>
+        <small>隱藏地名・看考點直接點圖</small>
+      </button>
+      <button class="tab-btn" id="tabDiagrams" onclick="switchTab('diagrams')">
+        <span>③ 水文觀念圖解館</span>
+        <small>6 張必考示意圖一次看懂</small>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: 水文探索地圖 ==================== -->
+    <section id="viewExplore" class="panel">
+      <div class="map-workspace">
+        <div>
+          <div class="map-frame">
+            <svg id="exploreSvg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="map-legend-mini">
+            <span>▲ 深紫虛線：中央山脈（主要分水嶺）</span>
+            <span>┅ 粉紫橫線：北回歸線 23.5°N</span>
+          </div>
+        </div>
+
+        <div class="info-card" id="exploreInfoCard">
+          <!-- 動態填入選中的河川資訊 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 盲圖定位特訓 ==================== -->
+    <section id="viewBlind" class="panel hidden">
+      <div class="map-workspace">
+        <div>
+          <div class="map-frame">
+            <svg id="blindSvg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="map-legend-mini">
+            <span>※ 盲圖模式已隱藏所有河川名稱，請直接點選地圖上的河川線條作答！</span>
+          </div>
+        </div>
+
+        <div class="quiz-panel-card">
+          <div class="quiz-top-meta">
+            <span id="blindProgress">第 1 / 10 題</span>
+            <span>答對：<strong id="blindScore" style="color: var(--status-ok);">0</strong> 題</span>
+          </div>
+
+          <div class="clue-box" id="blindClue">載入題目中...</div>
+
+          <div id="blindFeedback" class="feedback-box hidden"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-primary hidden" id="blindNextBtn" onclick="nextBlindQ()">下一題 &rarr;</button>
+            <button class="btn-secondary" id="blindHintBtn" onclick="toggleBlindHint()">偷看區域提示</button>
+            <button class="btn-secondary" onclick="startBlindQuiz()">重新開始 10 題</button>
+          </div>
+
+          <div id="blindHintText" class="hidden" style="font-size:0.84rem; color:var(--status-warn); background:rgba(240,195,126,0.1); padding:8px 12px; border-radius:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 水文觀念圖解館 (6 大張圖解) ==================== -->
+    <section id="viewDiagrams" class="panel hidden">
+      <div class="diagrams-grid">
+
+        <!-- 圖解 1: 水系、流域與分水嶺 -->
+        <article class="diagram-card">
+          <h3>圖解 1：水系、流域與分水嶺</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 左右兩個流域底色 -->
+              <path d="M 10,200 L 10,70 L 200,32 L 196,200 Z" fill="rgba(126,200,217,0.12)" />
+              <path d="M 200,32 L 390,70 L 390,200 L 204,200 Z" fill="rgba(212,138,184,0.12)" />
+              <!-- 山脊線 (分水嶺) -->
+              <path d="M 200,30 L 200,205" stroke="#f0c37e" stroke-width="3" stroke-dasharray="6,4" />
+              <polygon points="188,42 200,22 212,42" fill="#f0c37e" opacity="0.85" />
+              <text x="200" y="16" text-anchor="middle" fill="#f0c37e" font-size="12" font-weight="700">分水嶺（山脊高地）</text>
+              <!-- 甲水系 (左) -->
+              <path d="M 160,65 Q 130,95 110,120 T 60,195" fill="none" stroke="#7ec8d9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 135,55 Q 120,85 112,115" fill="none" stroke="#7ec8d9" stroke-width="2.2" />
+              <path d="M 172,115 Q 135,125 96,145" fill="none" stroke="#7ec8d9" stroke-width="2.2" />
+              <path d="M 55,105 Q 75,130 92,150" fill="none" stroke="#7ec8d9" stroke-width="2.2" />
+              <!-- 汙染點示意 -->
+              <circle cx="152" cy="74" r="5" fill="#e27480" />
+              <text x="148" y="96" fill="#ffd0d5" font-size="10">上游汙染</text>
+              <text x="72" y="185" fill="#7ec8d9" font-size="11" font-weight="700">甲水系（甲流域）</text>
+              <!-- 乙水系 (右) -->
+              <path d="M 240,68 Q 275,98 295,125 T 345,195" fill="none" stroke="#d48ab8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 275,58 Q 285,90 293,120" fill="none" stroke="#d48ab8" stroke-width="2.2" />
+              <path d="M 230,120 Q 268,132 308,150" fill="none" stroke="#d48ab8" stroke-width="2.2" />
+              <text x="255" y="185" fill="#d48ab8" font-size="11" font-weight="700">乙水系（乙流域）</text>
+              <text x="255" y="106" fill="#72c4a0" font-size="10">隔著分水嶺不受汙染 ✓</text>
+            </svg>
+          </div>
+          <p><strong>觀念區分：</strong><br>① <strong>水系</strong>：主支流交織的河道網絡<br>② <strong>流域</strong>：整個水系的集水面積<br>③ <strong>分水嶺</strong>：隔開相鄰兩流域的山脊高地（臺灣最大分水嶺＝中央山脈）</p>
+        </article>
+
+        <!-- 圖解 2: 東西部河川坡度剖面圖 -->
+        <article class="diagram-card">
+          <h3>圖解 2：臺灣東西剖面（東短陡 vs. 西較長）</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 海平面 -->
+              <rect x="0" y="170" width="400" height="50" fill="rgba(126,200,217,0.16)" />
+              <line x1="0" y1="170" x2="400" y2="170" stroke="#7ec8d9" stroke-width="1.5" stroke-dasharray="4,3" />
+              <!-- 臺灣地形剖面 (山脈偏東！) -->
+              <path d="M 45,170 L 125,162 L 195,135 L 272,38 L 325,112 L 350,170 Z" fill="#2c2644" stroke="#8888cc" stroke-width="2" />
+              <!-- 山頂標示 -->
+              <text x="272" y="28" text-anchor="middle" fill="#f0c37e" font-size="11" font-weight="700">中央山脈（偏東・逾3000m）</text>
+              <!-- 西部河川路徑箭頭 -->
+              <path d="M 262,55 Q 190,132 62,166" fill="none" stroke="#7ec8d9" stroke-width="3" />
+              <polygon points="56,167 66,161 65,170" fill="#7ec8d9" />
+              <text x="128" y="114" fill="#7ec8d9" font-size="11" font-weight="700">西部河川（較長・沖積平原）</text>
+              <text x="115" y="130" fill="#9b95b5" font-size="10">如濁水溪、高屏溪</text>
+              <!-- 東部河川路徑箭頭 -->
+              <path d="M 282,58 L 344,162" fill="none" stroke="#e27480" stroke-width="3" />
+              <polygon points="347,167 338,161 347,156" fill="#e27480" />
+              <text x="336" y="88" text-anchor="middle" fill="#e27480" font-size="11" font-weight="700">東部更短更陡</text>
+              <text x="338" y="102" text-anchor="middle" fill="#9b95b5" font-size="10">如立霧溪</text>
+              <!-- 海洋標示 -->
+              <text x="24" y="198" fill="#7ec8d9" font-size="11">臺灣海峽（西）</text>
+              <text x="322" y="198" fill="#7ec8d9" font-size="11">太平洋（東）</text>
+            </svg>
+          </div>
+          <p><strong>為什麼坡陡流急、留不住水？</strong><br>① 臺灣東西狹窄（最寬僅約 140 公里），中央山脈逾 3,000 公尺且<strong>位置偏東</strong><br>② 雨水迅速奔流入海，不利內河航運，但上游落差大具水力發電潛能</p>
+        </article>
+
+        <!-- 圖解 3: 北部穩定河川 vs. 南部荒溪型河川 -->
+        <article class="diagram-card">
+          <h3>圖解 3：北部穩定河 vs. 南部荒溪型河川</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 左半：北部河川 -->
+              <rect x="8" y="8" width="186" height="204" rx="8" fill="rgba(126,200,217,0.06)" stroke="rgba(126,200,217,0.28)" />
+              <text x="101" y="28" text-anchor="middle" fill="#7ec8d9" font-size="12" font-weight="700">北部河川（如淡水河）</text>
+              <text x="101" y="44" text-anchor="middle" fill="#9b95b5" font-size="10">全年有雨・流量穩定</text>
+              <!-- 夏季水位 -->
+              <text x="22" y="72" fill="#eceaf6" font-size="10">夏季</text>
+              <path d="M 52,65 L 66,95 L 166,95 L 180,65" fill="none" stroke="#9b95b5" stroke-width="2" />
+              <path d="M 56,74 L 66,95 L 166,95 L 176,74 Z" fill="rgba(126,200,217,0.55)" />
+              <!-- 冬季水位 -->
+              <text x="22" y="142" fill="#eceaf6" font-size="10">冬季</text>
+              <path d="M 52,135 L 66,165 L 166,165 L 180,135" fill="none" stroke="#9b95b5" stroke-width="2" />
+              <path d="M 60,147 L 66,165 L 166,165 L 172,147 Z" fill="rgba(126,200,217,0.45)" />
+              <text x="101" y="194" text-anchor="middle" fill="#72c4a0" font-size="10.5">終年有水・早期可行船航運 ✓</text>
+
+              <!-- 右半：南部荒溪型 -->
+              <rect x="206" y="8" width="186" height="204" rx="8" fill="rgba(226,116,128,0.06)" stroke="rgba(226,116,128,0.28)" />
+              <text x="299" y="28" text-anchor="middle" fill="#e27480" font-size="12" font-weight="700">南部荒溪型（如高屏溪）</text>
+              <text x="299" y="44" text-anchor="middle" fill="#9b95b5" font-size="10">夏雨冬乾・流量極端懸殊</text>
+              <!-- 夏季暴漲 -->
+              <text x="216" y="72" fill="#eceaf6" font-size="10">夏季</text>
+              <path d="M 248,65 L 262,95 L 362,95 L 376,65" fill="none" stroke="#9b95b5" stroke-width="2" />
+              <path d="M 250,67 L 262,95 L 362,95 L 374,67 Z" fill="rgba(226,116,128,0.58)" />
+              <text x="312" y="85" text-anchor="middle" fill="#ffffff" font-size="9.5">洪水暴漲滿床</text>
+              <!-- 冬季枯水辮狀河 -->
+              <text x="216" y="142" fill="#eceaf6" font-size="10">冬季</text>
+              <path d="M 248,135 L 262,165 L 362,165 L 376,135" fill="none" stroke="#9b95b5" stroke-width="2" />
+              <!-- 沙洲礫石與細流 -->
+              <ellipse cx="290" cy="161" rx="18" ry="4" fill="#ccaa88" />
+              <ellipse cx="336" cy="161" rx="18" ry="4" fill="#ccaa88" />
+              <rect x="309" y="159" width="8" height="6" fill="#7ec8d9" />
+              <text x="312" y="152" text-anchor="middle" fill="#f0c37e" font-size="9.5">河床裸露・辮狀細流</text>
+              <text x="299" y="194" text-anchor="middle" fill="#f0c37e" font-size="10.5">枯水期河灘常種西瓜・易起揚塵</text>
+            </svg>
+          </div>
+          <p><strong>段考必考對比：</strong><br>① <strong>北部</strong>：冬有東北季風雨補水，四季皆有水、流量穩定<br>② <strong>南部</strong>：冬半年極乾燥，呈現標準<strong>荒溪型河川</strong>（冬夏水位落差達數十倍）</p>
+        </article>
+
+        <!-- 圖解 4: 上中下游與水庫選址 -->
+        <article class="diagram-card">
+          <h3>圖解 4：河川上中下游與水庫選址</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 地貌縱剖面 -->
+              <path d="M 10,45 L 110,95 L 145,125 L 235,152 L 385,172 L 385,205 L 10,205 Z" fill="#252138" stroke="#8888cc" stroke-width="1.5" />
+              <!-- 水庫大壩 (上游山谷) -->
+              <polygon points="88,84 114,97 114,72 88,72" fill="rgba(126,200,217,0.65)" />
+              <rect x="112" y="68" width="9" height="32" fill="#dde2f0" />
+              <text x="100" y="58" text-anchor="middle" fill="#7ec8d9" font-size="11" font-weight="700">水庫（上游峽谷）</text>
+              <text x="72" y="122" fill="#9b95b5" font-size="9.5">V形谷・坡陡侵蝕</text>
+              <text x="72" y="134" fill="#72c4a0" font-size="9.5">水質佳、易築壩</text>
+              <!-- 中游沖積扇 -->
+              <path d="M 180,136 Q 210,145 245,155" fill="none" stroke="#f0c37e" stroke-width="4" />
+              <text x="215" y="118" text-anchor="middle" fill="#f0c37e" font-size="11" font-weight="700">出谷口：沖積扇</text>
+              <text x="215" y="131" text-anchor="middle" fill="#9b95b5" font-size="9.5">坡度驟減・泥沙堆積</text>
+              <!-- 下游平原與淤積 -->
+              <line x1="255" y1="156" x2="380" y2="171" stroke="#7ec8d9" stroke-width="3.5" />
+              <text x="322" y="142" text-anchor="middle" fill="#ddaacc" font-size="11" font-weight="700">下游平原・河口</text>
+              <text x="322" y="155" text-anchor="middle" fill="#9b95b5" font-size="9.5">河寬水緩・泥沙淤淺</text>
+              <!-- 分段標尺 -->
+              <line x1="145" y1="175" x2="145" y2="200" stroke="#9b95b5" stroke-dasharray="3,2" />
+              <line x1="260" y1="175" x2="260" y2="200" stroke="#9b95b5" stroke-dasharray="3,2" />
+              <text x="78" y="194" text-anchor="middle" fill="#eceaf6" font-size="10">上游</text>
+              <text x="202" y="194" text-anchor="middle" fill="#eceaf6" font-size="10">中游</text>
+              <text x="322" y="194" text-anchor="middle" fill="#eceaf6" font-size="10">下游</text>
+            </svg>
+          </div>
+          <p><strong>為什麼水庫蓋在中上游？</strong><br>① 上游山谷狹窄蓄水深、開發少且水質較潔淨<br>② 必須做好<strong>集水區水土保持</strong>，避免泥沙淤積與化肥流入造成<strong>優養化</strong></p>
+        </article>
+
+        <!-- 圖解 5: 雨多卻缺水與三大用水結構 -->
+        <article class="diagram-card">
+          <h3>圖解 5：臺灣「雨多卻缺水」與用水比例</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 上半：雨水去向條 -->
+              <text x="16" y="24" fill="#eceaf6" font-size="11.5" font-weight="700">年均雨量約 2,500mm（世界平均 2.6 倍），但去哪了？</text>
+              <rect x="16" y="36" width="290" height="28" rx="5" fill="rgba(226,116,128,0.32)" stroke="#e27480" />
+              <text x="161" y="54" text-anchor="middle" fill="#ffd0d5" font-size="10.5" font-weight="700">約 80% 奔流入海或蒸發（河短坡陡＋暴雨集中）</text>
+              <rect x="312" y="36" width="72" height="28" rx="5" fill="rgba(126,200,217,0.35)" stroke="#7ec8d9" />
+              <text x="348" y="54" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">可用&lt;20%</text>
+
+              <!-- 下半：三大用水結構 -->
+              <text x="16" y="96" fill="#eceaf6" font-size="11.5" font-weight="700">臺灣三大用水比例（乾旱時常優先調度農業用水休耕）</text>
+              <!-- 農業 70% -->
+              <rect x="16" y="110" width="256" height="34" rx="5" fill="rgba(114,196,160,0.28)" stroke="#72c4a0" />
+              <text x="144" y="131" text-anchor="middle" fill="#c2f5de" font-size="11.5" font-weight="700">農業用水 ≈ 70%</text>
+              <!-- 民生 20% -->
+              <rect x="278" y="110" width="68" height="34" rx="5" fill="rgba(126,200,217,0.28)" stroke="#7ec8d9" />
+              <text x="312" y="126" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">民生</text>
+              <text x="312" y="139" text-anchor="middle" fill="#7ec8d9" font-size="10">20%</text>
+              <!-- 工業 10% -->
+              <rect x="352" y="110" width="32" height="34" rx="5" fill="rgba(212,138,184,0.3)" stroke="#d48ab8" />
+              <text x="368" y="126" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">工</text>
+              <text x="368" y="139" text-anchor="middle" fill="#d48ab8" font-size="9.5">10%</text>
+
+              <!-- 底部永續解法標籤 -->
+              <text x="16" y="175" fill="#f0c37e" font-size="11" font-weight="700">永續開源節流：</text>
+              <text x="16" y="192" fill="#9b95b5" font-size="10">① 再生水廠（汙水淨化供工業）　② 伏流水（河床下備援水源）</text>
+              <text x="16" y="208" fill="#9b95b5" font-size="10">③ 降低管線漏水率（節流）　　　④ 海綿城市與滯洪池（韌性防洪）</text>
+            </svg>
+          </div>
+          <p><strong>缺水三大主因：</strong><br>① 人口密度極高（每人每年分得僅世界平均 1/6）<br>② 山高坡陡，河川短促留不住水<br>③ 降雨時間（夏多冬少）與空間（山多平地少）分布不均</p>
+        </article>
+
+        <!-- 圖解 6: 西南沿海超抽地下水與地層下陷 -->
+        <article class="diagram-card">
+          <h3>圖解 6：超抽地下水與地層下陷災害</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 原地面線 (虛線) -->
+              <line x1="10" y1="68" x2="295" y2="68" stroke="#9b95b5" stroke-width="1.4" stroke-dasharray="5,4" />
+              <text x="20" y="61" fill="#9b95b5" font-size="10">原本正常地面高度</text>
+              <!-- 下陷後的地面 -->
+              <path d="M 10,68 Q 110,108 210,106 L 285,100 L 295,68" fill="none" stroke="#e27480" stroke-width="2.5" />
+              <!-- 地下含水層壓密 -->
+              <path d="M 10,106 Q 110,108 210,106 L 295,100 L 295,205 L 10,205 Z" fill="#231f36" />
+              <rect x="10" y="162" width="285" height="43" fill="rgba(126,200,217,0.22)" />
+              <text x="150" y="187" text-anchor="middle" fill="#7ec8d9" font-size="10.5">地下水位驟降 → 鬆軟土層壓密下陷（不可逆）</text>
+              <!-- 抽水井 -->
+              <line x1="125" y1="88" x2="125" y2="178" stroke="#f0c37e" stroke-width="3" />
+              <polygon points="125,80 119,90 131,90" fill="#f0c37e" />
+              <text x="125" y="128" text-anchor="middle" fill="#f0c37e" font-size="10" font-weight="700">養殖／農業超抽</text>
+              <!-- 高鐵橋墩傾斜示意 -->
+              <rect x="48" y="54" width="12" height="36" fill="#dde2f0" transform="rotate(6 54 72)" />
+              <rect x="34" y="48" width="40" height="8" rx="2" fill="#dde2f0" transform="rotate(6 54 72)" />
+              <text x="54" y="40" text-anchor="middle" fill="#ffd0d5" font-size="9.5">高鐵橋墩沉陷隱憂</text>
+              <!-- 堤防與高於地面的海水 -->
+              <polygon points="285,100 296,64 308,64 316,100" fill="#8888cc" />
+              <rect x="308" y="74" width="92" height="131" fill="rgba(126,200,217,0.35)" />
+              <text x="354" y="96" text-anchor="middle" fill="#7ec8d9" font-size="11" font-weight="700">海水面</text>
+              <!-- 海水倒灌箭頭 -->
+              <path d="M 332,72 Q 302,48 265,86" fill="none" stroke="#e27480" stroke-width="2.5" stroke-dasharray="4,3" />
+              <polygon points="260,90 264,80 271,86" fill="#e27480" />
+              <text x="250" y="55" text-anchor="middle" fill="#e27480" font-size="10.5" font-weight="700">大潮／颱風海水倒灌！</text>
+            </svg>
+          </div>
+          <p><strong>重災區與對策：</strong><br>① 雲林、嘉義、屏東西南沿海超抽地下水 ➔ <strong>地層下陷、海水倒灌、地下水鹹化</strong><br>② 治本對策：推廣純海水／循環水養殖，並封填違法深水井</p>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TAIWAN_PATH = "M 264.5,45.9 L 282.0,56.8 L 294.5,66.3 L 311.9,70.4 L 321.9,85.3 L 306.9,103.0 L 300.7,124.8 L 305.7,143.8 L 299.4,165.6 L 284.5,192.8 L 275.8,222.7 L 267.0,256.7 L 259.5,293.4 L 247.1,331.5 L 232.1,369.6 L 215.9,392.7 L 194.7,424.0 L 183.5,460.7 L 179.7,501.5 L 166.0,508.3 L 157.3,487.9 L 152.3,456.6 L 141.1,434.8 L 124.9,429.4 L 107.4,410.4 L 97.4,379.1 L 82.4,351.9 L 77.5,328.8 L 87.4,297.5 L 92.4,266.2 L 107.4,241.7 L 124.9,211.8 L 137.3,184.6 L 157.3,152.0 L 179.7,124.8 L 194.7,103.0 L 209.7,79.9 L 229.6,69.0 L 248.3,62.2 Z";
+    const CENTRAL_PATH = "M 274.5,143.8 L 252.1,173.7 L 232.1,203.6 L 219.6,239.0 L 203.4,279.8 L 192.2,320.6 L 182.2,365.5 L 169.7,410.4 L 167.3,460.7";
+    const COASTAL_PATH = "M 267.0,236.3 L 257.0,274.4 L 244.6,311.1 L 229.6,347.8 L 219.6,380.4";
+    const TROPIC_Y = 290.7;
+    const RIVERS = [{"id": "tamsui", "name": "淡水河", "region": "北部（臺北盆地）", "flowType": "全年有水・穩定型", "color": "#7ec8d9", "labelPos": [203.4, 54.0], "shortFact": "流經臺北盆地，北部全年有雨故水量穩定，早期具高航運價值（艋舺、大稻埕）。", "details": ["三大支流：大漢溪（石門水庫）、新店溪（翡翠水庫）、基隆河。", "流量特色：北部夏有颱風梅雨、冬有東北季風雨，終年有水、不易乾涸。", "歷史與防洪：早期可內河航運；上游基隆河建有「員山子分洪道」防範汐止淹水。"], "regime": "stable", "slope": "west", "path": "M 278.2,107.1 L 265.8,93.5 L 258.3,79.9 L 254.6,70.4 L 248.3,62.2", "mouth": [248.3, 62.2]}, {"id": "lanyang", "name": "蘭陽溪", "region": "東北部（宜蘭縣）", "flowType": "全年有水・豐沛型", "color": "#6fd6c4", "labelPos": [315.7, 120.7], "shortFact": "貫穿宜蘭縣，沖積出向東北開口的蘭陽平原，向東注入太平洋。", "details": ["地形與氣候：蘭陽平原三面環山、向東北開口，冬季迎向東北季風多地形雨（「竹風蘭雨」）。", "水文特色：全年水量豐沛，為宜蘭最主要農業與民生水源。"], "regime": "stable", "slope": "east", "path": "M 250.8,162.8 L 267.0,143.8 L 282.0,130.2 L 300.7,126.1", "mouth": [300.7, 126.1]}, {"id": "dajia", "name": "大甲溪", "region": "中部（臺中市）", "flowType": "落差極大・水力發電", "color": "#90b8f8", "labelPos": [87.4, 173.7], "shortFact": "流經臺中，上游落差逾兩千公尺，沿線水力發電廠密集（德基水庫），上游七家灣溪有櫻花鉤吻鮭。", "details": ["重要設施：上游建有德基水庫，並有多座階梯式水力發電廠（德基、青山、谷關等）。", "生態亮點：上游七家灣溪水溫低且清澈，是國寶魚「臺灣櫻花鉤吻鮭」棲地。", "歷史連結：清代張達京與岸裡社「割地換水」開鑿葫蘆墩圳即引自大甲溪。"], "regime": "mid", "slope": "west", "path": "M 234.6,181.9 L 212.1,190.0 L 182.2,192.8 L 157.3,184.6 L 139.8,177.8", "mouth": [139.8, 177.8]}, {"id": "zhuoshui", "name": "濁水溪", "region": "中西部（南投・彰化・雲林）", "flowType": "全臺最長・含沙量極高", "color": "#f0c37e", "labelPos": [66.2, 243.1], "shortFact": "臺灣「最長」的河川（約 186.6 公里），含沙量極高，下游堆積出廣大的彰化、雲林沖積扇。", "details": ["必考之最：臺灣長度第一名！發源於合歡山一帶，向西注入臺灣海峽。", "水文特色：上游多鬆軟頁岩板岩，溪水長年混濁；冬季枯水期河床裸露，東北季風常吹起「河川揚塵（風飛沙）」。", "水利與農業：孕育濁水米，清代「八堡圳」及日月潭武界引水皆取自濁水溪。"], "regime": "arid", "slope": "west", "path": "M 228.4,209.1 L 203.4,241.7 L 169.7,247.2 L 134.8,247.2 L 99.9,243.1", "mouth": [99.9, 243.1]}, {"id": "zengwen", "name": "曾文溪", "region": "西南部（臺南市）", "flowType": "典型荒溪型（夏洪冬枯）", "color": "#ddaacc", "labelPos": [66.2, 350.5], "shortFact": "流經臺南，上游建有全臺蓄水容量最大的「曾文水庫」，早期常氾濫改道而被稱為「青盲蛇」。", "details": ["重要水庫：上游「曾文水庫」為全臺容量最大水庫，守護嘉南平原灌溉與南部供水。", "流量特色：典型「荒溪型河川」，夏季暴雨暴漲、冬季乾旱河床裸露。", "生態亮點：出海口七股濕地是冬季「黑面琵鷺」重要棲息地。"], "regime": "arid", "slope": "west", "path": "M 169.7,296.1 L 142.3,326.0 L 114.9,339.6 L 80.0,350.5", "mouth": [80.0, 350.5]}, {"id": "gaoping", "name": "高屏溪", "region": "南部（高雄・屏東）", "flowType": "流域最廣・荒溪型", "color": "#e27480", "labelPos": [80.0, 432.1], "shortFact": "臺灣「流域面積最大」的河川（約 3,256 平方公里），典型荒溪型，近年積極開發河床下「伏流水」。", "details": ["必考對照：濁水溪「最長」，高屏溪「流域面積最廣」（長度居全臺第二）！", "流量特色：南部夏雨冬乾極分明，冬季枯水期呈「辮狀河」沙洲景觀。", "抗旱新水源：因建壩不易，高屏溪沿岸開發河床下砂礫層中的「伏流水」供大高雄使用。"], "regime": "arid", "slope": "west", "path": "M 187.2,307.0 L 162.3,347.8 L 142.3,380.4 L 127.3,407.6 L 123.6,429.4", "mouth": [123.6, 429.4]}, {"id": "liwu", "name": "立霧溪", "region": "東部（花蓮北段）", "flowType": "極短促陡急・峽谷侵蝕", "color": "#a8e6cf", "labelPos": [289.5, 206.4], "shortFact": "流經花蓮太魯閣，因板塊抬升與急流劇烈下切大理石岩層，雕塑出世界級「太魯閣峽谷」。", "details": ["東部河川縮影：中央山脈偏東，山海距離極短，因此立霧溪特別短促陡急、下切侵蝕力驚人。", "代表景觀：燕子口、九曲洞等雄偉 V 形大理石峽谷。"], "regime": "steep", "slope": "east", "path": "M 234.6,200.9 L 257.0,199.6 L 278.2,203.6", "mouth": [278.2, 203.6]}, {"id": "hualien", "name": "花蓮溪", "region": "東部（花東縱谷北段）", "flowType": "縱谷水系・向北入海", "color": "#b4a7f5", "labelPos": [282.0, 236.3], "shortFact": "位於花東縱谷北段，夾於中央山脈與海岸山脈之間，向北流經花蓮出海注入太平洋。", "details": ["縱谷三溪（由北到南）：花蓮溪 → 秀姑巒溪 → 卑南溪。", "水文特色：支流眾多（木瓜溪、壽豐溪等），源頭皆來自高聳的中央山脈東側。"], "regime": "steep", "slope": "east", "path": "M 249.6,274.4 L 257.0,255.3 L 267.0,232.2", "mouth": [267.0, 232.2]}, {"id": "xiuguluan", "name": "秀姑巒溪", "region": "東部（花東縱谷中段）", "flowType": "橫切海岸山脈・泛舟勝地", "color": "#ff9eb5", "labelPos": [269.5, 296.1], "shortFact": "花東縱谷中段大河，在瑞穗附近向東「橫切海岸山脈」入海，急流曲折，為全臺最著名泛舟勝地。", "details": ["獨特路徑：原本順縱谷向北流，至瑞穗急轉向東切穿海岸山脈注入太平洋。", "觀光特色：因河道落差與急流眾多，瑞穗至長虹橋河段成為臺灣泛舟聖地。"], "regime": "steep", "slope": "east", "path": "M 224.6,328.8 L 238.3,307.0 L 244.6,290.7 L 259.5,294.8", "mouth": [259.5, 294.8]}, {"id": "beinan", "name": "卑南溪", "region": "東南部（花東縱谷南段）", "flowType": "縱谷南段・冬季易揚塵", "color": "#f6ad7b", "labelPos": [229.6, 391.3], "shortFact": "花東縱谷南段主河，向南沖積出臺東平原並注入太平洋，冬季枯水期強風易引發臺東市區「風飛沙」。", "details": ["地形貢獻：挾帶大量泥沙在河口堆積出肥沃的「臺東平原」。", "環境課題：含沙量大且冬季水量較少，東北季風吹過裸露河床常引起河川揚塵。"], "regime": "arid", "slope": "east", "path": "M 219.6,336.9 L 217.1,364.1 L 218.4,390.0", "mouth": [218.4, 390.0]}];
+    const QUIZ_POOL = [{"target": "zhuoshui", "clue": "請在地圖上點出：臺灣「長度最長」（約 186.6 公里），並孕育彰化、雲林沖積扇的河川。"}, {"target": "gaoping", "clue": "請在地圖上點出：臺灣「流域面積最廣」（約 3,256 平方公里）的南部大河。"}, {"target": "tamsui", "clue": "請在地圖上點出：流經臺北盆地、全年有水且歷史上最具「內河航運」價值的河川。"}, {"target": "dajia", "clue": "請在地圖上點出：流經臺中、上游落差大「水力發電廠最密集」，且有國寶魚櫻花鉤吻鮭棲息的河川。"}, {"target": "zengwen", "clue": "請在地圖上點出：流經臺南，上游建有全臺蓄水容量最大水庫、昔日被稱「青盲蛇」的河川。"}, {"target": "xiuguluan", "clue": "請在地圖上點出：位於花東縱谷中段，向東橫切海岸山脈、以「泛舟勝地」聞名的河川。"}, {"target": "liwu", "clue": "請在地圖上點出：位於花蓮北段，以強烈下切侵蝕造就「太魯閣大理石峽谷」的短促急流。"}, {"target": "lanyang", "clue": "請在地圖上點出：貫穿宜蘭縣、沖積出向東北開口平原的東北部河川。"}, {"target": "hualien", "clue": "請在地圖上點出：位於「花東縱谷最北段」、夾於中央山脈與海岸山脈之間向北入海的河川。"}, {"target": "beinan", "clue": "請在地圖上點出：位於「花東縱谷最南段」、沖積出臺東平原且冬季易有風飛沙的河川。"}, {"target": "zhuoshui", "clue": "【盲圖直覺考】請直接在地圖上找出「濁水溪」的位置！"}, {"target": "gaoping", "clue": "【盲圖直覺考】請直接在地圖上找出「高屏溪」（近年積極開發伏流水）的位置！"}, {"target": "tamsui", "clue": "【盲圖直覺考】請直接在地圖上找出由大漢溪、新店溪、基隆河匯集而成的「淡水河」！"}, {"target": "zengwen", "clue": "【盲圖直覺考】請直接在地圖上找出出海口有黑面琵鷺棲息的「曾文溪」！"}, {"target": "dajia", "clue": "【盲圖直覺考】請直接在地圖上找出上游建有德基水庫的「大甲溪」！"}, {"target": "xiuguluan", "clue": "【盲圖直覺考】請直接在地圖上找出「秀姑巒溪」的位置！"}];
+
+    let selectedExploreId = "zhuoshui";
+    let blindQuestions = [];
+    let blindIdx = 0;
+    let blindScore = 0;
+    let blindLocked = false;
+
+    function setMiku(text) {
+      document.getElementById("mikuSpeech").textContent = text;
+    }
+
+    function switchTab(tab) {
+      ["explore", "blind", "diagrams"].forEach(t => {
+        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "explore") {
+        setMiku("「……點選地圖上的任何一條河川，就能看它的地理位置、水文特徵跟剖面圖解喔。」");
+      } else if (tab === "blind") {
+        setMiku("「……盲圖模式把地名都藏起來了。先想清楚它在北中南東哪裡，再下手點選吧。」");
+        if (blindQuestions.length === 0) startBlindQuiz();
+      } else {
+        setMiku("「……這 6 張圖解把第六課最常考的觀念都畫出來了，考前看一遍就能記得很牢。」");
+      }
+    }
+
+    // 繪製底圖＋河川 SVG (mode: 'explore' | 'blind')
+    function buildTaiwanMap(svgId, mode) {
+      const svg = document.getElementById(svgId);
+      const ns = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      // 海域方位標註
+      svg.appendChild(el("text", { x: 34, y: 265, fill: "rgba(126,200,217,0.35)", "font-size": 13, "writing-mode": "tb", "letter-spacing": 6 }, "臺灣海峽"));
+      svg.appendChild(el("text", { x: 386, y: 265, fill: "rgba(126,200,217,0.35)", "font-size": 13, "writing-mode": "tb", "letter-spacing": 6 }, "太平洋"));
+
+      // 指北針
+      const compass = el("g", { transform: "translate(372, 34)" });
+      compass.appendChild(el("polygon", { points: "0,-14 6,6 0,2 -6,6", fill: "#7ec8d9" }));
+      compass.appendChild(el("text", { x: 0, y: -18, "text-anchor": "middle", fill: "#7ec8d9", "font-size": 11, "font-weight": 700 }, "N"));
+      svg.appendChild(compass);
+
+      // 北回歸線 23.5°N
+      svg.appendChild(el("line", {
+        x1: 12, y1: TROPIC_Y, x2: 408, y2: TROPIC_Y,
+        stroke: "rgba(212,138,184,0.4)", "stroke-width": 1.3, "stroke-dasharray": "6,4"
+      }));
+      svg.appendChild(el("text", { x: 18, y: TROPIC_Y - 5, fill: "rgba(212,138,184,0.75)", "font-size": 10 }, "23.5°N 北回歸線"));
+
+      // 臺灣本島輪廓
+      svg.appendChild(el("path", {
+        d: TAIWAN_PATH,
+        fill: "#201d34",
+        stroke: "rgba(221,226,240,0.42)",
+        "stroke-width": 1.8
+      }));
+
+      // 中央山脈脊線 (分水嶺)
+      svg.appendChild(el("path", {
+        d: CENTRAL_PATH,
+        fill: "none",
+        stroke: "rgba(136,136,204,0.55)",
+        "stroke-width": 5,
+        "stroke-linecap": "round",
+        "stroke-dasharray": "2,10"
+      }));
+      svg.appendChild(el("text", { x: 242, y: 266, fill: "rgba(155,149,181,0.5)", "font-size": 10, transform: "rotate(75 242 266)" }, "中央山脈（分水嶺）"));
+
+      // 海岸山脈
+      svg.appendChild(el("path", {
+        d: COASTAL_PATH,
+        fill: "none",
+        stroke: "rgba(155,149,181,0.35)",
+        "stroke-width": 3,
+        "stroke-linecap": "round"
+      }));
+
+      // 繪製 10 條河川
+      RIVERS.forEach(r => {
+        const g = el("g", { class: "river-group", "data-id": r.id });
+        const strokeColor = mode === "explore" ? r.color : "#8ea4d2";
+
+        const visLine = el("path", {
+          d: r.path,
+          class: "river-line",
+          stroke: strokeColor,
+          style: `color: ${strokeColor};`
+        });
+
+        const mouthDot = el("circle", {
+          cx: r.mouth[0], cy: r.mouth[1], r: 3.5,
+          fill: strokeColor,
+          style: "pointer-events:none;"
+        });
+
+        const hitLine = el("path", { d: r.path, class: "river-hit" });
+        hitLine.addEventListener("click", () => {
+          if (mode === "explore") selectExploreRiver(r.id);
+          else handleBlindClick(r.id);
+        });
+
+        g.appendChild(visLine);
+        g.appendChild(mouthDot);
+        g.appendChild(hitLine);
+
+        if (mode === "explore") {
+          const lbl = el("text", {
+            x: r.labelPos[0], y: r.labelPos[1],
+            class: "river-label"
+          }, r.name);
+          g.appendChild(lbl);
+        } else {
+          // 盲圖模式先隱藏標籤，作答後才顯示
+          const lbl = el("text", {
+            x: r.labelPos[0], y: r.labelPos[1],
+            class: "river-label hidden",
+            "data-blind-label": r.id
+          }, r.name);
+          g.appendChild(lbl);
+        }
+
+        svg.appendChild(g);
+      });
+    }
+
+    // 探索模式：迷你水文視覺圖 (依河川特性動態繪製小圖解)
+    function renderMiniDiagram(r) {
+      if (r.regime === "stable") {
+        return `
+          <svg viewBox="0 0 320 92" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="16" fill="#7ec8d9" font-size="11" font-weight="700">水位示意：全年有水・流量較穩定</text>
+            <rect x="10" y="26" width="140" height="54" rx="6" fill="rgba(126,200,217,0.1)" stroke="rgba(126,200,217,0.35)"/>
+            <rect x="16" y="42" width="128" height="32" rx="3" fill="rgba(126,200,217,0.55)"/>
+            <text x="80" y="62" text-anchor="middle" fill="#fff" font-size="10.5">夏季：水量充沛</text>
+            <rect x="170" y="26" width="140" height="54" rx="6" fill="rgba(126,200,217,0.1)" stroke="rgba(126,200,217,0.35)"/>
+            <rect x="176" y="50" width="128" height="24" rx="3" fill="rgba(126,200,217,0.45)"/>
+            <text x="240" y="66" text-anchor="middle" fill="#fff" font-size="10.5">冬季：東北季風補水</text>
+          </svg>`;
+      }
+      if (r.regime === "arid") {
+        return `
+          <svg viewBox="0 0 320 92" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="16" fill="#e27480" font-size="11" font-weight="700">水位示意：荒溪型（夏洪冬枯落差懸殊）</text>
+            <rect x="10" y="26" width="140" height="54" rx="6" fill="rgba(226,116,128,0.1)" stroke="rgba(226,116,128,0.38)"/>
+            <rect x="16" y="34" width="128" height="40" rx="3" fill="rgba(226,116,128,0.58)"/>
+            <text x="80" y="58" text-anchor="middle" fill="#fff" font-size="10.5">夏季：暴雨洪水暴漲</text>
+            <rect x="170" y="26" width="140" height="54" rx="6" fill="rgba(240,195,126,0.08)" stroke="rgba(240,195,126,0.35)"/>
+            <ellipse cx="212" cy="70" rx="28" ry="6" fill="#ccaa88"/>
+            <ellipse cx="272" cy="70" rx="26" ry="6" fill="#ccaa88"/>
+            <rect x="236" y="68" width="12" height="7" fill="#7ec8d9"/>
+            <text x="240" y="50" text-anchor="middle" fill="#f0c37e" font-size="10.5">冬季：沙洲裸露・細流</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 320 92" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="16" fill="#a8e6cf" font-size="11" font-weight="700">坡度示意：山高坡陡・落差大侵蝕強</text>
+          <path d="M 16,78 L 16,28 L 115,44 L 280,78 Z" fill="#27223d" stroke="#8888cc" stroke-width="1.5"/>
+          <path d="M 24,30 L 278,76" fill="none" stroke="#7ec8d9" stroke-width="3.5"/>
+          <text x="180" y="45" fill="#eceaf6" font-size="10.5">急流下切峽谷／具水力發電落差</text>
+        </svg>`;
+    }
+
+    function clearExploreSelection() {
+      selectedExploreId = null;
+      const svg = document.getElementById("exploreSvg");
+      svg.classList.remove("has-selection");
+      svg.querySelectorAll(".river-group").forEach(g => g.classList.remove("selected"));
+      document.querySelectorAll(".quick-pill").forEach(p => p.classList.remove("active"));
+      setMiku("「……現在 10 條河川都同時亮著了。點選其中一條，就能單獨聚焦觀察。」");
+    }
+
+    function selectExploreRiver(id) {
+      selectedExploreId = id;
+      const r = RIVERS.find(x => x.id === id);
+      if (!r) return;
+
+      const svg = document.getElementById("exploreSvg");
+      svg.classList.add("has-selection");
+      svg.querySelectorAll(".river-group").forEach(g => {
+        g.classList.toggle("selected", g.getAttribute("data-id") === id);
+      });
+
+      const card = document.getElementById("exploreInfoCard");
+      const pillsHtml = RIVERS.map(item =>
+        `<button class="quick-pill ${item.id === id ? 'active' : ''}" onclick="selectExploreRiver('${item.id}')">${item.name}</button>`
+      ).join("");
+
+      card.innerHTML = `
+        <div class="info-header">
+          <div>
+            <h2 style="color:${r.color}">${r.name}</h2>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${r.region}</span>
+          </div>
+          <span class="pill pink">${r.flowType}</span>
+        </div>
+        <p style="font-size:0.92rem;">${r.shortFact}</p>
+        <div class="mini-diagram-box">
+          <span class="cap">✦ 視覺化水文特徵</span>
+          ${renderMiniDiagram(r)}
+        </div>
+        <ul class="detail-list">
+          ${r.details.map(d => `<li>${d}</li>`).join("")}
+        </ul>
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.76rem; color:var(--text-muted);">快速切換 10 大必考河川（點選會自動聚光）：</span>
+            <button class="quick-pill" onclick="clearExploreSelection()" style="border-color:rgba(136,136,204,0.5); color:#a7d8eb;">顯示全部</button>
+          </div>
+          <div class="river-quick-pills">${pillsHtml}</div>
+        </div>
+      `;
+      setMiku(`「……現在聚焦的是【${r.name}】，位在${r.region}。其他河川先暗下來了，這樣位置應該清楚很多。」`);
+    }
+
+    // ==================== 盲圖測驗邏輯 ====================
+    function startBlindQuiz() {
+      const shuffled = [...QUIZ_POOL].sort(() => Math.random() - 0.5);
+      blindQuestions = shuffled.slice(0, 10);
+      blindIdx = 0;
+      blindScore = 0;
+      renderBlindQuestion();
+    }
+
+    function resetBlindMapVisuals() {
+      document.querySelectorAll("#blindSvg .river-group").forEach(g => {
+        g.classList.remove("selected");
+        const line = g.querySelector(".river-line");
+        const dot = g.querySelector("circle");
+        line.setAttribute("stroke", "#8ea4d2");
+        line.style.color = "#8ea4d2";
+        dot.setAttribute("fill", "#8ea4d2");
+      });
+      document.querySelectorAll("#blindSvg [data-blind-label]").forEach(l => l.classList.add("hidden"));
+    }
+
+    function renderBlindQuestion() {
+      blindLocked = false;
+      resetBlindMapVisuals();
+      const q = blindQuestions[blindIdx];
+      document.getElementById("blindProgress").textContent = `第 ${blindIdx + 1} / ${blindQuestions.length} 題`;
+      document.getElementById("blindScore").textContent = blindScore;
+      document.getElementById("blindClue").textContent = q.clue;
+      document.getElementById("blindFeedback").classList.add("hidden");
+      document.getElementById("blindNextBtn").classList.add("hidden");
+      document.getElementById("blindHintText").classList.add("hidden");
+      document.getElementById("blindHintBtn").disabled = false;
+    }
+
+    function toggleBlindHint() {
+      const q = blindQuestions[blindIdx];
+      const r = RIVERS.find(x => x.id === q.target);
+      const hintEl = document.getElementById("blindHintText");
+      hintEl.textContent = `💡 區域提示：這條河川位於「${r.region}」，特徵屬於「${r.flowType}」。`;
+      hintEl.classList.remove("hidden");
+    }
+
+    function handleBlindClick(clickedId) {
+      if (blindLocked) return;
+      blindLocked = true;
+
+      const q = blindQuestions[blindIdx];
+      const targetRiver = RIVERS.find(x => x.id === q.target);
+      const clickedRiver = RIVERS.find(x => x.id === clickedId);
+      const fb = document.getElementById("blindFeedback");
+
+      // 標示正確答案
+      const targetGroup = document.querySelector(`#blindSvg .river-group[data-id="${q.target}"]`);
+      targetGroup.classList.add("selected");
+      targetGroup.querySelector(".river-line").setAttribute("stroke", "#72c4a0");
+      targetGroup.querySelector(".river-line").style.color = "#72c4a0";
+      targetGroup.querySelector("circle").setAttribute("fill", "#72c4a0");
+      document.querySelector(`#blindSvg [data-blind-label="${q.target}"]`).classList.remove("hidden");
+
+      if (clickedId === q.target) {
+        blindScore++;
+        document.getElementById("blindScore").textContent = blindScore;
+        fb.className = "feedback-box ok";
+        fb.innerHTML = `<strong>✓ 定位精準！就是【${targetRiver.name}】</strong><br>${targetRiver.shortFact}`;
+        setMiku(`「……太好了，一眼就點中【${targetRiver.name}】！空間感越來越準了呢。」`);
+      } else {
+        const clickedGroup = document.querySelector(`#blindSvg .river-group[data-id="${clickedId}"]`);
+        clickedGroup.querySelector(".river-line").setAttribute("stroke", "#e27480");
+        clickedGroup.querySelector("circle").setAttribute("fill", "#e27480");
+        document.querySelector(`#blindSvg [data-blind-label="${clickedId}"]`).classList.remove("hidden");
+        fb.className = "feedback-box err";
+        fb.innerHTML = `<strong>✗ 你點到的是【${clickedRiver.name}】（${clickedRiver.region}）</strong><br>正確答案是綠線標示的 <strong>【${targetRiver.name}】</strong>（${targetRiver.region}）：${targetRiver.shortFact}`;
+        setMiku(`「……沒關係，記住【${targetRiver.name}】在${targetRiver.region}，下次就不會點錯了喔。」`);
+      }
+
+      fb.classList.remove("hidden");
+      const nextBtn = document.getElementById("blindNextBtn");
+      nextBtn.textContent = blindIdx === blindQuestions.length - 1 ? "查看本次盲圖戰績 ✦" : "下一題 →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextBlindQ() {
+      blindIdx++;
+      if (blindIdx < blindQuestions.length) {
+        renderBlindQuestion();
+      } else {
+        const fb = document.getElementById("blindFeedback");
+        fb.className = "feedback-box ok";
+        fb.innerHTML = `<strong>✦ 盲圖定位特訓完成！</strong><br>本次 10 題共答對 <strong>${blindScore} / 10 題</strong>（正確率 ${blindScore * 10}%）。點選「重新開始 10 題」可以再挑戰一輪！`;
+        document.getElementById("blindNextBtn").classList.add("hidden");
+        setMiku(`「……10 題盲圖特訓結束了，答對 ${blindScore} 題。多練幾次，臺灣地圖就會印在腦海裡了喔。」`);
+      }
+    }
+
+    // 初始化
+    buildTaiwanMap("exploreSvg", "explore");
+    buildTaiwanMap("blindSvg", "blind");
+    selectExploreRiver("zhuoshui");
+  </script>
+</body>
+</html>
