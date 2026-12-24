@@ -152,25 +152,67 @@
       color: #ffffff;
     }
 
-    .todo-dot {
-      width: 8px;
-      height: 8px;
+    /* 左側浮動圓形「待辦」按鈕（比照範例風格） */
+    .todo-fab {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      top: 44%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      display: inline-block;
-      flex-shrink: 0;
+      background: rgba(247, 245, 252, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(13, 11, 21, 0.42);
+      color: #1d1a2c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .todo-fab:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 10px 28px rgba(246, 201, 84, 0.45);
+    }
+    .todo-fab:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+    .todo-fab svg {
+      width: 22px;
+      height: 22px;
+      stroke: #1d1a2c;
+    }
+    .todo-fab-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
     }
 
     .todo-count-badge {
-      background: var(--pink);
-      color: #140f22;
-      font-size: 0.66rem;
-      font-weight: 800;
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 21px;
+      height: 21px;
       padding: 0 5px;
       border-radius: 999px;
-      line-height: 1.45;
-      margin-left: 1px;
+      background: linear-gradient(135deg, #e27480, #e89bb9);
+      color: #ffffff;
+      border: 2px solid #1b172c;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(226, 116, 128, 0.5);
     }
 
     /* 待辦彈窗內的 Canvas 連結與兩週行程列表 */
@@ -617,6 +659,20 @@
   </div>
   <div class="bg-vignette"></div>
 
+  <!-- 左側浮動圓形「待辦」按鈕 -->
+  <button class="todo-fab" id="todoFabBtn" onclick="openTodoModal()" title="查看 Canvas 與兩週內行事曆" aria-label="開啟待辦與兩週內行事曆">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="3" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2.4" />
+    </svg>
+    <span class="todo-fab-label">待辦</span>
+    <span id="todoCountBadge" class="todo-count-badge hidden">0</span>
+  </button>
+
+
   <!-- 直式平板主介面 -->
   <main class="hud">
     <!-- 頂部區域（精簡上移，保留中間大面積人物構圖） -->
@@ -625,9 +681,6 @@
         <div class="top-left-col">
           <div class="mode-badge" id="sceneBadge">☀ 早晨待機</div>
           <div class="top-actions">
-            <button class="pill-btn" id="todoPillBtn" onclick="openTodoModal()" title="查看 Canvas 與兩週內行事曆">
-              <span class="todo-dot"></span><span>待辦</span><span id="todoCountBadge" class="todo-count-badge hidden">0</span>
-            </button>
             <button class="pill-btn" id="reminderPillBtn" onclick="openSettings()">⏰ 19:30</button>
             <button class="pill-btn" onclick="openSceneModal()">🎨 場景</button>
           </div>
