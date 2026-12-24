@@ -152,6 +152,133 @@
       color: #ffffff;
     }
 
+    .todo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .todo-count-badge {
+      background: var(--pink);
+      color: #140f22;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: 999px;
+      line-height: 1.45;
+      margin-left: 1px;
+    }
+
+    /* 待辦彈窗內的 Canvas 連結與兩週行程列表 */
+    .canvas-link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(126, 200, 217, 0.2), rgba(232, 155, 185, 0.16));
+      border: 1px solid rgba(126, 200, 217, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      transition: 0.18s;
+    }
+    .canvas-link-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(126, 200, 217, 0.3), rgba(246, 201, 84, 0.2));
+    }
+    .canvas-link-card .c-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: block;
+    }
+    .canvas-link-card .c-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+    .canvas-link-card .c-go {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #140f22;
+      background: var(--cyan);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .sch-item {
+      background: rgba(13, 11, 21, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sch-item.urgent { border-left-color: var(--err); }
+    .sch-item.exam { border-left-color: var(--pink); }
+
+    .sch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+    .sch-date {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .sch-countdown {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(246, 201, 84, 0.18);
+      color: var(--accent);
+    }
+    .sch-item.urgent .sch-countdown {
+      background: rgba(226, 116, 128, 0.25);
+      color: #ffb3bc;
+    }
+    .sch-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .sch-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .sch-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
     /* 右上角精簡時鐘與日期 */
     .clock-block {
       text-align: right;
@@ -498,6 +625,9 @@
         <div class="top-left-col">
           <div class="mode-badge" id="sceneBadge">☀ 早晨待機</div>
           <div class="top-actions">
+            <button class="pill-btn" id="todoPillBtn" onclick="openTodoModal()" title="查看 Canvas 與兩週內行事曆">
+              <span class="todo-dot"></span><span>待辦</span><span id="todoCountBadge" class="todo-count-badge hidden">0</span>
+            </button>
             <button class="pill-btn" id="reminderPillBtn" onclick="openSettings()">⏰ 19:30</button>
             <button class="pill-btn" onclick="openSceneModal()">🎨 場景</button>
           </div>
@@ -555,6 +685,35 @@
       </nav>
     </section>
   </main>
+
+  <!-- 待辦與兩週內行事曆彈窗 -->
+  <div id="todoModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('todoModal')">
+    <div class="modal-card">
+      <h2>📌 待辦與兩週內行事曆</h2>
+
+      <!-- 第一行：固定連結至 Canvas（以預設瀏覽器開啟） -->
+      <a class="canvas-link-card" href="https://kcislk.instructure.com/login/canvas" target="_blank" rel="noopener noreferrer">
+        <div>
+          <span class="c-title">📚 Canvas 學習平台</span>
+          <span class="c-sub">kcislk.instructure.com/login/canvas</span>
+        </div>
+        <span class="c-go">開啟 ↗</span>
+      </a>
+
+      <!-- 第二行起：自動讀取 schedule.json 顯示未來 14 天內行程 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted);">
+        <span>📅 未來 14 天內排程（自動同步 schedule.json）</span>
+        <button class="btn-ghost" style="padding:3px 9px; font-size:0.72rem;" onclick="loadSchedule(true)">↻ 重整</button>
+      </div>
+      <div id="scheduleList" class="schedule-list">
+        <div style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:14px 0;">載入行事曆中...</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-solid" onclick="closeModal('todoModal')">關閉</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 設定彈窗（定時提醒時間＋音效＋測試） -->
   <div id="settingsModal" class="modal-backdrop hidden">
@@ -933,8 +1092,91 @@
     window.addEventListener("focus", renderStampStrip);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) renderStampStrip(); });
 
+    // ==================== 待辦與 schedule.json（未來 14 天內行程） ====================
+    let cachedScheduleEvents = [];
+
+    function parseLocalDate(dateStr) {
+      const parts = String(dateStr || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+    }
+
+    async function loadSchedule(forceRefresh = false) {
+      const listEl = document.getElementById("scheduleList");
+      const badgeEl = document.getElementById("todoCountBadge");
+      try {
+        const res = await fetch(`./schedule.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        cachedScheduleEvents = Array.isArray(data.events) ? data.events : [];
+        renderUpcomingSchedule();
+      } catch (err) {
+        badgeEl.classList.add("hidden");
+        if (listEl) {
+          listEl.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted); padding:10px; background:rgba(13,11,21,0.5); border-radius:8px;">
+            尚未讀取到 <code>schedule.json</code>（${err.message}）。<br>請確認已將 <code>schedule.json</code> 上傳到根目錄喔！
+          </div>`;
+        }
+      }
+    }
+
+    function renderUpcomingSchedule() {
+      const listEl = document.getElementById("scheduleList");
+      const badgeEl = document.getElementById("todoCountBadge");
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const twoWeeksEnd = new Date(todayStart.getTime() + 14 * 24 * 60 * 60 * 1000);
+
+      const upcoming = cachedScheduleEvents
+        .map(ev => ({ ...ev, _d: parseLocalDate(ev.date) }))
+        .filter(ev => ev._d && ev._d >= todayStart && ev._d <= twoWeeksEnd)
+        .sort((a, b) => a._d - b._d);
+
+      if (upcoming.length > 0) {
+        badgeEl.textContent = upcoming.length;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      if (!listEl) return;
+      if (upcoming.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.85rem; color:var(--text-muted); text-align:center; padding:16px 8px; background:rgba(13,11,21,0.45); border-radius:10px;">
+          ✨ 未來兩週內目前沒有特別排程，照常維持每日 25 時複習節奏就很棒囉♪
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = upcoming.map(ev => {
+        const diffDays = Math.round((ev._d - todayStart) / (24 * 60 * 60 * 1000));
+        let cdText = diffDays === 0 ? "今天" : (diffDays === 1 ? "明天" : `${diffDays} 天後`);
+        const isUrgent = diffDays <= 2;
+        const isExam = (ev.tag || "").includes("考") || (ev.title || "").includes("考");
+        const cls = ["sch-item", isUrgent ? "urgent" : (isExam ? "exam" : "")].filter(Boolean).join(" ");
+        const dateLabel = `${ev._d.getMonth() + 1}/${ev._d.getDate()} (${WEEKDAYS[ev._d.getDay()].replace("週", "")})`;
+        const tagHtml = ev.tag ? `<span class="sch-tag">${ev.tag}</span>` : "";
+        const noteHtml = ev.note ? `<div class="sch-note">${ev.note}</div>` : "";
+        return `
+          <div class="${cls}">
+            <div class="sch-top">
+              <span class="sch-date">${dateLabel}</span>
+              <span class="sch-countdown">${cdText}</span>
+            </div>
+            <div class="sch-title">${tagHtml}${ev.title}</div>
+            ${noteHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openTodoModal() {
+      document.getElementById("todoModal").classList.remove("hidden");
+      loadSchedule(true);
+    }
+
     // 初始化
     loadSettings();
+    loadSchedule();
     renderStampStrip();
     tick();
     setInterval(tick, 1000);
