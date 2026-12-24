@@ -650,138 +650,141 @@
       box-shadow: 0 0 38px rgba(246, 201, 84, 0.35);
     }
 
-    /* ==================== 橫式 iPad 專屬雙欄佈局（保留直式相容） ==================== */
-    .landscape-art-col {
-      display: none;
+    /* ==================== 16:9 橫式滿版 iPad 佈局（清晰大圖＋四周精簡浮動 HUD） ==================== */
+    .top-right-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .bottom-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
     }
 
     @media (min-width: 720px) and (orientation: landscape), (min-width: 900px) {
       .bg-layer {
-        filter: blur(22px) brightness(0.42) saturate(1.15);
-        transform: scale(1.08);
+        filter: none;
+        transform: none;
+        background-size: cover;
+        background-position: center center;
       }
 
       .bg-vignette {
-        background: radial-gradient(circle at 30% 50%, rgba(18, 15, 30, 0.15) 0%, rgba(10, 8, 18, 0.72) 100%);
+        background: linear-gradient(
+          to bottom,
+          rgba(12, 10, 22, 0.44) 0%,
+          rgba(12, 10, 22, 0.04) 20%,
+          rgba(12, 10, 22, 0.0) 64%,
+          rgba(12, 10, 22, 0.72) 100%
+        );
       }
 
       .hud {
-        max-width: 1180px;
-        padding: max(18px, env(safe-area-inset-top)) 24px max(18px, env(safe-area-inset-bottom));
-        display: grid;
-        grid-template-columns: minmax(280px, 42%) 1fr;
-        gap: 24px;
-        align-items: stretch;
-      }
-
-      .landscape-art-col {
-        display: flex;
-        position: relative;
-        height: 100%;
-        min-height: 0;
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1.5px solid rgba(255, 255, 255, 0.24);
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-        background: #141122;
-        cursor: pointer;
-      }
-
-      .art-layer {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
-        transition: opacity 0.65s ease;
-      }
-
-      .art-tap-badge {
-        position: absolute;
-        bottom: 12px;
-        right: 12px;
-        z-index: 3;
-        background: rgba(18, 15, 30, 0.68);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #f7f5fc;
-        font-size: 0.72rem;
-        padding: 4px 10px;
-        border-radius: 999px;
-        pointer-events: none;
-      }
-
-      .right-dashboard {
+        max-width: 100%;
+        padding: max(14px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 14px;
-        height: 100%;
-        min-height: 0;
-        padding: 4px 0;
-      }
-
-      .tap-stage {
-        display: none;
       }
 
       .top-zone {
-        gap: 12px;
+        width: 100%;
       }
 
-      .clock-time {
-        font-size: clamp(2.1rem, 3.6vw, 2.8rem);
+      .top-bar {
+        align-items: flex-start;
+        width: 100%;
       }
 
-      .clock-date {
-        font-size: 0.84rem;
+      .top-right-group {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 10px;
       }
 
       .stamp-strip {
-        padding: 12px 16px;
+        padding: 6px 12px;
+        gap: 10px;
       }
 
       .stamp-strip-left {
-        font-size: 0.86rem;
+        font-size: 0.75rem;
       }
 
       .s-chip {
-        width: 34px;
-        height: 34px;
-        font-size: 0.86rem;
+        width: 26px;
+        height: 26px;
+        font-size: 0.74rem;
+      }
+
+      .clock-block {
+        padding: 6px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .clock-time {
+        font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      }
+
+      .clock-date {
+        font-size: 0.74rem;
+      }
+
+      .todo-fab {
+        left: max(18px, env(safe-area-inset-left));
+        top: 46%;
+        width: 62px;
+        height: 62px;
       }
 
       .bottom-zone {
-        gap: 12px;
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        gap: 8px;
       }
 
       .dialogue-card {
-        padding: 16px 18px;
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 10px 16px;
+        background: rgba(18, 15, 30, 0.76);
       }
 
       .dialogue-text {
-        font-size: 1.04rem;
+        font-size: 0.94rem;
+        line-height: 1.45;
+      }
+
+      .bottom-dock {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 10px;
+        align-items: stretch;
       }
 
       .portal-btn {
-        padding: 16px 20px;
-        font-size: 1.12rem;
+        padding: 11px 16px;
+        font-size: 0.98rem;
+        border-radius: 12px;
+      }
+
+      .quick-rooms {
+        gap: 7px;
       }
 
       .q-room {
-        padding: 11px 6px;
-        font-size: 0.86rem;
-      }
-
-      .q-room small {
-        font-size: 0.72rem;
-      }
-
-      /* 左側浮動圓形「待辦」按鈕貼齊左側立繪框內側上方，完全不擋臉 */
-      .todo-fab {
-        left: max(28px, env(safe-area-inset-left));
-        top: 50%;
+        padding: 6px 4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
     }
   </style>
@@ -808,18 +811,9 @@
   </button>
 
 
-  <!-- 橫式 iPad 雙欄主介面（直放時自動切回滿版直式） -->
+  <!-- 16:9 橫式滿版 iPad 主介面（直放時自動自適應） -->
   <main class="hud">
-    <!-- 左欄：橫式專屬完整人物立繪展示區（不裁切頭腳） -->
-    <section class="landscape-art-col" onclick="pokeCharacter()" aria-label="點一下跟鏡音雙子互動">
-      <div id="artA" class="art-layer" style="opacity:1;"></div>
-      <div id="artB" class="art-layer" style="opacity:0;"></div>
-      <span class="art-tap-badge">點人物換一句 ✦</span>
-    </section>
-
-    <!-- 右欄：時鐘、進度、台詞與自習室傳送門 -->
-    <div class="right-dashboard">
-    <!-- 頂部區域（精簡上移，保留中間大面積人物構圖） -->
+    <!-- 頂部精簡列：左邊時段與設定，右邊今日四科印記＋精簡時鐘 -->
     <section class="top-zone">
       <div class="top-bar">
         <div class="top-left-col">
@@ -830,33 +824,35 @@
           </div>
         </div>
 
-        <div class="clock-block">
-          <div>
-            <span class="clock-time" id="clockHM">19:30</span><span class="clock-sec" id="clockSec">00</span>
+        <div class="top-right-group">
+          <!-- 同步自 ./study/index.html 的今日四科印記 -->
+          <div class="stamp-strip">
+            <div class="stamp-strip-left" id="stampStatusText">
+              今日複習進度（<strong>0 / 4 科</strong>）<br>
+              <span>完成 10 題即點亮印記</span>
+            </div>
+            <div class="stamp-chips" id="stampChips">
+              <span class="s-chip" style="--c:#7ec8d9;" data-sub="地理">地</span>
+              <span class="s-chip" style="--c:#ccaa88;" data-sub="歷史">歷</span>
+              <span class="s-chip" style="--c:#ddaacc;" data-sub="自然（生物）">自</span>
+              <span class="s-chip" style="--c:#bb6688;" data-sub="數學">數</span>
+            </div>
           </div>
-          <div class="clock-date" id="clockDate">載入時間中...</div>
-        </div>
-      </div>
 
-      <!-- 同步自 ./study/index.html 的今日四科印記 -->
-      <div class="stamp-strip">
-        <div class="stamp-strip-left" id="stampStatusText">
-          今日複習進度（<strong>0 / 4 科</strong>）<br>
-          <span>完成 10 題即點亮印記</span>
-        </div>
-        <div class="stamp-chips" id="stampChips">
-          <span class="s-chip" style="--c:#7ec8d9;" data-sub="地理">地</span>
-          <span class="s-chip" style="--c:#ccaa88;" data-sub="歷史">歷</span>
-          <span class="s-chip" style="--c:#ddaacc;" data-sub="自然（生物）">自</span>
-          <span class="s-chip" style="--c:#bb6688;" data-sub="數學">數</span>
+          <div class="clock-block">
+            <div>
+              <span class="clock-time" id="clockHM">19:30</span><span class="clock-sec" id="clockSec">00</span>
+            </div>
+            <div class="clock-date" id="clockDate">載入時間中...</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 中間點擊互動區（點人物可換台詞 / 彩蛋） -->
+    <!-- 中間完全開放的人物互動區（點人物可換台詞 / 重開台詞框 / 觸發舞台彩蛋） -->
     <section class="tap-stage" onclick="pokeCharacter()" aria-label="點一下跟鏡音雙子互動"></section>
 
-    <!-- 底部對話框與傳送門 -->
+    <!-- 底部精簡對話框與自習室傳送門列 -->
     <section class="bottom-zone">
       <div class="dialogue-card" id="dialogueCard" onclick="nextDialogue()">
         <div class="speaker-row">
@@ -869,19 +865,20 @@
         <p class="dialogue-text" id="dialogueText">「早安！今天也一起完成 25 時複習計畫吧！」</p>
       </div>
 
-      <a class="portal-btn" href="./study/index.html">
-        <span>✦ 進入 25時深夜自習室・打卡去</span>
-        <span>&rarr;</span>
-      </a>
+      <div class="bottom-dock">
+        <a class="portal-btn" href="./study/index.html">
+          <span>✦ 進入 25時深夜自習室・打卡去</span>
+          <span>&rarr;</span>
+        </a>
 
-      <nav class="quick-rooms">
-        <a class="q-room" href="./study/mafuyu-geo.html" style="--rc:#8888cc;">地理<small>真冬頻道</small></a>
-        <a class="q-room" href="./study/kanade-hist.html" style="--rc:#bb6688;">歷史<small>奏的教室</small></a>
-        <a class="q-room" href="./study/ena-bio.html" style="--rc:#ccaa88;">生物<small>繪名紀錄</small></a>
-        <a class="q-room" href="./study/mizuki-math.html" style="--rc:#ddaacc;">數學<small>瑞希 MV</small></a>
-      </nav>
+        <nav class="quick-rooms">
+          <a class="q-room" href="./study/mafuyu-geo.html" style="--rc:#8888cc;">地理<small>真冬頻道</small></a>
+          <a class="q-room" href="./study/kanade-hist.html" style="--rc:#bb6688;">歷史<small>奏的教室</small></a>
+          <a class="q-room" href="./study/ena-bio.html" style="--rc:#ccaa88;">生物<small>繪名紀錄</small></a>
+          <a class="q-room" href="./study/mizuki-math.html" style="--rc:#ddaacc;">數學<small>瑞希 MV</small></a>
+        </nav>
+      </div>
     </section>
-    </div>
   </main>
 
   <!-- 待辦與兩週內行事曆彈窗 -->
@@ -1113,13 +1110,6 @@
         nxtEl.style.opacity = "1";
         curEl.style.opacity = "0";
 
-        const curArt = document.getElementById("art" + activeBgLayer);
-        const nxtArt = document.getElementById("art" + nextLayer);
-        if (curArt && nxtArt) {
-          nxtArt.style.backgroundImage = `url('${sc.img}')`;
-          nxtArt.style.opacity = "1";
-          curArt.style.opacity = "0";
-        }
         activeBgLayer = nextLayer;
 
         document.getElementById("sceneBadge").textContent = manualSceneKey ? `${sc.badge.split(" ")[0]} 手動預覽：${sc.speaker.replace("♪ ", "")}` : sc.badge;

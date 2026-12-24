@@ -1,7 +1,7 @@
 {
   "name": "25時・鏡音雙子複習桌鐘",
   "short_name": "25時複習助手",
-  "description": "鏡音鈴＆鏡音連橫式平板桌面助手，定時提醒進入 25時深夜自習室打卡複習。",
+  "description": "鏡音鈴＆鏡音連 16:9 橫式滿版平板桌面助手，定時提醒進入 25時深夜自習室打卡複習。",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "landscape",
